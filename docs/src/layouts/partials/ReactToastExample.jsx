@@ -42,8 +42,8 @@ export default function ToastDemo() {
 
   return (
     <div className="toast-demo">
-      <h2>Corn Toast</h2>
-      <h3>Default</h3>
+      <h2 class="corn-h2">Corn Toast</h2>
+      <h3 class="corn-h3">Default</h3>
       <CornButton type="button" onClick={randomToast}>
         Show Toast
       </CornButton>

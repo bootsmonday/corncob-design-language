@@ -44,7 +44,7 @@ const base = import.meta.env.BASE_URL;
     <main class="corn-main corn-container">
       <div class="corn-row">
         <div class="corn-col-12">
-          <h1>{title}</h1>
+          <h1 class="corn-h1">{title}</h1>
           {description ? <p>{description}</p> : null}
         </div>
       </div>
@@ -54,22 +54,20 @@ const base = import.meta.env.BASE_URL;
             <SideBar />
           </div>
           <div class="corn-sidenav">
-            {
-              allHeadings?.length !== 0 && (
-                <>
-                  <p>Contents:</p>
-                  <ul class="corn-link-list">
-                    {allHeadings?.map((heading: { slug: string; text: string }) => (
-                      <li>
-                        <a href={`#${heading.slug}`} class="corn-link">
-                          {heading.text}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )
-            }
+            {allHeadings?.length !== 0 && (
+              <>
+                <p>Contents:</p>
+                <ul class="corn-link-list">
+                  {allHeadings?.map((heading: { slug: string; text: string }) => (
+                    <li>
+                      <a href={`#${heading.slug}`} class="corn-link">
+                        {heading.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
         </aside>
 

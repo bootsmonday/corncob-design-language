@@ -5,10 +5,7 @@ import NavigationBar from './partials/NavigationBar.astro';
 import SideBar from './partials/SideBar.astro';
 import themeSwitcherUrl from '../js/theme-switcher.js?url';
 
-const {
-  title = 'Corncob Design Language',
-  description = 'Corncob is a framework-neutral design language built with tokens, CSS, and plain JavaScript behavior.',
-} = Astro.props;
+const { title = 'Corncob Design Language', description = 'Corncob is a framework-neutral design language built with tokens, CSS, and plain JavaScript behavior.' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -28,12 +25,7 @@ const base = import.meta.env.BASE_URL;
         saved = 'light';
       }
 
-      const theme =
-        saved === 'dark' || saved === 'light'
-          ? saved
-          : window.matchMedia('(prefers-color-scheme: dark)').matches
-            ? 'dark'
-            : 'light';
+      const theme = saved === 'dark' || saved === 'light' ? saved : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 
       document.documentElement.style.setProperty('color-scheme', theme);
       document.documentElement.setAttribute('data-theme', theme);
@@ -47,7 +39,7 @@ const base = import.meta.env.BASE_URL;
     <main class="corn-main corn-container">
       <div class="corn-row">
         <div class="corn-col-12">
-          <h1>{title}</h1>
+          <h1 class="corn-h1">{title}</h1>
           <p>{description}</p>
         </div>
       </div>

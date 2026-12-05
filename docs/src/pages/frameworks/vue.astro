@@ -4,17 +4,13 @@ import ButtonExample from '../../components/vue/ButtonExample.vue';
 ---
 
 <DocsLayout title="Vue | Corncob" description="Vue adapter guidance for Corncob EDL">
-  <h1>Vue Version</h1>
-  <p>
-    Vue wrappers can follow the same contract as React wrappers: classes are generated from props
-    while all design behavior remains in shared Corncob CSS.
-  </p>
+  <h1 class="corn-h1">Vue Version</h1>
+  <p>Vue wrappers can follow the same contract as React wrappers: classes are generated from props while all design behavior remains in shared Corncob CSS.</p>
 
   <ButtonExample />
 
-  <h2>Wrapper Pattern</h2>
-  <pre
-    class="docs-code"><code>{`<script setup>
+  <h2 class="corn-h2">Wrapper Pattern</h2>
+  <pre class="docs-code"><code>{`<script setup>
 import "@bootsmonday/corncob-design-language/corncob-design-language.css";
 import { CcButton } from "@bootsmonday/corncob-design-language-vue";
 </script>

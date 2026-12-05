@@ -21,7 +21,7 @@ Use panels when you want to visually group related content and create a clear se
 Avoid using panels for content that does not require visual separation, as unnecessary panels can add visual clutter to the interface.
 
 <div class="corn-panel docs-demo-panel">
-  <h2>Panel Title</h2>
+  <h2 class="corn-h2">Panel Title</h2>
   <p>
     This is a panel. It can be used to group related content and provide a visual separation between
     different sections of a page. This panel is using the "docs-demo-panel" class to apply a shadow
@@ -33,7 +33,7 @@ Avoid using panels for content that does not require visual separation, as unnec
 <CodeSample id="default-panel-code">
   ```html
   <div class="corn-panel">
-    <h2>Panel Title</h2>
+    <h2 class="corn-h2">Panel Title</h2>
     <p>
       This is a panel. It can be used to group related content and provide a visual separation
       between different sections of a page.
@@ -49,10 +49,10 @@ Top level panels will have a shadow to help visually separate them from nested p
 This allows for more visual separation between nested panels and their parent panel and reduces visual noise when multiple panels are nested within each other.
 
 <div class="corn-panel docs-demo-panel">
-  <h3>Outer Panel</h3>
+  <h3 class="corn-h3">Outer Panel</h3>
   <p>This is the outer panel.</p>
   <div class="corn-panel">
-    <h4>Inner Panel</h4>
+    <h4 class="corn-h4">Inner Panel</h4>
     <p>This is the inner panel.</p>
   </div>
 </div>
@@ -60,10 +60,10 @@ This allows for more visual separation between nested panels and their parent pa
 <CodeSample id="nested-panel-code">
   ```html
   <div class="corn-panel">
-    <h3>Outer Panel</h3>
+    <h3 class="corn-h3">Outer Panel</h3>
     <p>This is the outer panel.</p>
     <div class="corn-panel">
-      <h4>Inner Panel</h4>
+      <h4 class="corn-h4">Inner Panel</h4>
       <p>This is the inner panel.</p>
     </div>
   </div>
@@ -78,18 +78,18 @@ This allows for more visual separation between nested panels and their parent pa
 ## React Variant
 
 <CornPanel>
-  <h2>Corn Panel</h2>
+  <h2 class="corn-h2">Corn Panel</h2>
   <CornPanel>
-    <h3>Nested Corn Panel</h3>
+    <h3 class="corn-h3">Nested Corn Panel</h3>
   </CornPanel>
 </CornPanel>
 
 <CodeSample id="react-panel-code">
   ```jsx
   <CornPanel>
-    <h2>Corn Panel</h2>
+    <h2 class="corn-h2">Corn Panel</h2>
     <CornPanel>
-      <h3>Nested Corn Panel</h3>
+      <h3 class="corn-h3">Nested Corn Panel</h3>
     </CornPanel>
   </CornPanel>
   ```

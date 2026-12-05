@@ -33,6 +33,7 @@ hr {
   width: 1px;
 }
 
+/* Deprecated heading margin styles, use dedicated heading classes found in typography.css */
 h1 {
   margin-bottom: var(--cc-spacing-2);
 }

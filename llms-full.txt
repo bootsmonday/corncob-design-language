@@ -47,6 +47,15 @@ Avoid
 - generating corn-card, corn-tabs, corn-table, corn-alert, or corn-avatar markup
 - omitting the type attribute on buttons
 
+Typography rules
+
+- Use `corn-type--xs`, `corn-type--sm`, `corn-type--base`, `corn-type--lg`, `corn-type--xl`, `corn-type--2xl`, `corn-type--3xl`, `corn-type--4xl`, `corn-type--5xl`, or `corn-type--6xl` for the published font-size scale.
+- Use `corn-display-title` or `corn-h1` through `corn-h6` for semantic heading styles. Do not bypass these classes with a matching but one-off font size.
+- Use `corn-type--mono` or `var(--cc-font-family--mono)` for monospaced text.
+- Use `var(--cc-font-size--*)`, `var(--cc-font-weight--*)`, `var(--cc-line-height--*)`, and `var(--cc-letter-spacing--*)` for custom typography.
+- Prefer `var(--cc-font-weight--semi-bold)`; `var(--cc-font-weight--semibold)` is deprecated.
+- Preserve responsive heading behavior. At the `xs` breakpoint, headings use the smaller class sizes documented in `src/components/typography/typography.css`.
+
 Button-specific rules
 
 - Always include type="button", type="submit", or type="reset".

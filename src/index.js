@@ -33,6 +33,7 @@ import './components/headers/header.css';
 import './components/footers/footer.css';
 import './components/sliders/slider.css';
 import './components/selects/select.css';
+import './components/typography/typography.css';
 
 // Import Base Styles
 import './common/forms.css';

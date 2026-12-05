@@ -10,7 +10,6 @@
   pre {
     margin: 0;
     padding: 1rem 0.5rem;
-    
   }
 }
 
@@ -25,12 +24,22 @@ p > code {
   background-color: var(--cc-yellow-20);
 }
 
-p{
+p {
   line-height: 1.3rem;
 }
 
 .corn-panel .docs-demo-panel {
-    box-shadow: var(--cc-panel--shadow);
+  box-shadow: var(--cc-panel--shadow);
+}
+
+.docs-dl {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: max-content;
+
+  dd {
+    margin: 0;
+  }
 }
 
 .docs-color-palette {
@@ -57,18 +66,18 @@ p{
 }
 
 .docs-color-swatch-black-contrast {
-  grid-column: 1 / 2; 
+  grid-column: 1 / 2;
   grid-row: 1 / 2;
 }
 
 .docs-color-swatch-white-contrast {
-  grid-column: 1 / 2; 
+  grid-column: 1 / 2;
   grid-row: 2 / 2;
 }
 
 .docs-color-swatch-value {
   align-items: center;
-  
+
   /* Center the content of item 3 */
   display: flex;
   font-size: var(--cc-size-1);

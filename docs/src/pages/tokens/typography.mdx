@@ -5,14 +5,191 @@ title: Tokens | Typography | Corncob
 
 import CodeSample from '../../layouts/partials/CodeSample.astro';
 import { Code } from 'astro/components';
-import typographyTokens from '../../../../src/tokens/typography.css?raw';
+import typographyTokens from '../../../../src/components/typography/typography-tokens.css?raw';
 
-## Typography Tokens
+## Typography
 
-Basic typography tokens for font families, sizes, weights, and line heights. These can be used in components or directly in your own styles. These are the foundation for typography in Corncob, but we recommend using them as a starting point and building on top of them with your own custom tokens as needed.
+Typography is a defining feature of any design system, providing consistency and clarity across all textual elements. It encompasses font families, sizes, weights, and line heights, ensuring that content is both readable and visually appealing.
 
-Nothing fancy here, just a simple system font stack for the body and a monospaced font stack for code. We don't have strong opinions on which fonts you should use in your projects, [IBM Plex](https://www.ibm.com/plex/) is a popular open source font that pairs well with the system stack and has a lot of weights and styles, [Roboto](https://fonts.adobe.com/fonts/roboto) is another popular choice, and [Inter](https://rsms.me/inter/) is a newer font that has gained a lot of popularity in the design community. We recommend choosing fonts that fit the tone and style of your project, and that have good readability and accessibility.
+Corncob normalizes the default browser styles for typography, providing a consistent baseline across different browsers and devices. This ensures that your text elements start from a predictable and uniform foundation, making it easier to apply your design system's typographic rules.
 
+By providing a set of predefined typography tokens and helper classes, Corncob enables you to maintain consistent typography throughout your project. These tokens cover font families, sizes, weights, and line heights, while the helper classes allow you to quickly apply these styles to your text elements.
+
+These sizes are based on a modular scale with a major third ratio (1.25). This means that each size is 1.25 times larger than the previous size. This creates a harmonious and consistent scale that can be used for spacing, typography, and other design elements. The default size (0) is set to 1rem (16px), which is a common base size for web design, but you can adjust this as needed for your project.
+
+## Examples
+
+  <h3 class="corn-h3">Helper classes</h3>
+
+<div class="corn-type--xs">Extra Small Text 10.24px</div>
+
+<CodeSample id="corn-type-xs">
+  ```html
+  <div class="corn-type--xs">Extra Small Text 10.24px</div>
+  ```
+</CodeSample>
+
+<div class="corn-type--sm">Small Text 12.8px</div>
+
+<CodeSample id="corn-type-sm">
+  ```html
+  <div class="corn-type--sm">Small Text 12.8px</div>
+  ```
+</CodeSample>
+
+<div class="corn-type--base">Base Text 16px</div>
+
+<CodeSample id="corn-type-base">
+  ```html
+  <div class="corn-type--base">Base Text 16px</div>
+  ```
+</CodeSample>
+
+<div class="corn-type--lg">Large Text 20px</div>
+
+<CodeSample id="corn-type-lg">
+  ```html
+  <div class="corn-type--lg">Large Text 20px</div>
+  ```
+</CodeSample>
+
+<div class="corn-type--xl">Extra Large Text 25px</div>
+
+<CodeSample id="corn-type-xl">
+  ```html
+  <div class="corn-type--xl">Extra Large Text 25px</div>
+  ```
+</CodeSample>
+
+<div class="corn-type--2xl">2XL Text 31.25px</div>
+
+<CodeSample id="corn-type-2xl">
+  ```html
+  <div class="corn-type--2xl">2XL Text 31.25px</div>
+  ```
+</CodeSample>
+
+<div class="corn-type--3xl">3XL Text 39.063px</div>
+
+<CodeSample id="corn-type-3xl">
+  ```html
+  <div class="corn-type--3xl">3XL Text 39.063px</div>
+  ```
+</CodeSample>
+
+<div class="corn-type--4xl">4XL Text 48.82px</div>
+
+<CodeSample id="corn-type-4xl">
+  ```html
+  <div class="corn-type--4xl">4XL Text 48.82px</div>
+  ```
+</CodeSample>
+
+<div class="corn-type--5xl">5XL Text 61.035px</div>
+
+<CodeSample id="corn-type-5xl">
+  ```html
+  <div class="corn-type--5xl">5XL Text 61.035px</div>
+  ```
+</CodeSample>
+
+<div class="corn-type--6xl">6XL Text 72.289px</div>
+
+<CodeSample id="corn-type-6xl">
+  ```html
+  <div class="corn-type--6xl">6XL Text 72.289px</div>
+  ```
+</CodeSample>
+
+
+<h3 class="corn-h3">Heading classes</h3>
+
+<div class="corn-display-title">Display Title</div>
+
+61.035px, 48.82px at `xs` breakpoint 
+
+<CodeSample id="heading-classes">
+```html
+<h1 class="corn-display-title">Display Title</h1>
+```
+</CodeSample>
+
+<h1 class="corn-h1" role="presentation">Heading 1</h1>
+
+48.82px, 39.063px at `xs` breakpoint 
+
+<CodeSample id="heading-classes">
+```html
+<h1 class="corn-h1">Heading 1</h1>
+```
+</CodeSample>
+
+<h2 class="corn-h2" role="presentation">Heading 2</h2>
+39.063px, 31.25px at `xs` breakpoint 
+<CodeSample id="heading-classes-h2">
+```html
+<h2 class="corn-h2">Heading 2</h2>
+```
+</CodeSample>
+
+  <h3 class="corn-h3" role="presentation">Heading 3</h3>
+31.25px, 25px at `xs` breakpoint 
+
+
+<CodeSample id="heading-classes-h3">
+```html
+<h3 class="corn-h3">Heading 3</h3>
+```
+</CodeSample>
+
+  <h4 class="corn-h4" role="presentation">Heading 4</h4>
+25px, 20px at `xs` breakpoint 
+
+<CodeSample id="heading-classes-h4">
+```html
+<h4 class="corn-h4">Heading 4</h4>
+```
+</CodeSample>
+
+<h5 class="corn-h5" role="presentation">Heading 5</h5>
+20px, 16px bold at `xs` breakpoint 
+
+<CodeSample id="heading-classes-h5">
+```html
+<h5 class="corn-h5">Heading 5</h5>
+```
+</CodeSample>
+
+<h6 class="corn-h6" role="presentation">Heading 6</h6>
+16px, 16px at `xs` breakpoint 
+
+<CodeSample id="heading-classes-h6">
+```html
+<h6 class="corn-h6">Heading 6</h6>
+```
+</CodeSample>
+
+<h3 class="corn-h3">Miscellaneous</h3>
+
+<div class="corn-type--mono">Monospaced Text</div>
+
+<CodeSample id="typography-mono">
+```html
+<div class="corn-type--mono">Monospaced Text</div>
+```
+</CodeSample>
+
+## Tokens
 <CodeSample id="typography-tokens-code">
   <Code code={typographyTokens} lang="css" />
 </CodeSample>
+
+## Inherits
+
+- [Root Sizes](./sizes)
+
+## More Resources
+
+- [Modular Scale](https://www.modularscale.com/)
+- [Type Scale](https://type-scale.com/)
+- [Why is Modular Scale a Good Idea in Typography](https://medium.com/odd-questions/why-is-modular-scale-a-good-idea-in-typography-a4eae0ef4a04)

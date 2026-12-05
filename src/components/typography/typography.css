@@ -85,7 +85,7 @@
 }
 
 .corn-h6 {
-  font-size: var(--cc-font-size--md);
+  font-size: var(--cc-font-size--base);
   font-weight: var(--cc-font-weight--semi-bold);
   letter-spacing: var(--cc-letter-spacing--tight);
   margin: 0 0 var(--cc-spacing--1) 0;
@@ -126,14 +126,14 @@
   }
 
   .corn-h5 {
-    font-size: var(--cc-font-size--md);
+    font-size: var(--cc-font-size--base);
     font-weight: var(--cc-font-weight--bold);
     letter-spacing: var(--cc-letter-spacing--tight);
     margin: 0 0 var(--cc-spacing--1) 0;
   }
 
   .corn-h6 {
-    font-size: var(--cc-font-size--md);
+    font-size: var(--cc-font-size--base);
     font-weight: var(--cc-font-weight--semi-bold);
     letter-spacing: var(--cc-letter-spacing--tight);
     margin: 0 0 var(--cc-spacing--1) 0;

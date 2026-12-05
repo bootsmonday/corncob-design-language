@@ -462,7 +462,7 @@ padding: 15px; // ❌ Use var(--cc-spacing-1) or var(--cc-spacing-2)
 
 ### Typography
 
-```json
+```text
 /* VALID - helper classes from the published type scale */
 <div class="corn-type--lg">Body text</div>
 <h1 class="corn-h1">Page heading</h1>

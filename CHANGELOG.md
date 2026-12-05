@@ -9,6 +9,17 @@ the "Changelog Release" GitHub Actions workflow.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-05
+
+### Changed
+
+- CSS: Updated typography tokens in CSS to include font family, font sizes, font weights, line heights, and letter spacing. Deprecated the previous import of typography tokens from `src/tokens/typography.css`.
+
+### Fixed
+
+- build: Fixed server-side build errors by guarding custom element setup in `corn-copy-button` and `corn-slider`, and ensuring docs resolve the local design-system package during Astro builds.
+
+
 ## [0.4.1] - 2026-11-23
 
 ### Changed

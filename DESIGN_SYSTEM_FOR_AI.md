@@ -462,16 +462,24 @@ padding: 15px; // ❌ Use var(--cc-spacing-1) or var(--cc-spacing-2)
 
 ### Typography
 
-```json
-// VALID - using token scale
-font-size: var(--cc-font-size--lg);
-font-weight: 600; // or var(--cc-font-weight--semibold)
+```text
+/* VALID - helper classes from the published type scale */
+<div class="corn-type--lg">Body text</div>
+<h1 class="corn-h1">Page heading</h1>
+<code class="corn-type--mono">Monospaced text</code>
 
-// VALID - semantic size names
+/* VALID - custom typography with design tokens */
+font-size: var(--cc-font-size--lg);
+font-weight: var(--cc-font-weight--semi-bold);
+line-height: var(--cc-line-height--normal);
+letter-spacing: var(--cc-letter-spacing--tight);
+
+/* VALID - base scale tokens */
 font-size: var(--cc-size-1);
 
-// INVALID - random sizes
-font-size: 18px; // ❌ Use token system instead
+/* INVALID - random values or deprecated aliases */
+font-size: 18px; // ❌ Use a published type-size helper or token
+font-weight: var(--cc-font-weight--semibold); // ❌ Deprecated alias
 ```
 
 ### Component Class Validation

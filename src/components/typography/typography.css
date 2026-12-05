@@ -1,0 +1,141 @@
+@import './typography-tokens.css';
+
+.corn-type--mono {
+  font-family: var(--cc-font-family--mono);
+}
+
+.corn-type--xs {
+  font-size: var(--cc-font-size--xs);
+}
+
+.corn-type--sm {
+  font-size: var(--cc-font-size--sm);
+}
+
+.corn-type--base {
+  font-size: var(--cc-font-size--base);
+}
+
+.corn-type--lg {
+  font-size: var(--cc-font-size--lg);
+}
+
+.corn-type--xl {
+  font-size: var(--cc-font-size--xl);
+}
+
+.corn-type--2xl {
+  font-size: var(--cc-font-size--2xl);
+}
+
+.corn-type--3xl {
+  font-size: var(--cc-font-size--3xl);
+}
+
+.corn-type--4xl {
+  font-size: var(--cc-font-size--4xl);
+}
+
+.corn-type--5xl {
+  font-size: var(--cc-font-size--5xl);
+}
+
+.corn-type--6xl {
+  font-size: var(--cc-font-size--6xl);
+}
+
+.corn-display-title {
+  font-size: var(--cc-font-size--5xl);
+  margin: 0 0 var(--cc-spacing-2) 0;
+}
+
+.corn-h1 {
+  font-size: var(--cc-font-size--4xl);
+  font-weight: var(--cc-font-weight--semi-bold);
+  letter-spacing: var(--cc-letter-spacing--tight);
+  margin: 0 0 var(--cc-spacing-2) 0;
+}
+
+.corn-h2 {
+  font-size: var(--cc-font-size--3xl);
+  font-weight: var(--cc-font-weight--semi-bold);
+  letter-spacing: var(--cc-letter-spacing--tight);
+  margin: 0 0 var(--cc-spacing-1) 0;
+}
+
+.corn-h3 {
+  font-size: var(--cc-font-size--2xl);
+  font-weight: var(--cc-font-weight--semi-bold);
+  letter-spacing: var(--cc-letter-spacing--tight);
+  margin: 0 0 var(--cc-spacing-0) 0;
+}
+
+.corn-h4 {
+  font-size: var(--cc-font-size--xl);
+  font-weight: var(--cc-font-weight--semi-bold);
+  letter-spacing: var(--cc-letter-spacing--tight);
+  margin: 0 0 var(--cc-spacing--1) 0;
+}
+
+.corn-h5 {
+  font-size: var(--cc-font-size--lg);
+  font-weight: var(--cc-font-weight--semi-bold);
+  letter-spacing: var(--cc-letter-spacing--tight);
+  margin: 0 0 var(--cc-spacing--1) 0;
+}
+
+.corn-h6 {
+  font-size: var(--cc-font-size--base);
+  font-weight: var(--cc-font-weight--semi-bold);
+  letter-spacing: var(--cc-letter-spacing--tight);
+  margin: 0 0 var(--cc-spacing--1) 0;
+}
+
+@media (width <= 576px) {
+  .corn-display-title {
+    font-size: var(--cc-font-size--4xl);
+    margin: 0 0 var(--cc-spacing-2) 0;
+  }
+
+  .corn-h1 {
+    font-size: var(--cc-font-size--3xl);
+    font-weight: var(--cc-font-weight--semi-bold);
+    letter-spacing: var(--cc-letter-spacing--tight);
+    margin: 0 0 var(--cc-spacing-2) 0;
+  }
+
+  .corn-h2 {
+    font-size: var(--cc-font-size--2xl);
+    font-weight: var(--cc-font-weight--semi-bold);
+    letter-spacing: var(--cc-letter-spacing--tight);
+    margin: 0 0 var(--cc-spacing-1) 0;
+  }
+
+  .corn-h3 {
+    font-size: var(--cc-font-size--xl);
+    font-weight: var(--cc-font-weight--semi-bold);
+    letter-spacing: var(--cc-letter-spacing--tight);
+    margin: 0 0 var(--cc-spacing-0) 0;
+  }
+
+  .corn-h4 {
+    font-size: var(--cc-font-size--lg);
+    font-weight: var(--cc-font-weight--semi-bold);
+    letter-spacing: var(--cc-letter-spacing--tight);
+    margin: 0 0 var(--cc-spacing--1) 0;
+  }
+
+  .corn-h5 {
+    font-size: var(--cc-font-size--base);
+    font-weight: var(--cc-font-weight--bold);
+    letter-spacing: var(--cc-letter-spacing--tight);
+    margin: 0 0 var(--cc-spacing--1) 0;
+  }
+
+  .corn-h6 {
+    font-size: var(--cc-font-size--base);
+    font-weight: var(--cc-font-weight--semi-bold);
+    letter-spacing: var(--cc-letter-spacing--tight);
+    margin: 0 0 var(--cc-spacing--1) 0;
+  }
+}

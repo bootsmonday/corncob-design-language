@@ -16,6 +16,9 @@ Corncob Design Language AI usage rules
 - For components with required internal structure, use the grid around the component instead of rewriting the inside.
 - Check components.json for canonical examples, variants, sizes, and JS requirements.
 - Check tokens.json for tokens and common patterns.
+- Typography: use corn-type--xs through corn-type--6xl and corn-type--mono; use corn-display-title and corn-h1 through corn-h6 for headings.
+- Prefer var(--cc-font-size--*) and var(--cc-font-weight--semi-bold). Do not introduce random font sizes or the deprecated var(--cc-font-weight--semibold) alias.
+- Heading classes are responsive. Preserve the xs breakpoint sizes documented in typography.css.
 - In-repo contributors and coding agents: follow AGENTS.md.
 - Read guides/ai-integration/ for the full contract.
 - Full AI contract: llms-full.txt

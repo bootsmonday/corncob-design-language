@@ -84,6 +84,7 @@ Use this path when the target is `.jsx` or `.tsx`, or the user asks for React. K
 11. `status` and `statusVariant` belong on `CornTextInput`, `CornSelect`, and `CornSlider`.
 12. `CornLink` with `underline` keeps `corn-link` and adds `corn-link--underline`.
 13. `CornPanelMenuItem` `active` sets `corn-panel-menu--item--active` and `aria-current="page"`.
+14. For active header nav links, use `CornHeaderNavLink` `current`. For linked header titles, use `CornHeaderTitleLink` inside `CornHeaderTitle`.
 
 ### Canonical React form
 
@@ -124,7 +125,7 @@ export function AccountForm() {
 - `CornModal`, `CornModalHeader`, `CornModalContent`
 - `CornExpandable`, `CornExpandableSummary`, `CornExpandableContent`, `CornAccordion`
 - `CornPopover`, `CornPopoverTrigger`, `CornPopoverContent`, `CornTooltip`, `CornToast`
-- `CornHeader` and its company, title, nav, and actions parts
+- `CornHeader`, `CornHeaderCompany`, `CornHeaderCompanyLogo`, `CornHeaderCompanyName`, `CornHeaderTitle`, `CornHeaderTitleLink`, `CornHeaderNav`, `CornHeaderNavLink`, and `CornHeaderActions`
 - `CornFooter` and its intro, content, section, social, and copyright parts
 - `CornPanel`, `CornPanelMenu`, `CornPanelMenuItem`, `CornPanelMenuSubmenu`
 - `CornLink`, `CornLinkList`, `CornFormItem`

@@ -12,6 +12,7 @@ Corncob Design Language AI usage rules
 - For icon toggles, keep icons inside labels and provide aria-label on .corn-icon.
 - For sliders, wrap in corn-slider with a label, and include min, max, and value on the input.
 - For selects, use corn-select custom element with option children inside corn-form--item, not a native select.
+- For header nav, mark the active link with corn-header--current and aria-current="page".
 - Use corn-panel for grouped content. Do not invent corn-card or corn-alert.
 - For components with required internal structure, use the grid around the component instead of rewriting the inside.
 - Check components.json for canonical examples, variants, sizes, and JS requirements.
@@ -37,3 +38,4 @@ React generation
 - CornSelect options are CornSelectOption children. The label prop is the visible label.
 - status and statusVariant belong on CornTextInput, CornSelect, and CornSlider.
 - Use CornPanel instead of a card and CornMessage instead of an alert.
+- For active header nav links, use CornHeaderNavLink current. For linked header titles, use CornHeaderTitleLink inside CornHeaderTitle.

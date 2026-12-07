@@ -63,7 +63,12 @@
         "Add page-level grid layout around the header if needed.",
         "Add optional visual customization without breaking the documented structure."
       ],
-      "example": "<header class=\"corn-header\"><div class=\"corn-company\"><div class=\"corn-company--logo\" aria-hidden=\"true\">Logo</div><div class=\"corn-company--name\">Company</div></div><div class=\"corn-header--title\">Title</div><nav class=\"corn-header--nav\"><corn-button-bar class=\"corn-button-bar\"><a href=\"#\" class=\"corn-button corn-button--sm\">Link 1</a><a href=\"#\" class=\"corn-button corn-button--sm\">Link 2</a><div class=\"corn-popover--anchor corn-button-bar--more\"><button class=\"corn-button corn-button--sm corn-pop\" aria-controls=\"header-nav-popover\" type=\"button\">More</button><corn-popover position=\"bottom\" id=\"header-nav-popover\" class=\"corn-popover\"></corn-popover></div></corn-button-bar></nav><div class=\"corn-header--actions\"><button class=\"corn-button corn-button--icon corn-button--xs\" aria-label=\"User\" type=\"button\">User</button></div></header>",
+      "navigationState": {
+        "currentClass": "corn-header--current",
+        "htmlUsage": "Apply corn-header--current and aria-current=\"page\" to the active header nav link.",
+        "reactUsage": "Use CornHeaderNavLink current={true} for the active nav link. For a linked title, wrap CornHeaderTitleLink inside CornHeaderTitle."
+      },
+      "example": "<header class=\"corn-header\"><div class=\"corn-company\"><div class=\"corn-company--logo\" aria-hidden=\"true\">Logo</div><div class=\"corn-company--name\">Company</div></div><div class=\"corn-header--title\"><a href=\"#\" class=\"corn-button\">Title</a></div><nav class=\"corn-header--nav\"><corn-button-bar class=\"corn-button-bar\"><a href=\"#\" class=\"corn-button corn-button--sm corn-header--current\" aria-current=\"page\">Link 1</a><a href=\"#\" class=\"corn-button corn-button--sm\">Link 2</a><div class=\"corn-popover--anchor corn-button-bar--more\"><button class=\"corn-button corn-button--sm corn-pop\" aria-controls=\"header-nav-popover\" type=\"button\">More</button><corn-popover position=\"bottom\" id=\"header-nav-popover\" class=\"corn-popover\"></corn-popover></div></corn-button-bar></nav><div class=\"corn-header--actions\"><button class=\"corn-button corn-button--icon corn-button--xs\" aria-label=\"User\" type=\"button\">User</button></div></header>",
       "implemented": true,
       "sourceDir": "src/components/headers"
     },

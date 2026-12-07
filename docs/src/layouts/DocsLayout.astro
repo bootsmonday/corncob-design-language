@@ -50,13 +50,13 @@ const base = import.meta.env.BASE_URL;
       </div>
       <div class="corn-row">
         <aside class="corn-sidebar corn-col corn-col-sm-4 corn-col-lg-3">
-          <div class="corn-sidenav">
+          <nav class="corn-sidenav" aria-label="Site Navigation">
             <SideBar />
-          </div>
-          <div class="corn-sidenav">
+          </nav>
+          <nav class="corn-sidenav" aria-label="In-page Navigation">
             {allHeadings?.length !== 0 && (
               <>
-                <p>Contents:</p>
+                <span>Contents:</span>
                 <ul class="corn-link-list">
                   {allHeadings?.map((heading: { slug: string; text: string }) => (
                     <li>
@@ -68,7 +68,7 @@ const base = import.meta.env.BASE_URL;
                 </ul>
               </>
             )}
-          </div>
+          </nav>
         </aside>
 
         <article class="corn-content corn-col corn-col-sm-8 corn-col-lg-9">

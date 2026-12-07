@@ -8,4 +8,6 @@
   --cc-header--navlink--color--hover: var(--cc-black);
   --cc-header--navlink--background--hover: rgb(from var(--cc-gray-80) r g b / 6.8%);
   --cc-header--navlink--background--active: rgb(from var(--cc-gray-80) r g b / 15.8%);
+  --cc-header--navlink--current--color: var(--cc-gray-80);
+  --cc-header--navlink--current--underline: var(--cc-blue-60);
 }

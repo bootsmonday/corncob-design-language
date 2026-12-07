@@ -5,10 +5,56 @@
   display: flex;
   gap: var(--cc-size-0);
   line-height: 1;
-  padding: var(--cc-size-0) var(--cc-size-0) 0;
+  padding: var(--cc-size-0);
 
   .corn-link {
     line-height: 1;
+  }
+
+  .corn-button {
+    align-items: center;
+    background: transparent;
+    border-color: transparent;
+    color: var(--cc-header--navlink--color);
+    display: inline-flex;
+    height: var(--cc-button--height--sm);
+    padding: 0 var(--cc-size--5);
+
+    &:hover {
+      background: var(--cc-header--navlink--background--hover);
+      color: var(--cc-header--navlink--color--hover);
+    }
+
+    &:hover:focus-visible {
+      border-color: transparent;
+    }
+
+    &:active {
+      background: var(--cc-header--navlink--background--active);
+    }
+
+    &.corn-button--icon {
+      width: var(--cc-button--height--sm);
+    }
+  }
+
+  .corn-header--current {
+    color: var(--cc-header--navlink--current--color);
+    position: relative;
+
+    &::after {
+      background: var(--cc-header--navlink--current--underline);
+      border-radius: 999px;
+      bottom: -4px;
+      content: '';
+      height: 3px;
+      left: 0;
+      position: absolute;
+      text-decoration: none;
+
+      /* Animation setup */
+      width: 100%;
+    }
   }
 }
 

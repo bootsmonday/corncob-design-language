@@ -1,3 +1,10 @@
+:root {
+  /* modern-normalize.css sets a default line height of 1.15 which is too small for everyday use */
+
+  /* WCAG Level AA (1.4.12). Your default line height can be smaller (such as 1.2 or 1.4), provided containers expand cleanly without clipping or overlapping text if the user forces line-height: 1.5 */
+  line-height: calc(var(--cc-size-2) / var(--cc-size-0));
+}
+
 .corn-body {
   background: var(--cc-body--background);
   color: var(--cc-body--color);

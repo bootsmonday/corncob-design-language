@@ -7,7 +7,7 @@ import Logo from '../../../../dist/corncob-design-language.svg';
 import CodeSample from '../../layouts/partials/CodeSample.astro';
 import { Code } from 'astro/components';
 import headerTokens from '../../../../src/components/headers/header-tokens.css?raw';
-import { CornHeader, CornHeaderCompany, CornHeaderCompanyLogo, CornHeaderCompanyName, CornHeaderTitle, CornHeaderNav, CornHeaderActions, CornButtonBar, CornButton } from '@bootsmonday/corncob-design-language-react';
+import { CornHeader, CornHeaderCompany, CornHeaderCompanyLogo, CornHeaderCompanyName, CornHeaderTitle, CornHeaderNav, CornHeaderActions, CornButtonBar, CornButton, CornHeaderNavLink } from '@bootsmonday/corncob-design-language-react';
 import SpriteIcon from '../../layouts/partials/SpriteIcon.jsx';
 
 ## Overview
@@ -138,15 +138,15 @@ Do not:
 
   <CornHeaderNav>
     <CornButtonBar overflowLabel="More">
-      <CornButton key="Link 1" as="a" href="#" size="sm" current={true}>
+      <CornHeaderNavLink key="Link 1" as="a" href="#" size="sm" current={true}>
         Link 1
-      </CornButton>
-      <CornButton key="Link 2" as="a" href="#" size="sm">
+      </CornHeaderNavLink>
+      <CornHeaderNavLink key="Link 2" as="a" href="#" size="sm">
         Link 2
-      </CornButton>
-      <CornButton key="Link 3" as="a" href="#" size="sm">
+      </CornHeaderNavLink>
+      <CornHeaderNavLink key="Link 3" as="a" href="#" size="sm">
         Link 3
-      </CornButton>
+      </CornHeaderNavLink>
     </CornButtonBar>
   </CornHeaderNav>
 
@@ -179,15 +179,15 @@ Do not:
 
   <CornHeaderNav>
     <CornButtonBar overflowLabel="More">
-      <CornButton key="Link 1" as="a" href="#" size="sm">
+      <CornHeaderNavLink key="Link 1" as="a" href="#" size="sm" current={true}>
         Link 1
-      </CornButton>
-      <CornButton key="Link 2" as="a" href="#" size="sm">
+      </CornHeaderNavLink>
+      <CornHeaderNavLink key="Link 2" as="a" href="#" size="sm">
         Link 2
-      </CornButton>
-      <CornButton key="Link 3" as="a" href="#" size="sm">
+      </CornHeaderNavLink>
+      <CornHeaderNavLink key="Link 3" as="a" href="#" size="sm">
         Link 3
-      </CornButton>
+      </CornHeaderNavLink>
     </CornButtonBar>
   </CornHeaderNav>
 

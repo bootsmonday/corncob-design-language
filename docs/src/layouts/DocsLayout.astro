@@ -50,10 +50,10 @@ const base = import.meta.env.BASE_URL;
       </div>
       <div class="corn-row">
         <aside class="corn-sidebar corn-col corn-col-sm-4 corn-col-lg-3">
-          <nav class="corn-sidenav">
+          <nav class="corn-sidenav" aria-label="Site Navigation">
             <SideBar />
           </nav>
-          <nav class="corn-sidenav">
+          <nav class="corn-sidenav" aria-label="In-page Navigation">
             {allHeadings?.length !== 0 && (
               <>
                 <span>Contents:</span>

@@ -40,6 +40,7 @@
 
   .corn-header--current {
     color: var(--cc-header--navlink--current--color);
+    position: relative;
 
     &::after {
       background: var(--cc-header--navlink--current--underline);
@@ -48,7 +49,6 @@
       content: '';
       height: 3px;
       left: 0;
-      position: relative;
       position: absolute;
       text-decoration: none;
 

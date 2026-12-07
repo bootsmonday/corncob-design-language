@@ -68,7 +68,7 @@ export function CornHeaderTitle({ ref, as: Component = 'div', className = '', ch
 
 /**
  * Renders a linked header title with button styling.
- * @param {{ ref?: React.Ref<any>, as?: React.ElementType, className?: string, children: React.ReactNode }} param0
+ * @param {{ ref?: React.Ref<any>, as?: React.ElementType, current?: boolean, className?: string, children: React.ReactNode }} param0
  * @returns {JSX.Element}
  */
 export function CornHeaderTitleLink({ ref, as: Component = 'a', current = false, className = '', children, ...props }) {

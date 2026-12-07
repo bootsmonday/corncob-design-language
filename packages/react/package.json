@@ -33,6 +33,7 @@
   },
   "scripts": {
     "build": "node ./scripts/build-types.mjs",
+    "prepack": "npm run build",
     "typecheck": "node ./scripts/build-types.mjs --check",
     "test": "jest --config ./jest.config.cjs"
   },

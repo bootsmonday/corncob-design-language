@@ -26,6 +26,12 @@ const packTarball = (cwd, destination) => {
 };
 
 const forbidden = (entries, pattern) => entries.filter((entry) => pattern.test(entry));
+const ensureReactTypes = () => {
+  execFileSync(process.execPath, [path.join(root, 'packages/react/scripts/build-types.mjs')], {
+    cwd: root,
+    stdio: 'pipe',
+  });
+};
 
 describe('published package contents', () => {
   jest.setTimeout(60000);
@@ -67,6 +73,7 @@ describe('published package contents', () => {
   });
 
   test('the React package ships wrappers and public types only', () => {
+    ensureReactTypes();
     const entries = packEntries(path.join(root, 'packages/react'));
 
     expect(entries).toEqual(expect.arrayContaining([
@@ -153,6 +160,7 @@ describe('published package contents', () => {
   });
 
   test('packed React package resolves from an isolated consumer using a local core tarball', () => {
+    ensureReactTypes();
     const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'corncob-package-test-'));
     const tarballs = path.join(tempRoot, 'tarballs');
     const consumer = path.join(tempRoot, 'consumer');

@@ -37,7 +37,7 @@ Navigation Headers do not need to be used on splash pages, modal dialogs, or oth
     <nav class="corn-header--nav">
       <corn-button-bar class="corn-button-bar" overflow-label="More">
         {/*prettier-ignore*/}
-        <a href="#" class="corn-button corn-button--sm">Link 1</a>
+        <a href="#" class="corn-button corn-button--sm corn-header--current">Link 1</a>
         {/*prettier-ignore*/}
         <a href="#" class="corn-button corn-button--sm">Link 2</a>
         {/*prettier-ignore*/}
@@ -73,7 +73,7 @@ Navigation Headers do not need to be used on splash pages, modal dialogs, or oth
     <div class="corn-header--title">Title</div>
     <nav class="corn-header--nav">
       <corn-button-bar class="corn-button-bar" overflow-label="More">
-        <a href="#" class="corn-button corn-button--sm">
+        <a href="#" class="corn-button corn-button--sm corn-header--current">
           Link 1
         </a>
         <a href="#" class="corn-button corn-button--sm">
@@ -138,7 +138,7 @@ Do not:
 
   <CornHeaderNav>
     <CornButtonBar overflowLabel="More">
-      <CornButton key="Link 1" as="a" href="#" size="sm">
+      <CornButton key="Link 1" as="a" href="#" size="sm" current={true}>
         Link 1
       </CornButton>
       <CornButton key="Link 2" as="a" href="#" size="sm">

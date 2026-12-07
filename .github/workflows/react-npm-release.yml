@@ -74,6 +74,12 @@ jobs:
           CORE_VERSION=$(node -p "require('../../package.json').version.split('-')[0]")
           npm pkg set "peerDependencies.@bootsmonday/corncob-design-language=^${CORE_VERSION}"
 
+      - name: Align Vue core peer dependency to workspace core version
+        working-directory: packages/vue
+        run: |
+          CORE_VERSION=$(node -p "require('../../package.json').version.split('-')[0]")
+          npm pkg set "peerDependencies.@bootsmonday/corncob-design-language=^${CORE_VERSION}"
+
       - name: Refresh workspace lockfile after peer bump
         run: npm install --package-lock-only --ignore-scripts
 
@@ -243,6 +249,12 @@ jobs:
           CORE_VERSION=$(node -p "require('../../package.json').version.split('-')[0]")
           npm pkg set "peerDependencies.@bootsmonday/corncob-design-language=^${CORE_VERSION}"
 
+      - name: Align Vue core peer dependency to workspace core version
+        working-directory: packages/vue
+        run: |
+          CORE_VERSION=$(node -p "require('../../package.json').version.split('-')[0]")
+          npm pkg set "peerDependencies.@bootsmonday/corncob-design-language=^${CORE_VERSION}"
+
       - name: Refresh workspace lockfile after peer bump
         run: npm install --package-lock-only --ignore-scripts
 
@@ -276,17 +288,23 @@ jobs:
           CORE_VERSION=$(node -p "require('../../package.json').version.split('-')[0]")
           npm pkg set "peerDependencies.@bootsmonday/corncob-design-language=^${CORE_VERSION}"
 
+      - name: Align Vue core peer dependency to workspace core version
+        working-directory: packages/vue
+        run: |
+          CORE_VERSION=$(node -p "require('../../package.json').version.split('-')[0]")
+          npm pkg set "peerDependencies.@bootsmonday/corncob-design-language=^${CORE_VERSION}"
+
       - name: Refresh workspace lockfile after peer bump
         run: npm install --package-lock-only --ignore-scripts
 
       - name: Commit updated React peer dependency
         run: |
-          git add packages/react/package.json package-lock.json
+          git add packages/react/package.json packages/vue/package.json package-lock.json
           if git diff --cached --quiet; then
-            echo "No React peer dependency changes to commit."
+            echo "No workspace core peer dependency changes to commit."
           else
             CORE_VERSION=$(node -p "require('./package.json').version.split('-')[0]")
-            git commit -m "chore(react): sync core peer dependency and lockfile to ^${CORE_VERSION}"
+            git commit -m "chore(workspaces): sync core peer dependencies and lockfile to ^${CORE_VERSION}"
           fi
 
       - name: Stage release to npmjs

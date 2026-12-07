@@ -9,6 +9,13 @@ the "Changelog Release" GitHub Actions workflow.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-07
+
+### Added
+
+- header: Added styles for the current page indicator in the header navigation.
+
+
 ## [0.5.0] - 2026-12-05
 
 ### Changed

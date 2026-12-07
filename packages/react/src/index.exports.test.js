@@ -55,7 +55,9 @@ describe('react package export surface', () => {
       'CornHeaderCompanyLogo',
       'CornHeaderCompanyName',
       'CornHeaderNav',
+      'CornHeaderNavLink',
       'CornHeaderTitle',
+      'CornHeaderTitleLink',
       'CORN_TOOLTIP_POSITIONS',
       'CornTooltip',
     ];

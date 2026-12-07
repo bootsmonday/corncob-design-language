@@ -1,6 +1,6 @@
 import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
-import { CornHeader, CornHeaderActions, CornHeaderCompany, CornHeaderCompanyLogo, CornHeaderCompanyName, CornHeaderNav, CornHeaderTitle } from './header.jsx';
+import { CornHeader, CornHeaderActions, CornHeaderCompany, CornHeaderCompanyLogo, CornHeaderCompanyName, CornHeaderNav, CornHeaderNavLink, CornHeaderTitle, CornHeaderTitleLink } from './header.jsx';
 
 describe('CornHeader', () => {
   test('renders canonical header structure classes', () => {
@@ -59,5 +59,35 @@ describe('CornHeader', () => {
     );
 
     expect(ref.current).toBe(screen.getByText('Title Page').closest('.corn-header'));
+  });
+
+  test('applies current nav styling when current is true', () => {
+    render(
+      <CornHeader>
+        <CornHeaderNav>
+          <CornHeaderNavLink href="#" current>
+            Link 1
+          </CornHeaderNavLink>
+        </CornHeaderNav>
+      </CornHeader>
+    );
+
+    const link = screen.getByRole('link', { name: 'Link 1' });
+    expect(link).toHaveClass('corn-header--current');
+    expect(link).toHaveAttribute('aria-current', 'page');
+  });
+
+  test('renders linked header title with anchor semantics', () => {
+    render(
+      <CornHeader>
+        <CornHeaderTitle>
+          <CornHeaderTitleLink href="/title">Title Page</CornHeaderTitleLink>
+        </CornHeaderTitle>
+      </CornHeader>
+    );
+
+    const link = screen.getByRole('link', { name: 'Title Page' });
+    expect(link).toHaveAttribute('href', '/title');
+    expect(link).toHaveClass('corn-button');
   });
 });

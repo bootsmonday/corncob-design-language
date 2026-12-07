@@ -1,4 +1,5 @@
 import { joinClassNames } from '../../utils/class-names.js';
+import { CornButton } from '../buttons/button.jsx';
 
 /**
  * Renders a header component with the specified class name and children.
@@ -66,6 +67,19 @@ export function CornHeaderTitle({ ref, as: Component = 'div', className = '', ch
 }
 
 /**
+ * Renders a linked header title with button styling.
+ * @param {{ ref?: React.Ref<any>, as?: React.ElementType, className?: string, children: React.ReactNode }} param0
+ * @returns {JSX.Element}
+ */
+export function CornHeaderTitleLink({ ref, as: Component = 'a', current = false, className = '', children, ...props }) {
+  return (
+    <CornButton {...props} ref={ref} as={Component} aria-current={current ? 'page' : undefined} className={joinClassNames(current && 'corn-header--current', className)}>
+      {children}
+    </CornButton>
+  );
+}
+
+/**
  * Renders a header navigation component with the specified class name and children.
  * @param {{ ref?: React.Ref<any>, className?: string, children: React.ReactNode }} param0
  * @returns {JSX.Element}
@@ -75,6 +89,19 @@ export function CornHeaderNav({ ref, className = '', children, ...props }) {
     <nav {...props} ref={ref} className={joinClassNames('corn-header--nav', className)}>
       {children}
     </nav>
+  );
+}
+
+/**
+ * Renders a header nav link with optional current-page styling.
+ * @param {{ ref?: React.Ref<any>, as?: React.ElementType, current?: boolean, size?: string, className?: string, children: React.ReactNode, 'aria-current'?: string }} param0
+ * @returns {JSX.Element}
+ */
+export function CornHeaderNavLink({ ref, as: Component = 'a', current = false, size = 'sm', className = '', children, 'aria-current': ariaCurrent, ...props }) {
+  return (
+    <CornButton {...props} ref={ref} as={Component} size={size} aria-current={current ? (ariaCurrent ?? 'page') : ariaCurrent} className={joinClassNames(current && 'corn-header--current', className)}>
+      {children}
+    </CornButton>
   );
 }
 

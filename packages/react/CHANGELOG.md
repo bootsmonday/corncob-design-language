@@ -8,6 +8,13 @@ Entries are generated from markdown fragments in `.changelog/` using the React r
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-16
+
+### Changed
+
+- packaging: Publish compiled ESM and TypeScript declarations from `dist/` instead of JSX source. Importing the package no longer registers custom elements or reads `document`. Wrappers call `registerCornElements()` after hydration, and component types accept pass-through DOM attributes such as `href`, `id`, and `aria-*`.
+
+
 ### Changed
 
 - packaging: The package now publishes compiled ESM and TypeScript declarations from `dist/` instead of JSX source. Next.js does not need `transpilePackages` for this package.

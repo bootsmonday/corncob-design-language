@@ -58,6 +58,9 @@ const stagedPackageJson = {
   module: 'dist/corncob-design-language.esm.js',
   style: 'dist/corncob-design-language.css',
   exports: pkg.exports,
+  // The published entry is one bundled file. Registration runs at module
+  // scope, and the React package loads it with a side-effect import().
+  // These paths must stay listed or production bundlers can drop that file.
   sideEffects: [
     './dist/corncob-design-language.css',
     './dist/corncob-design-language.esm.js',

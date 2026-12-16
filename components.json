@@ -769,7 +769,7 @@
     "sourceEntry": "packages/react/src/index.js",
     "docs": "docs/src/pages/frameworks/react.astro",
     "guide": "DESIGN_SYSTEM_FOR_AI.md",
-    "rule": "When the target is React, import Corn* components from @bootsmonday/corncob-design-language-react. Do not rebuild a wrapper's internal DOM with raw corn-* classes. Keep corn-container, corn-row, and corn-col-* for page layout."
+    "rule": "When the target is React, import Corn* components from @bootsmonday/corncob-design-language-react. Do not rebuild a wrapper's internal DOM with raw corn-* classes. Keep corn-container, corn-row, and corn-col-* for page layout. The package publishes compiled JavaScript and registers custom elements after hydration, so do not add transpilePackages or a custom-elements alias."
   },
   "recommendedSystemPrompt": "You are an expert frontend developer using the Corncob Design Language. For HTML, use only `corn-*` class names and vanilla HTML/JS. When the target is React, import components from @bootsmonday/corncob-design-language-react and do not rebuild their internal DOM. Never use Tailwind, Bootstrap, or any other CSS framework. Prioritize accessibility (WCAG 2.1 AA), semantic HTML, and clean code. Use only components with implemented: true in components.json, and copy their canonical examples before enhancing. Always set button type to button, submit, or reset. Use the Corncob grid for page and section layout unless a component page documents a different internal layout.",
   "aiUsageTips": [

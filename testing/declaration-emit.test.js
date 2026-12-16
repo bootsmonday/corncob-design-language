@@ -45,12 +45,14 @@ describe('TypeScript declarations', () => {
     expect(declarationFilesUnder('dist')).toEqual([]);
     expect(declarationFilesUnder('packages/vue')).toEqual([]);
 
-    const reactTypes = declarationFilesUnder('packages/react/dist-types');
-    expect(reactTypes).toContain(path.join('packages/react/dist-types', 'index.d.ts'));
+    const reactTypes = declarationFilesUnder('packages/react/dist');
+    expect(reactTypes).toContain(path.join('packages/react/dist', 'index.d.ts'));
+    expect(reactTypes).toContain(path.join('packages/react/dist', 'components/links/link.d.ts'));
+    expect(reactTypes.some((file) => file.includes('custom-elements'))).toBe(false);
 
-    const boundary = fs.readFileSync(path.join(root, 'packages/react/dist-types/custom-elements.d.ts'), 'utf8');
-    expect(boundary).toContain('export {};');
-    expect(boundary).not.toMatch(/src\/components\//);
+    const linkTypes = fs.readFileSync(path.join(root, 'packages/react/dist/components/links/link.d.ts'), 'utf8');
+    expect(linkTypes).toContain('CornLink');
+    expect(linkTypes).not.toMatch(/src\/components\//);
 
     const pkg = readJson('package.json');
     expect(pkg.types).toBeUndefined();

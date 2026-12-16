@@ -9,7 +9,7 @@
     "checkJs": false,
     "declaration": true,
     "emitDeclarationOnly": true,
-    "outDir": "./dist-types",
+    "outDir": "./dist",
     "rootDir": "./src",
     "strict": false,
     "skipLibCheck": true,
@@ -25,7 +25,6 @@
     "src/**/*.test.js",
     "src/**/*.stickersheet.jsx",
     "src/stickersheets/**",
-    "src/custom-elements.js",
     "../../src",
     "../../dist"
   ]

@@ -1,38 +1,30 @@
 {
   "name": "@bootsmonday/corncob-design-language-react",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "React wrappers for Corncob EDL",
   "type": "module",
-  "main": "src/index.js",
-  "module": "src/index.js",
-  "types": "./dist-types/index.d.ts",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist-types/index.d.ts",
-      "default": "./src/index.js"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     }
   },
-  "sideEffects": [
-    "./src/custom-elements.js"
-  ],
+  "sideEffects": false,
   "files": [
-    "src/**/*.js",
-    "src/**/*.jsx",
-    "src/**/*.d.ts",
-    "dist-types/**/*.d.ts",
-    "CHANGELOG.md",
-    "!src/**/*.test.js",
-    "!src/**/*.stickersheet.jsx",
-    "!src/stickersheets/**",
-    "!dist-types/**/*.test.d.ts",
-    "!dist-types/**/*stickersheet*"
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
   ],
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
-    "build": "node ./scripts/build-types.mjs",
+    "build": "node ./scripts/build.mjs",
     "prepack": "npm run build",
     "typecheck": "node ./scripts/build-types.mjs --check",
     "test": "jest --config ./jest.config.cjs"

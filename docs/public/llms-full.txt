@@ -124,6 +124,7 @@ Packages
 - Styles, once per app: @bootsmonday/corncob-design-language/style.css
 - Peer dependency: React 19. ref is a normal prop.
 - The package entry is a client component ('use client'). Import it from a client boundary in the Next.js App Router.
+- The package publishes compiled JavaScript and .d.ts types. Do not add transpilePackages, and do not alias or stub custom element registration. Wrappers call registerCornElements() after hydration. Host attributes such as href, id, aria-*, and data-* are valid props.
 - Catalog field: components.json "react".
 
 Rules

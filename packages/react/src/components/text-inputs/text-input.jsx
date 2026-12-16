@@ -1,13 +1,13 @@
 import { useId } from 'react';
-import { FieldStatus, fieldItemClassName, resolveFieldLabel } from '../../common/field.jsx';
-import { CornFormItem } from '../../common/form-item.jsx';
+import { FieldStatus, fieldItemClassName, resolveFieldLabel } from '../../common/field.js';
+import { CornFormItem } from '../../common/form-item.js';
 import { joinClassNames, modifierClass } from '../../utils/class-names.js';
 
 const ASSISTIVE_SIZES = new Set(['xs', 'sm']);
 
 /**
  * Renders a text input component with the specified ref, size, label, id, status, status variant, placeholder, disabled state, class name, item class name, label class name, aria-invalid state, and children.
- * @param {*} param0 The props for the CornTextInput component.
+ * @param {Omit<import('../../types/host-props.js').CornHostProps<'input'>, 'size'> & { size?: string, label?: React.ReactNode, status?: React.ReactNode, statusVariant?: string, itemClassName?: string, labelClassName?: string, children?: React.ReactNode }} param0 The props for the CornTextInput component.
  * @returns {JSX.Element} The rendered CornTextInput component.
  */
 export function CornTextInput({ ref, size = 'md', label, id, status, statusVariant, placeholder, disabled, className = '', itemClassName = '', labelClassName, 'aria-invalid': ariaInvalid, children, ...inputProps }) {

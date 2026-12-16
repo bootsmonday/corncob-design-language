@@ -27,7 +27,7 @@ Corncob Design Language AI usage rules
 React generation
 
 - Use the React path for .jsx, .tsx, and requests that ask for React. Keep the vanilla path for HTML.
-- React 19. ref is a normal prop. The package entry is a client component ('use client').
+- React 19. ref is a normal prop. The package entry is a client component ('use client'). It publishes compiled JavaScript, so do not add transpilePackages. Wrappers register custom elements after hydration; do not stub that registration. Pass host attributes such as href, id, and aria-* through the component props.
 - Page layout still uses corn-container, corn-row, and corn-col-* around the components.
 - Copy the React example on the component page, or the form on /frameworks/react/, before changing content.
 - className is a string. Do not invent corn-* props or classes the wrapper already applies.

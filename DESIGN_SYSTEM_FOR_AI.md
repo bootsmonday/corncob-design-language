@@ -67,6 +67,9 @@ Use this path when the target is `.jsx` or `.tsx`, or the user asks for React. K
 - Styles, once per app: `@bootsmonday/corncob-design-language/style.css`
 - Peer dependency: React 19. `ref` is a normal prop.
 - The package entry is a client component (`'use client'`). In the Next.js App Router, import it from a client boundary.
+- The package publishes compiled JavaScript and `.d.ts` types. Do not set `transpilePackages` for it, and do not alias or stub custom-element registration.
+- Wrappers that render a Corncob custom element call `registerCornElements()` after hydration. Importing the package does not read `document`.
+- Pass host attributes through component props. `CornLink` accepts `href`, `id`, and `aria-*`. Every component accepts `id`, `data-*`, and event handlers that match its host element.
 - Machine-readable pointer: `components.json` field `react`.
 
 ### Rules

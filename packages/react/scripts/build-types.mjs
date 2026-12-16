@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, unlinkSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -7,7 +7,7 @@ const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const repoRoot = path.resolve(packageRoot, '../..');
 const tsc = path.join(repoRoot, 'node_modules/typescript/bin/tsc');
 const project = path.join(packageRoot, 'tsconfig.json');
-const typesDir = path.join(packageRoot, 'dist-types');
+const typesDir = path.join(packageRoot, 'dist');
 const checkOnly = process.argv.includes('--check');
 
 const normalize = (file) => {
@@ -65,12 +65,3 @@ if (leakedFiles.length > 0) {
 }
 
 mkdirSync(typesDir, { recursive: true });
-writeFileSync(
-  path.join(typesDir, 'custom-elements.d.ts'),
-  [
-    '// Resolves the side-effect import kept in the React component declarations.',
-    '// This stub must not import the vanilla component sources.',
-    'export {};',
-    '',
-  ].join('\n'),
-);

@@ -97,7 +97,21 @@ Use the React components in your project by importing them:
 
 <CodeSample id="react-import">
 ```js
-import { Button } from '@bootsmonday/corncob-design-language-react';
+import { CornButton, CornLink } from '@bootsmonday/corncob-design-language-react';
+```
+</CodeSample>
+
+In a Next.js App Router app, import the package from a Client Component. The published entry is compiled JavaScript, so `transpilePackages` is not required. Importing it does not register custom elements or read `document`. Wrappers register Corncob custom elements on the client after hydration, and component props accept host attributes such as `href`, `id`, and `aria-*`.
+
+<CodeSample id="react-next-import">
+```tsx
+'use client';
+
+import { CornLink } from '@bootsmonday/corncob-design-language-react';
+
+export function HelpLink() {
+  return <CornLink href="/help" id="help" aria-label="Help">Help</CornLink>;
+}
 ```
 </CodeSample>
 

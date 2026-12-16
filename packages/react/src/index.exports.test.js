@@ -3,6 +3,7 @@ import * as exportsSurface from './index.js';
 describe('react package export surface', () => {
   test('exports the expected public API symbols', () => {
     const expectedExports = [
+      'registerCornElements',
       'joinClassNames',
       'CornFormItem',
       'CornButton',

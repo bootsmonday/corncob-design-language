@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { CornFormItem } from '../../common/form-item.jsx';
+import { CornFormItem } from '../../common/form-item.js';
 import { withChoiceName } from '../../common/choice-name.js';
 import { joinClassNames, modifierClass } from '../../utils/class-names.js';
 
@@ -7,7 +7,7 @@ export const CORN_TOGGLE_SIZES = ['xs', 'sm', 'md', 'lg', 'xl'];
 
 /**
  * Renders a toggle component with the specified ref, id, name, label, class name, checked state, default checked state, disabled state, change handler, value, and children.
- * @param {*} param0 The props for the CornToggle component.
+ * @param {Omit<import('../../types/host-props.js').CornHostProps<'input'>, 'type'> & { label?: React.ReactNode, children?: React.ReactNode }} param0 The props for the CornToggle component.
  * @returns {JSX.Element} The rendered CornToggle component.
  */
 export function CornToggle({ ref, id, name, label, className = '', checked, defaultChecked = false, disabled = false, onChange, value, children, ...inputProps }) {
@@ -38,7 +38,7 @@ export function CornToggle({ ref, id, name, label, className = '', checked, defa
 
 /**
  * Renders a toggle group component with the specified ref, legend, name, size, class name, toggles class name, and children.
- * @param {*} param0 The props for the CornToggleGroup component.
+ * @param {import('../../types/host-props.js').CornHostProps<'fieldset'> & { legend?: React.ReactNode, name: string, size?: string, togglesClassName?: string, children: React.ReactNode }} param0 The props for the CornToggleGroup component.
  * @returns {JSX.Element} The rendered CornToggleGroup component.
  */
 export function CornToggleGroup({ ref, legend, name, size = 'md', className = '', togglesClassName = '', children, ...props }) {

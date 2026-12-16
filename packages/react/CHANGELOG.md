@@ -8,6 +8,12 @@ Entries are generated from markdown fragments in `.changelog/` using the React r
 
 ## [Unreleased]
 
+### Changed
+
+- packaging: The package now publishes compiled ESM and TypeScript declarations from `dist/` instead of JSX source. Next.js does not need `transpilePackages` for this package.
+- custom elements: Importing the React package no longer defines `corn-*` elements or reads `document`. Wrappers register elements once on the client after hydration through `registerCornElements()`.
+- types: Component props accept the host element's DOM attributes (`href`, `id`, `aria-*`, `data-*`, and event handlers) in addition to documented props.
+
 ## [0.3.0] - 2026-11-23
 
 ### Fixed

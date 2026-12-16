@@ -1,11 +1,11 @@
-import { CornFormItem } from '../../common/form-item.jsx';
+import { CornFormItem } from '../../common/form-item.js';
 import { withChoiceName } from '../../common/choice-name.js';
 import { joinClassNames } from '../../utils/class-names.js';
-import { CornCheckbox } from './checkbox.jsx';
+import { CornCheckbox } from './checkbox.js';
 
 /**
  * Renders a checkbox group component with the specified legend, name, inline display, and children.
- * @param {{ ref?: React.Ref<any>, legend?: string, name: string, inline?: boolean, className?: string, children: React.ReactNode }} param0
+ * @param {import('../../types/host-props.js').CornHostProps<'fieldset'> & { legend?: string, name: string, inline?: boolean, children: React.ReactNode }} param0
  * @returns {JSX.Element}
  */
 export function CornCheckboxGroup({ ref, legend, name, inline = false, className = '', children, ...props }) {

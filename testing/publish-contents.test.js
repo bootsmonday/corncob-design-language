@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const root = path.resolve(__dirname, '..');
 
@@ -72,6 +73,11 @@ describe('published package contents', () => {
     expect(manifest.peerDependencies).toBeUndefined();
     expect(manifest.scripts).toBeUndefined();
     expect(manifest.main).toBe('dist/corncob-design-language.umd.js');
+    expect(manifest.sideEffects).toEqual([
+      './dist/corncob-design-language.css',
+      './dist/corncob-design-language.esm.js',
+      './dist/corncob-design-language.umd.js',
+    ]);
   });
 
   test('the React package ships compiled JavaScript and public types only', () => {
@@ -327,6 +333,68 @@ describe('published package contents', () => {
         'if (await mod.registerCornElements() !== true) throw new Error("repeat registration failed");',
       ].join('\n'));
       execFileSync(process.execPath, ['register.mjs'], {
+        cwd: consumer,
+        stdio: 'pipe',
+      });
+
+      const installedCore = installedPackageDir(consumer, '@bootsmonday/corncob-design-language');
+      const coreManifest = JSON.parse(fs.readFileSync(path.join(installedCore, 'package.json'), 'utf8'));
+      expect(coreManifest.sideEffects).toEqual([
+        './dist/corncob-design-language.css',
+        './dist/corncob-design-language.esm.js',
+        './dist/corncob-design-language.umd.js',
+      ]);
+
+      const bootEntry = path.join(consumer, 'boot.js');
+      const productionBundle = path.join(consumer, 'production-bundle.js');
+      fs.writeFileSync(bootEntry, [
+        "import { registerCornElements } from '@bootsmonday/corncob-design-language-react';",
+        'export function boot() { return registerCornElements(); }',
+        '',
+      ].join('\n'));
+      execFileSync(path.join(root, 'node_modules/esbuild/bin/esbuild'), [
+        bootEntry,
+        '--bundle',
+        '--format=esm',
+        '--platform=browser',
+        '--minify',
+        '--tree-shaking=true',
+        `--outfile=${productionBundle}`,
+        '--external:react',
+        '--external:react/*',
+        '--external:react-dom',
+        '--external:react-dom/*',
+        '--log-level=warning',
+      ], {
+        cwd: consumer,
+        stdio: 'pipe',
+      });
+      const productionSource = fs.readFileSync(productionBundle, 'utf8');
+      expect(productionSource).toContain('customElements');
+      fs.writeFileSync(path.join(consumer, 'boot-check.mjs'), [
+        `import { Window } from ${JSON.stringify(happyDom)};`,
+        `const bundleUrl = ${JSON.stringify(pathToFileURL(productionBundle).href)};`,
+        'const window = new Window({ url: "https://example.test/" });',
+        'globalThis.window = window;',
+        'globalThis.document = window.document;',
+        'globalThis.customElements = window.customElements;',
+        'globalThis.HTMLElement = window.HTMLElement;',
+        'globalThis.Node = window.Node;',
+        'globalThis.Element = window.Element;',
+        'globalThis.DocumentFragment = window.DocumentFragment;',
+        'globalThis.MutationObserver = window.MutationObserver;',
+        'globalThis.Event = window.Event;',
+        'globalThis.CustomEvent = window.CustomEvent;',
+        'globalThis.getComputedStyle = window.getComputedStyle.bind(window);',
+        'globalThis.requestAnimationFrame = window.requestAnimationFrame.bind(window);',
+        'const mod = await import(bundleUrl);',
+        'if (globalThis.customElements.get("corn-button-bar")) throw new Error("production bundle registered elements at import");',
+        'if (await mod.boot() !== true) throw new Error("production bundle did not finish registration");',
+        'for (const name of ["corn-button-bar", "corn-expandable", "corn-popover", "corn-select", "corn-toast", "corn-tooltip"]) {',
+        '  if (!globalThis.customElements.get(name)) throw new Error(`${name} was not defined by the production bundle`);',
+        '}',
+      ].join('\n'));
+      execFileSync(process.execPath, ['boot-check.mjs'], {
         cwd: consumer,
         stdio: 'pipe',
       });

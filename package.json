@@ -30,6 +30,9 @@
   },
   "sideEffects": [
     "**/*.css",
+    "./dist/corncob-design-language.css",
+    "./dist/corncob-design-language.esm.js",
+    "./dist/corncob-design-language.umd.js",
     "./src/components/button-bars/button-bar.js",
     "./src/components/expandables/expandable.js",
     "./src/components/popovers/popover.js",

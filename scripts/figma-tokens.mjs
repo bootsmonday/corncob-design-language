@@ -459,6 +459,7 @@ function evaluateCalc(raw, resolved) {
     return null;
   }
 
+  // Evaluate a sanitized arithmetic expression built from resolved CSS calc() values.
   const value = Function(`"use strict"; return (${expression});`)();
   return typeof value === 'number' && Number.isFinite(value) ? round(value) : null;
 }

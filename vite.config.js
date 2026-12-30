@@ -52,6 +52,8 @@ function processIncludes(html, parentDir, parentLocals = {}, visited = new Set()
       content = fs.readFileSync(filePath, 'utf-8');
     } catch {
       console.error(`Cannot include file: ${src} (${filePath})`);
+      // Replace the include tag. The previous catch assigned a comment to
+      // `content` and continued, which left the original <include> in the page.
       result = result.replace(full, `<!-- Failed to include: ${src} -->`);
       continue;
     }

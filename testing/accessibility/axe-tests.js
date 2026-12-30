@@ -94,6 +94,7 @@ const summarizeViolations = (results) => results.flatMap((entry) => {
     }
   }
 
+  // Docs import this Chromium-shaped JSON and expect no browser field.
   const docsResults = results
     .filter((entry) => entry.browser === 'chromium')
     .map(({ browser: _browser, ...entry }) => entry);

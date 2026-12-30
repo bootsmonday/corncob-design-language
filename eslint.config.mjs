@@ -26,6 +26,7 @@ export default [
       'testing/backstop/backstop_data/bitmaps_test/**',
       'testing/backstop/backstop_data/ci_report/**',
       'testing/backstop/backstop_data/html_report/**',
+      // BackstopJS vendor engine scripts copied into the repo in 9f54978.
       'testing/backstop/backstop_data/engine_scripts/**',
       '.release/**',
     ],

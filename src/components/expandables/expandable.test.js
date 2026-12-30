@@ -109,6 +109,63 @@ describe('CornExpandable', () => {
     expect(second.details.open).toBe(true);
   });
 
+  test('leaves expandables with a different name open', () => {
+    const group = document.createElement('div');
+    const first = createExpandable({ name: 'group-a', open: true });
+    const second = createExpandable({ name: 'group-b' });
+    group.append(first.host, second.host);
+    document.body.appendChild(group);
+
+    second.summary.click();
+
+    expect(first.details.open).toBe(true);
+    expect(second.details.open).toBe(true);
+  });
+
+  test('does not group expandables that have no name', () => {
+    const group = document.createElement('div');
+    const first = createExpandable({ open: true });
+    const second = createExpandable();
+    group.append(first.host, second.host);
+    document.body.appendChild(group);
+
+    second.summary.click();
+
+    expect(first.details.open).toBe(true);
+    expect(second.details.open).toBe(true);
+  });
+
+  test('stops grouping after the name attribute is removed', () => {
+    const group = document.createElement('div');
+    const first = createExpandable({ name: 'corn-single', open: true });
+    const second = createExpandable({ name: 'corn-single' });
+    group.append(first.host, second.host);
+    document.body.appendChild(group);
+
+    first.details.removeAttribute('name');
+    second.details.removeAttribute('name');
+    second.summary.click();
+
+    expect(first.details.open).toBe(true);
+    expect(second.details.open).toBe(true);
+  });
+
+  test('picks up a name added after connect when toggling', () => {
+    const group = document.createElement('div');
+    const first = createExpandable({ open: true });
+    const second = createExpandable();
+    group.append(first.host, second.host);
+    document.body.appendChild(group);
+
+    first.details.setAttribute('name', 'late-group');
+    second.details.setAttribute('name', 'late-group');
+    second.summary.click();
+    finishTransition(first.content);
+
+    expect(first.details.open).toBe(false);
+    expect(second.details.open).toBe(true);
+  });
+
   test('removes listeners when disconnected', () => {
     const { host, details, summary } = createExpandable();
     document.body.appendChild(host);

@@ -138,6 +138,37 @@ describe('CornButtonBar', () => {
     expect(bar.style.visibility).toBe('');
   });
 
+  test('returns overflow items to the bar when they fit again', () => {
+    const bar = createButtonBar({ buttonCount: 4 });
+    const items = Array.from(bar.querySelectorAll(':scope > .corn-button'));
+
+    items.forEach((item, index) => {
+      Object.defineProperty(item, 'offsetTop', {
+        configurable: true,
+        get: () => (index >= 2 ? 40 : 0),
+      });
+    });
+    Object.defineProperty(bar.querySelector('.corn-button-bar--more'), 'offsetTop', {
+      configurable: true,
+      get: () => 0,
+    });
+
+    bar._moveOverflowingItems();
+    expect(bar.querySelectorAll('.corn-button-bar--more corn-popover .corn-button')).toHaveLength(2);
+
+    items.forEach((item) => {
+      Object.defineProperty(item, 'offsetTop', {
+        configurable: true,
+        get: () => 0,
+      });
+    });
+
+    bar._moveOverflowingItems();
+
+    expect(bar.querySelectorAll('.corn-button-bar--more corn-popover .corn-button')).toHaveLength(0);
+    expect(bar.querySelectorAll(':scope > .corn-button')).toHaveLength(4);
+  });
+
   test('disconnects the resize observer when removed from the document', () => {
     const bar = createButtonBar();
     const observer = resizeObserverInstances[0];

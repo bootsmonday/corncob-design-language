@@ -9,8 +9,11 @@ const readText = (relativePath) => fs.readFileSync(path.join(root, relativePath)
 
 const listFiles = (dir, predicate) => fs.readdirSync(dir).filter((name) => predicate(name, path.join(dir, name)));
 
+// Kept for the commented-out manifest version check below.
+const _pkg = readJson('package.json');
 const catalog = readJson('components.json');
 const tokens = readJson('tokens.json');
+const _layouts = readJson('layouts.json');
 
 const sourceComponentDirs = listFiles(path.join(root, 'src/components'), (_, fullPath) => fs.statSync(fullPath).isDirectory());
 
@@ -18,9 +21,9 @@ const tokenFiles = listFiles(path.join(root, 'src/tokens'), (name) => name.endsW
 
 describe('AI catalog sync', () => {
   // test('manifest versions match package.json', () => {
-  //   expect(catalog.version).toBe(pkg.version);
-  //   expect(tokens.metadata.version).toBe(pkg.version);
-  //   expect(layouts.version).toBe(pkg.version);
+  //   expect(catalog.version).toBe(_pkg.version);
+  //   expect(tokens.metadata.version).toBe(_pkg.version);
+  //   expect(_layouts.version).toBe(_pkg.version);
   // });
 
   test('every catalog component has an explicit implemented flag', () => {

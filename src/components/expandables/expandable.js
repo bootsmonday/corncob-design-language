@@ -85,6 +85,8 @@ export class CornExpandable extends CornHTMLElement {
     this.details = this.shadowRoot.querySelector('slot[name="details"]').assignedElements()[0];
     this.summary = this.details.querySelector('summary');
     this.content = this.details.querySelector('.corn-expandable--content');
+    // Read the attribute directly. Browsers expose HTMLDetailsElement.name, but
+    // the Jest happy-dom environment leaves that property undefined.
     const groupName = this.details.getAttribute('name');
     if (groupName) {
       this.detailCollection = this.parentNode.querySelectorAll(`[name="${groupName}"]`);
@@ -139,9 +141,12 @@ export class CornExpandable extends CornHTMLElement {
   _toggle = (evt) => {
     evt.preventDefault();
 
+    // Re-query on toggle so items added or renamed after connect still join the group.
     const groupName = this.details.getAttribute('name');
     if (groupName) {
       this.detailCollection = this.parentNode.querySelectorAll(`[name="${groupName}"]`);
+    } else {
+      this.detailCollection = null;
     }
 
     if (this.detailCollection?.length > 0) {

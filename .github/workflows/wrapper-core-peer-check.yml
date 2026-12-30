@@ -21,4 +21,5 @@ jobs:
           node-version: 24
 
       - name: Check wrapper packages require the current core version
+        # Includes the private Vue workspace package so its core peer cannot drift.
         run: node scripts/sync-wrapper-core-peers.mjs --check

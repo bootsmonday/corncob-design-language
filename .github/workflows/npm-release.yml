@@ -264,6 +264,8 @@ jobs:
       - name: Sync wrapper core peer dependencies
         run: |
           node scripts/sync-wrapper-core-peers.mjs
+          # Vue stays in this add list: the package is private, but peer sync
+          # still rewrites packages/vue/package.json when the core version bumps.
           git add packages/react/package.json packages/vue/package.json package-lock.json
           if git diff --cached --quiet; then
             echo "Wrapper core peer dependencies already match the released core version."

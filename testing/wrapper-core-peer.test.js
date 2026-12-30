@@ -63,6 +63,9 @@ describe('wrapper core version policy', () => {
 
     expect(readJson('packages/react/package.json').peerDependencies.react).toBe('^19.0.0');
     expect(readJson('packages/react/package.json').peerDependencies['react-dom']).toBe('^19.0.0');
+    // Vue is private, but it is still a workspace wrapper, so the same core
+    // peer policy applies.
+    expect(readJson('packages/vue/package.json').private).toBe(true);
 
     for (const relativePath of ['packages/react/package.json', 'packages/vue/package.json']) {
       const manifest = readJson(relativePath);
@@ -107,6 +110,27 @@ describe('wrapper core version policy', () => {
       const result = runSyncAllowFailure(['--check', '--root', fixtureRoot], fixtureRoot);
       expect(result.status).not.toBe(0);
       expect(result.output).toMatch(/peerDependencies\.@bootsmonday\/corncob-design-language is missing/);
+    } finally {
+      fs.rmSync(fixtureRoot, { recursive: true, force: true });
+    }
+  });
+
+  test('--check fails when the private Vue package peer range drifts', () => {
+    const fixtureRoot = makeFixtureRoot();
+
+    try {
+      writeJson(fixtureRoot, 'packages/vue/package.json', {
+        name: '@bootsmonday/corncob-design-language-vue',
+        private: true,
+        peerDependencies: {
+          [corePackage]: '^0.5.0',
+          vue: '^3.5.0',
+        },
+      });
+
+      const result = runSyncAllowFailure(['--check', '--root', fixtureRoot], fixtureRoot);
+      expect(result.status).not.toBe(0);
+      expect(result.output).toMatch(/packages\/vue\/package.json peerDependencies\.@bootsmonday\/corncob-design-language is \^0\.5\.0/);
     } finally {
       fs.rmSync(fixtureRoot, { recursive: true, force: true });
     }

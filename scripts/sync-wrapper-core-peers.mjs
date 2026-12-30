@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
  * Keep React (and Vue) wrapper peer ranges aligned with the workspace core version.
+ * Vue is private and unpublished, but it remains a workspace wrapper and is still synced.
  *
  * Policy: wrapper packages always require the current plain JS core version.
  * The published range is `^<core version>` with prerelease suffixes stripped.
@@ -16,6 +17,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const CORE_PACKAGE = '@bootsmonday/corncob-design-language';
+// Vue stays in this list even though packages/vue is private. Private only
+// blocks npm publish; the unpublished stub is still a workspace package, and
+// docs plus the release workflows still expect its core peer range to match.
 const WRAPPER_MANIFESTS = [
   'packages/react/package.json',
   'packages/vue/package.json',

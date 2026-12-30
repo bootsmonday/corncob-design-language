@@ -1,7 +1,8 @@
 {
   "name": "@bootsmonday/corncob-design-language-vue",
   "version": "0.1.0",
-  "description": "Vue wrappers for Corncob EDL",
+  "private": true,
+  "description": "Unpublished Vue wrappers for Corncob EDL. Private until the package is ready to ship.",
   "type": "module",
   "main": "src/index.js",
   "module": "src/index.js",

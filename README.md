@@ -70,11 +70,11 @@ npm install @bootsmonday/corncob-design-language@beta
 
 ### 3. Include in Your Project
 
-Option A: Use the compiled CSS and JS files
+Option A: Use the compiled CSS and JS files from the installed package
 
 ```html
-<link rel="stylesheet" href="./corncob-design-language.css" />
-<script type="module" src="/assets/corncob-design-language.esm.js"></script>
+<link rel="stylesheet" href="./node_modules/@bootsmonday/corncob-design-language/dist/corncob-design-language.css" />
+<script type="module" src="./node_modules/@bootsmonday/corncob-design-language/dist/corncob-design-language.esm.js"></script>
 ```
 
 Option B: ES Modules
@@ -93,6 +93,7 @@ The Vue workspace package (`packages/vue`) is private and unpublished. Do not in
 ```tsx
 'use client';
 
+import '@bootsmonday/corncob-design-language/style.css';
 import { CornButton, CornLink } from '@bootsmonday/corncob-design-language-react';
 
 export function Example() {

@@ -1,6 +1,6 @@
 import { createContext, useContext, useId } from 'react';
 import { joinClassNames } from '../../utils/class-names.js';
-import { CornButton } from '../buttons/button.js';
+import { CornButton } from '../buttons/button.jsx';
 import { useCornElements } from '../../use-corn-elements.js';
 
 export const CORN_POPOVER_POSITIONS = ['top', 'top-right', 'top-left', 'right', 'right-top', 'right-bottom', 'bottom', 'bottom-right', 'bottom-left', 'left', 'left-top', 'left-bottom'];

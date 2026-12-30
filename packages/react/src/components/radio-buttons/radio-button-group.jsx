@@ -1,7 +1,7 @@
-import { CornFormItem } from '../../common/form-item.js';
+import { CornFormItem } from '../../common/form-item.jsx';
 import { withChoiceName } from '../../common/choice-name.js';
 import { joinClassNames } from '../../utils/class-names.js';
-import { CornRadioButton } from './radio-button.js';
+import { CornRadioButton } from './radio-button.jsx';
 
 /**
  * Renders a radio button group component with the specified legend, name, inline state, class name, and children.

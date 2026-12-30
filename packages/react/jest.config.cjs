@@ -14,7 +14,8 @@ module.exports = {
   moduleNameMapper: {
     '^@bootsmonday/corncob-design-language$': '<rootDir>/../../src/index.js',
     '\\.(css|less|scss|sass)$': 'identity-obj-proxy',
-    // Source files are .jsx but import each other with the .js extension that the build emits.
+    // Dist files import each other with .js. Keep resolving that form in Jest
+    // if a source file still uses the compiled specifier.
     '^(\\.{1,2}/.*)\\.js$': '$1',
   },
 };

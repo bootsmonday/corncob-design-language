@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { CornFormItem } from '../../common/form-item.js';
+import { CornFormItem } from '../../common/form-item.jsx';
 import { withChoiceName } from '../../common/choice-name.js';
 import { joinClassNames, modifierClass } from '../../utils/class-names.js';
 

@@ -71,6 +71,9 @@ jobs:
       - name: Test
         run: npm test --if-present
 
+      - name: Check wrapper packages require the current core version
+        run: node scripts/sync-wrapper-core-peers.mjs --check
+
       - name: Smoke test base package tarball
         run: npm test -- --runInBand testing/publish-contents.test.js --testNamePattern='plain package|packed core package'
 
@@ -226,6 +229,9 @@ jobs:
       - name: Test
         run: npm test --if-present
 
+      - name: Check wrapper packages require the current core version
+        run: node scripts/sync-wrapper-core-peers.mjs --check
+
       - name: Smoke test base package tarball
         run: npm test -- --runInBand testing/publish-contents.test.js --testNamePattern='plain package|packed core package'
 
@@ -248,6 +254,17 @@ jobs:
           npm version "${{ inputs.release_type }}" -m "chore(release): %s"
           VERSION=$(node -p "require('./package.json').version")
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Sync wrapper core peer dependencies
+        run: |
+          node scripts/sync-wrapper-core-peers.mjs
+          git add packages/react/package.json packages/vue/package.json package-lock.json
+          if git diff --cached --quiet; then
+            echo "Wrapper core peer dependencies already match the released core version."
+          else
+            CORE_VERSION=$(node -p "require('./package.json').version.split('-')[0]")
+            git commit -m "chore(workspaces): sync core peer dependencies and lockfile to ^${CORE_VERSION}"
+          fi
 
       - name: Stage release package
         run: npm run release:stage

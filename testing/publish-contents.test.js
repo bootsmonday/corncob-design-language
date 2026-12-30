@@ -88,6 +88,7 @@ describe('published package contents', () => {
       'package.json',
       'README.md',
       'CHANGELOG.md',
+      'LICENSE',
       'dist/index.js',
       'dist/index.d.ts',
       'dist/register-elements.js',
@@ -264,7 +265,10 @@ describe('published package contents', () => {
 
       const installedReact = installedPackageDir(consumer, '@bootsmonday/corncob-design-language-react');
       const reactManifest = JSON.parse(fs.readFileSync(path.join(installedReact, 'package.json'), 'utf8'));
-      expect(reactManifest.version).toBe('0.6.0');
+      const workspaceReactManifest = JSON.parse(fs.readFileSync(path.join(root, 'packages/react/package.json'), 'utf8'));
+      expect(reactManifest.version).toBe(workspaceReactManifest.version);
+      expect(reactManifest.license).toBe('BSL-1.0');
+      expect(fs.existsSync(path.join(installedReact, 'LICENSE'))).toBe(true);
       expect(reactManifest.main).toBe('./dist/index.js');
       expect(reactManifest.types).toBe('./dist/index.d.ts');
       expect(reactManifest.exports['.'].default).toBe('./dist/index.js');

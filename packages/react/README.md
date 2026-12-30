@@ -8,6 +8,14 @@ npm install @bootsmonday/corncob-design-language-react @bootsmonday/corncob-desi
 
 The package publishes compiled JavaScript and TypeScript declarations. Application bundlers do not need to transpile it.
 
+## Support
+
+React 19 is the only supported React version. Install `react` and `react-dom` `^19.0.0`.
+
+This package always requires the current plain JavaScript release of `@bootsmonday/corncob-design-language`. The peer range is `^` plus that core version. When the core package version changes, the React peer range is updated to match.
+
+This package is licensed under the [Boost Software License 1.0](./LICENSE), the same license as the core package.
+
 ## Next.js App Router
 
 Import the components from a Client Component. The package entry includes `'use client'`. Load the stylesheet once from the core package.
@@ -44,7 +52,7 @@ Each component accepts the attributes of its host element in addition to its doc
 
 ## Migration from 0.5.x
 
-0.6.0 is a breaking change:
+0.7.0 is a breaking change:
 
 - The published entry is `dist/index.js` (compiled ESM) plus `dist/index.d.ts`. JSX source under `src/` is no longer in the package. Remove `transpilePackages` for this package.
 - Deep imports such as `@bootsmonday/corncob-design-language-react/src/...` and `src/custom-elements.js` are gone. Import from `@bootsmonday/corncob-design-language-react`.

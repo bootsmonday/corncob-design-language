@@ -137,7 +137,7 @@ function applyAlpha(color, alpha) {
   };
 }
 
-function parseDimension(value, entry) {
+function parseDimension(value) {
   const pxMatch = value.match(/^(-?[0-9.]+)px$/);
   if (pxMatch) {
     return { value: round(parseFloat(pxMatch[1])), unit: 'px' };
@@ -459,7 +459,7 @@ function evaluateCalc(raw, resolved) {
     return null;
   }
 
-  // eslint-disable-next-line no-new-func
+  // Evaluate a sanitized arithmetic expression built from resolved CSS calc() values.
   const value = Function(`"use strict"; return (${expression});`)();
   return typeof value === 'number' && Number.isFinite(value) ? round(value) : null;
 }

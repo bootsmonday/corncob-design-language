@@ -61,7 +61,7 @@ export class CornCopyButton extends CornHTMLElement {
           //this._copyMessage.textContent = '';
         }, 500);
       },
-      (err) => {
+      () => {
         this._copyMessage.textContent = this._copyfailure || 'Failed to copy';
       }
     );

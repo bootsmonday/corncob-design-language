@@ -31,6 +31,7 @@ Full contract: `DESIGN_SYSTEM_FOR_AI.md`, `layouts.json`, `llms.txt`, and `docs/
 
 - `npm test` — unit tests, including the AI catalog sync check
 - `npm run lint:css` — Stylelint
+- `npm run lint:js` — ESLint
 - `npm run changelog:check` — required fragment when `src/` changes
 - `npm run dev` — component gallery at http://localhost:5173
 - `npm run docs:dev` — documentation site

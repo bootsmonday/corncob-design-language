@@ -1,4 +1,3 @@
-import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { CornExpandable, CornAccordion, CornExpandableSummary, CornExpandableContent } from '../../index.js';
 function SummaryIcon({ icon }) {

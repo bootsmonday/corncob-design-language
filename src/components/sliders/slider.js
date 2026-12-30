@@ -5,7 +5,7 @@ export class CornSlider extends CornHTMLElement {
   static get observedAttributes() {
     return ['position'];
   }
-  attributeChangedCallback(name, oldValue, newValue) {}
+  attributeChangedCallback(_name, _oldValue, _newValue) {}
 
   connectedCallback() {
     this._cacheElements();

@@ -1,6 +1,5 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
-import viteString from 'vite-plugin-string';
 import path from 'node:path';
 import fs from 'node:fs';
 import react from '@vitejs/plugin-react';
@@ -51,9 +50,11 @@ function processIncludes(html, parentDir, parentLocals = {}, visited = new Set()
     let content;
     try {
       content = fs.readFileSync(filePath, 'utf-8');
-    } catch (err) {
+    } catch {
       console.error(`Cannot include file: ${src} (${filePath})`);
-      content = `<!-- Failed to include: ${src} -->`;
+      // Replace the include tag. The previous catch assigned a comment to
+      // `content` and continued, which left the original <include> in the page.
+      result = result.replace(full, `<!-- Failed to include: ${src} -->`);
       continue;
     }
 

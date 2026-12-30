@@ -88,6 +88,8 @@ import '@bootsmonday/corncob-design-language';
 
 Install `@bootsmonday/corncob-design-language-react` alongside this package. The React package publishes compiled JavaScript. In the Next.js App Router, import it from a Client Component and load `style.css` once. Do not add `transpilePackages` for the React package, and do not stub custom-element registration. Wrappers register Corncob custom elements after hydration. See `packages/react/README.md`.
 
+The Vue workspace package (`packages/vue`) is private and unpublished. Do not install `@bootsmonday/corncob-design-language-vue` from npm.
+
 ```tsx
 'use client';
 

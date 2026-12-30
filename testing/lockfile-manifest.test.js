@@ -139,8 +139,13 @@ describe('lockfile workspace manifests', () => {
     const { lockfile, manifestsByLockPath } = loadRepoLockfileState();
     const drift = collectLockfileManifestDrift({ manifestsByLockPath, lockfile });
 
+    // Vue stays in this list: private packages remain workspaces, and the
+    // lockfile still has to match packages/vue/package.json.
     expect(Object.keys(manifestsByLockPath).sort()).toEqual(['', 'packages/react', 'packages/vue']);
     expect(drift).toEqual([]);
+    // This assertion reads packages/vue/package.json, not package-lock.json.
+    // npm does not copy `private` into the Vue lockfile entry.
+    expect(manifestsByLockPath['packages/vue'].private).toBe(true);
   });
 
   test('fails when an in-memory lockfile has a mismatched React peer range', () => {

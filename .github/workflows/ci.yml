@@ -43,6 +43,8 @@ jobs:
         run: npm test
 
       - name: Run workspace package tests
+        # Vue stays in wrappers:test. The package is private, but it is still a
+        # workspace; skipping it would hide a broken Vue workspace script.
         run: npm run wrappers:test
 
       - name: Stylelint

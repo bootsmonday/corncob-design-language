@@ -248,11 +248,17 @@ jobs:
             exit 1
           fi
 
-      - name: Bump version and create tag
+      # Keep the clean-tree check, version bump, and staging order from the
+      # original workflow: staging reads the bumped package.json version.
+      # Create the annotated v* tag only after the wrapper peer-sync commit so
+      # the tag and GitHub release match the source that was published.
+      - name: Bump version without tagging
         id: bump
         run: |
-          npm version "${{ inputs.release_type }}" -m "chore(release): %s"
+          npm version "${{ inputs.release_type }}" --no-git-tag-version
           VERSION=$(node -p "require('./package.json').version")
+          git add package.json package-lock.json
+          git commit -m "chore(release): ${VERSION}"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Sync wrapper core peer dependencies
@@ -265,6 +271,11 @@ jobs:
             CORE_VERSION=$(node -p "require('./package.json').version.split('-')[0]")
             git commit -m "chore(workspaces): sync core peer dependencies and lockfile to ^${CORE_VERSION}"
           fi
+
+      - name: Tag the final release commit
+        run: |
+          VERSION="${{ steps.bump.outputs.version }}"
+          git tag -a "v${VERSION}" -m "chore(release): ${VERSION}"
 
       - name: Stage release package
         run: npm run release:stage

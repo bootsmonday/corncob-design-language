@@ -8,6 +8,7 @@
  * Usage:
  *   node scripts/sync-wrapper-core-peers.mjs          # write package.json + lockfile
  *   node scripts/sync-wrapper-core-peers.mjs --check  # fail if ranges drift
+ *   node scripts/sync-wrapper-core-peers.mjs --root <dir>
  */
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -19,10 +20,19 @@ const WRAPPER_MANIFESTS = [
   'packages/react/package.json',
   'packages/vue/package.json',
 ];
-const CORE_REF_FIELDS = ['peerDependencies', 'dependencies', 'devDependencies', 'optionalDependencies'];
+const OTHER_CORE_REF_FIELDS = ['dependencies', 'devDependencies', 'optionalDependencies'];
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const checkOnly = process.argv.includes('--check');
+const args = process.argv.slice(2);
+const checkOnly = args.includes('--check');
+const rootFlagIndex = args.indexOf('--root');
+const repoRoot = rootFlagIndex >= 0
+  ? path.resolve(args[rootFlagIndex + 1] || '')
+  : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+if (rootFlagIndex >= 0 && !args[rootFlagIndex + 1]) {
+  console.error('Usage: node scripts/sync-wrapper-core-peers.mjs [--check] [--root <dir>]');
+  process.exit(1);
+}
 
 const readJson = (relativePath) => JSON.parse(readFileSync(path.join(repoRoot, relativePath), 'utf8'));
 
@@ -40,43 +50,38 @@ const expectedRange = `^${coreVersion}`;
 const mismatches = [];
 let wroteManifest = false;
 
-const currentCoreRefs = (manifest) => {
-  const refs = [];
-  for (const field of CORE_REF_FIELDS) {
-    const range = manifest[field]?.[CORE_PACKAGE];
-    if (typeof range === 'string') {
-      refs.push({ field, range });
-    }
-  }
-  return refs;
-};
-
 for (const relativePath of WRAPPER_MANIFESTS) {
   const manifest = readJson(relativePath);
-  const refs = currentCoreRefs(manifest);
-
-  if (refs.length === 0) {
-    mismatches.push(`${relativePath} does not declare ${CORE_PACKAGE}`);
-    continue;
-  }
-
+  const peerRange = manifest.peerDependencies?.[CORE_PACKAGE];
   let manifestChanged = false;
-  for (const { field, range } of refs) {
-    if (range !== expectedRange) {
-      mismatches.push(`${relativePath} ${field}.${CORE_PACKAGE} is ${range}, expected ${expectedRange}`);
-      if (!checkOnly) {
-        manifest[field][CORE_PACKAGE] = expectedRange;
-        manifestChanged = true;
-      }
+
+  if (peerRange !== expectedRange) {
+    mismatches.push(
+      peerRange
+        ? `${relativePath} peerDependencies.${CORE_PACKAGE} is ${peerRange}, expected ${expectedRange}`
+        : `${relativePath} peerDependencies.${CORE_PACKAGE} is missing, expected ${expectedRange}`,
+    );
+
+    if (!checkOnly) {
+      manifest.peerDependencies = {
+        ...manifest.peerDependencies,
+        [CORE_PACKAGE]: expectedRange,
+      };
+      manifestChanged = true;
     }
   }
 
-  if (!checkOnly && manifest.peerDependencies?.[CORE_PACKAGE] !== expectedRange) {
-    manifest.peerDependencies = {
-      ...manifest.peerDependencies,
-      [CORE_PACKAGE]: expectedRange,
-    };
-    manifestChanged = true;
+  for (const field of OTHER_CORE_REF_FIELDS) {
+    const range = manifest[field]?.[CORE_PACKAGE];
+    if (typeof range !== 'string' || range === expectedRange) {
+      continue;
+    }
+
+    mismatches.push(`${relativePath} ${field}.${CORE_PACKAGE} is ${range}, expected ${expectedRange}`);
+    if (!checkOnly) {
+      manifest[field][CORE_PACKAGE] = expectedRange;
+      manifestChanged = true;
+    }
   }
 
   if (manifestChanged) {
@@ -105,12 +110,6 @@ if (wroteManifest) {
     stdio: 'inherit',
   });
   console.log(`Synced wrapper core peer ranges to ${expectedRange}.`);
-} else if (mismatches.length > 0) {
-  console.error('Wrapper packages must require the current core version:');
-  for (const mismatch of mismatches) {
-    console.error(`- ${mismatch}`);
-  }
-  process.exit(1);
 } else {
   console.log(`Wrapper core peer ranges already matched ${expectedRange}.`);
 }

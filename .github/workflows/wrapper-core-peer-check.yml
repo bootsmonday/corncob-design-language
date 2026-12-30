@@ -1,0 +1,24 @@
+name: Wrapper Core Peer Check
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  wrapper-core-peer-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Check wrapper packages require the current core version
+        run: node scripts/sync-wrapper-core-peers.mjs --check

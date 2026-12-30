@@ -17,7 +17,8 @@
   "files": [
     "dist",
     "README.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "LICENSE"
   ],
   "publishConfig": {
     "access": "public",
@@ -37,6 +38,7 @@
     "url": "https://github.com/bootsmonday/corncob-design-language/issues"
   },
   "homepage": "https://github.com/bootsmonday/corncob-design-language",
+  "license": "BSL-1.0",
   "peerDependencies": {
     "@bootsmonday/corncob-design-language": "^0.6.0",
     "react": "^19.0.0",

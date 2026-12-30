@@ -68,20 +68,8 @@ jobs:
       - name: Build core package
         run: npm run build
 
-      - name: Align core peer dependency to workspace core version
-        working-directory: packages/react
-        run: |
-          CORE_VERSION=$(node -p "require('../../package.json').version.split('-')[0]")
-          npm pkg set "peerDependencies.@bootsmonday/corncob-design-language=^${CORE_VERSION}"
-
-      - name: Align Vue core peer dependency to workspace core version
-        working-directory: packages/vue
-        run: |
-          CORE_VERSION=$(node -p "require('../../package.json').version.split('-')[0]")
-          npm pkg set "peerDependencies.@bootsmonday/corncob-design-language=^${CORE_VERSION}"
-
-      - name: Refresh workspace lockfile after peer bump
-        run: npm install --package-lock-only --ignore-scripts
+      - name: Sync wrapper core peer dependencies
+        run: node scripts/sync-wrapper-core-peers.mjs
 
       - name: Test React package
         working-directory: packages/react
@@ -243,20 +231,8 @@ jobs:
       - name: Build core package
         run: npm run build
 
-      - name: Align core peer dependency to workspace core version
-        working-directory: packages/react
-        run: |
-          CORE_VERSION=$(node -p "require('../../package.json').version.split('-')[0]")
-          npm pkg set "peerDependencies.@bootsmonday/corncob-design-language=^${CORE_VERSION}"
-
-      - name: Align Vue core peer dependency to workspace core version
-        working-directory: packages/vue
-        run: |
-          CORE_VERSION=$(node -p "require('../../package.json').version.split('-')[0]")
-          npm pkg set "peerDependencies.@bootsmonday/corncob-design-language=^${CORE_VERSION}"
-
-      - name: Refresh workspace lockfile after peer bump
-        run: npm install --package-lock-only --ignore-scripts
+      - name: Sync wrapper core peer dependencies
+        run: node scripts/sync-wrapper-core-peers.mjs
 
       - name: Test React package
         working-directory: packages/react
@@ -282,20 +258,8 @@ jobs:
           VERSION=$(node -p "require('./package.json').version")
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
-      - name: Align core peer dependency to workspace core version
-        working-directory: packages/react
-        run: |
-          CORE_VERSION=$(node -p "require('../../package.json').version.split('-')[0]")
-          npm pkg set "peerDependencies.@bootsmonday/corncob-design-language=^${CORE_VERSION}"
-
-      - name: Align Vue core peer dependency to workspace core version
-        working-directory: packages/vue
-        run: |
-          CORE_VERSION=$(node -p "require('../../package.json').version.split('-')[0]")
-          npm pkg set "peerDependencies.@bootsmonday/corncob-design-language=^${CORE_VERSION}"
-
-      - name: Refresh workspace lockfile after peer bump
-        run: npm install --package-lock-only --ignore-scripts
+      - name: Sync wrapper core peer dependencies
+        run: node scripts/sync-wrapper-core-peers.mjs
 
       - name: Commit updated React peer dependency
         run: |

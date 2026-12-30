@@ -57,6 +57,8 @@
     "docs:preview": "npm run build -w @bootsmonday/corncob-design-language-react && npm run docs:sync-dist && cd docs && astro preview --host --port 4322",
     "wrappers:build": "npm run -w @bootsmonday/corncob-design-language-react build && npm run -w @bootsmonday/corncob-design-language-vue build",
     "wrappers:test": "npm run -w @bootsmonday/corncob-design-language-react test && npm run -w @bootsmonday/corncob-design-language-vue test",
+    "wrappers:sync-core": "node scripts/sync-wrapper-core-peers.mjs",
+    "wrappers:check-core": "node scripts/sync-wrapper-core-peers.mjs --check",
     "test": "jest",
     "test:watch": "jest --watch",
     "lint:css": "stylelint src/**/*.css",

@@ -85,8 +85,9 @@ export class CornExpandable extends CornHTMLElement {
     this.details = this.shadowRoot.querySelector('slot[name="details"]').assignedElements()[0];
     this.summary = this.details.querySelector('summary');
     this.content = this.details.querySelector('.corn-expandable--content');
-    if (this.details.name) {
-      this.detailCollection = this.parentNode.querySelectorAll(`[name="${this.details.name}"]`);
+    const groupName = this.details.getAttribute('name');
+    if (groupName) {
+      this.detailCollection = this.parentNode.querySelectorAll(`[name="${groupName}"]`);
     } else {
       this.detailCollection = null;
     }
@@ -137,6 +138,11 @@ export class CornExpandable extends CornHTMLElement {
    */
   _toggle = (evt) => {
     evt.preventDefault();
+
+    const groupName = this.details.getAttribute('name');
+    if (groupName) {
+      this.detailCollection = this.parentNode.querySelectorAll(`[name="${groupName}"]`);
+    }
 
     if (this.detailCollection?.length > 0) {
       let closingDetail = null;

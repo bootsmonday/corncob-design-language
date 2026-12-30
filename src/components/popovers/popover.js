@@ -271,11 +271,6 @@ export class CornPopover extends CornHTMLElement {
       this.classList.add(`${this.classPrefix}${position}`);
     };
 
-    const positionAxis = (position) => {
-      const primary = position.split('-')[0];
-      return primary === 'left' || primary === 'right' ? 'horizontal' : 'vertical';
-    };
-
     const getMirroredPosition = (position) => {
       const [primary, secondary] = position.split('-');
       const mirrorPrimary = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' }[primary] || primary;

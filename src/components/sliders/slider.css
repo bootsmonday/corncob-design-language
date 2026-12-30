@@ -1,7 +1,10 @@
 @import './slider-tokens.css';
 
 /*
-  Note: It may look like the there are duplicate styles declarations for the different pseudo-elements, but you can not combine them because of the way css handles selector errors and it will result in the entire rule being ignored: https://www.w3.org/TR/css-syntax-3/#style-rules
+  Note: It may look like the there are duplicate styles declarations for the different
+  pseudo-elements, but you can not combine them because of the way css handles selector
+  errors and it will result in the entire rule being ignored:
+  https://www.w3.org/TR/css-syntax-3/#style-rules
 */
 .corn-slider {
   display: flex;

@@ -1,4 +1,3 @@
-import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { CornExpandable, CornExpandableContent, CornExpandableSummary, CornPanelMenu, CornPanelMenuItem, CornPanelMenuSubmenu } from '../../index.js';
 

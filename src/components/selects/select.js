@@ -27,7 +27,6 @@ export class CornSelect extends CornHTMLElement {
   #value = [];
   #observer = null;
   #isRendering = false;
-  #list = null;
 
   _generateUuid() {
     if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {

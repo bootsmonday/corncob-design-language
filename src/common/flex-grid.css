@@ -59,8 +59,8 @@
 
 /* Flex Grid */
 
-/* Don't use gap, as it will add width messing with the columns 
- Instead, use negative margins on the row and padding on the columns to create gutters 
+/* Don't use gap, as it will add width messing with the columns
+ Instead, use negative margins on the row and padding on the columns to create gutters
  This allows the columns to maintain their width while still having gutters between them
  Gap works for grid, but not for flexbox, so we have to use this method for our flex grid */
 .row {

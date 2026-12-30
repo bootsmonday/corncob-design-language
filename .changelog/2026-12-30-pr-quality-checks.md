@@ -1,0 +1,6 @@
+---
+type: Fixed
+scope: testing
+---
+
+Pull requests now run unit tests, package checks, Stylelint, and ESLint. Accordion expandables look up sibling items by the details `name` attribute so exclusive groups close correctly.

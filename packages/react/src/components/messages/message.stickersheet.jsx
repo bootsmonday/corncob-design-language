@@ -1,4 +1,3 @@
-import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { CornMessage, CornMessageContent, CornMessageStatus, CornMessageTitle } from '../../index.js';
 

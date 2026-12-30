@@ -5,6 +5,26 @@ const path = require('path');
 
 const PORT = process.env.PORT || '5173';
 const STICKERSHEETS_URL = `http://localhost:${PORT}/stickersheets`;
+const BROWSERS = (process.env.AXE_BROWSERS || 'chromium,firefox,webkit')
+  .split(',')
+  .map((name) => name.trim())
+  .filter(Boolean);
+
+const componentName = (stickerSheet) => stickerSheet
+  .replace('.html', '')
+  .replace(/-/g, ' ')
+  .replace(/\b\w/g, (char) => char.toUpperCase());
+
+const summarizeViolations = (results) => results.flatMap((entry) => {
+  if (entry.error) {
+    return [`${entry.browser} ${entry.stickerSheet}: ${entry.error}`];
+  }
+
+  return (entry.results.violations || []).map((violation) => {
+    const nodes = violation.nodes.map((node) => node.target.join(' ')).join(', ');
+    return `${entry.browser} ${entry.stickerSheet}: ${violation.id} (${violation.help}) [${nodes}]`;
+  });
+});
 
 (async () => {
   const stickersheetsDir = path.resolve(__dirname, '..', '..', 'stickersheets');
@@ -14,56 +34,82 @@ const STICKERSHEETS_URL = `http://localhost:${PORT}/stickersheets`;
   const stickerSheets = directoryEntries
     .filter((entry) => entry.isFile() && entry.name !== 'index.html')
     .map((entry) => entry.name);
-  const results = [];
 
   if (stickerSheets.length === 0) {
-    console.log('No stickersheets found to analyze.');
-    return;
+    console.error('No stickersheets found to analyze.');
+    process.exit(1);
   }
 
   await fs.mkdir(resultsDir, { recursive: true });
 
-  const browser = await playwright.chromium.launch({ headless: true });
+  const results = [];
 
-  try {
-    const context = await browser.newContext();
-    const page = await context.newPage();
-
-    for (const stickerSheet of stickerSheets) {
-      const pageUrl = `${STICKERSHEETS_URL}/${stickerSheet}`;
-
-      try {
-        await page.goto(pageUrl, { waitUntil: 'networkidle' });
-        await page.addStyleTag({
-          content: 'html, body { background: #ffffff  !important; }'
-        });
-        const axeResults = await new AxeBuilder({ page }).analyze();
-        let component = stickerSheet.replace('.html', '')
-        .replace(/-/g, ' ')
-        .replace(/\b\w/g, (char) => char.toUpperCase());
-        results.push({
-          stickerSheet,
-          component,
-          pageUrl,
-          results: axeResults,
-        });
-
-        console.log(`Collected axe results for ${stickerSheet}`);
-      } catch (error) {
-        results.push({
-          stickerSheet,
-          pageUrl,
-          error: error.message,
-        });
-        console.error(`Error analyzing accessibility for ${stickerSheet}`, error);
-      }
+  for (const browserName of BROWSERS) {
+    const browserType = playwright[browserName];
+    if (!browserType) {
+      console.error(`Unknown Playwright browser: ${browserName}`);
+      process.exit(1);
     }
 
-    await fs.writeFile(outputFile, JSON.stringify(results, null, 2), 'utf8');
-    console.log(`Saved combined axe results to ${outputFile}`);
+    const browser = await browserType.launch({ headless: true });
 
-    await context.close();
-  } finally {
-    await browser.close();
+    try {
+      const context = await browser.newContext();
+      const page = await context.newPage();
+
+      for (const stickerSheet of stickerSheets) {
+        const pageUrl = `${STICKERSHEETS_URL}/${stickerSheet}`;
+
+        try {
+          await page.goto(pageUrl, { waitUntil: 'networkidle' });
+          await page.addStyleTag({
+            content: 'html, body { background: #ffffff  !important; }',
+          });
+          const axeResults = await new AxeBuilder({ page }).analyze();
+          results.push({
+            browser: browserName,
+            stickerSheet,
+            component: componentName(stickerSheet),
+            pageUrl,
+            results: axeResults,
+          });
+
+          const violationCount = axeResults.violations.length;
+          console.log(`Collected axe results for ${stickerSheet} in ${browserName} (${violationCount} violations)`);
+        } catch (error) {
+          results.push({
+            browser: browserName,
+            stickerSheet,
+            component: componentName(stickerSheet),
+            pageUrl,
+            error: error.message,
+          });
+          console.error(`Error analyzing accessibility for ${stickerSheet} in ${browserName}`, error);
+        }
+      }
+
+      await context.close();
+    } finally {
+      await browser.close();
+    }
   }
-})();
+
+  const docsResults = results
+    .filter((entry) => entry.browser === 'chromium')
+    .map(({ browser: _browser, ...entry }) => entry);
+
+  await fs.writeFile(outputFile, JSON.stringify(docsResults, null, 2), 'utf8');
+  console.log(`Saved Chromium axe results to ${outputFile}`);
+
+  const failures = summarizeViolations(results);
+  if (failures.length > 0) {
+    console.error(`Accessibility checks failed (${failures.length}):`);
+    failures.forEach((failure) => console.error(`- ${failure}`));
+    process.exit(1);
+  }
+
+  console.log(`Accessibility checks passed in ${BROWSERS.join(', ')}.`);
+})().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

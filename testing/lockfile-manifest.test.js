@@ -143,9 +143,8 @@ describe('lockfile workspace manifests', () => {
     // lockfile still has to match packages/vue/package.json.
     expect(Object.keys(manifestsByLockPath).sort()).toEqual(['', 'packages/react', 'packages/vue']);
     expect(drift).toEqual([]);
-    // npm does not copy `private` into this workspace lockfile entry. The
-    // publish guard lives on packages/vue/package.json; this check still
-    // requires the Vue workspace lockfile entry to exist and match.
+    // This assertion reads packages/vue/package.json, not package-lock.json.
+    // npm does not copy `private` into the Vue lockfile entry.
     expect(manifestsByLockPath['packages/vue'].private).toBe(true);
   });
 

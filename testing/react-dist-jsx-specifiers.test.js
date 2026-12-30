@@ -5,9 +5,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const root = path.resolve(__dirname, '..');
-const reactRoot = path.join(root, 'packages/react');
-const distDir = path.join(reactRoot, 'dist');
-const helperUrl = pathToFileURL(path.join(reactRoot, 'scripts/jsx-specifiers.mjs')).href;
+const helperUrl = pathToFileURL(path.join(root, 'packages/react/scripts/jsx-specifiers.mjs')).href;
 
 const callHelper = (fn, arg) => JSON.parse(execFileSync(process.execPath, [
   '--input-type=module',
@@ -30,14 +28,10 @@ const writeFixture = (files) => {
 describe('React dist JSX specifiers', () => {
   jest.setTimeout(120000);
 
-  test('built .js and .d.ts files contain no .jsx module specifiers', () => {
-    execFileSync('npm', ['run', 'build', '--silent'], {
-      cwd: reactRoot,
-      stdio: 'pipe',
-    });
-
-    expect(callHelper('findDistJsxSpecifiers', distDir)).toEqual([]);
-  });
+  // The React build scans packages/react/dist after rewrite and fails if any
+  // .js or .d.ts file still contains a .jsx module specifier. These tests
+  // cover the scanner and rewrite without touching the live dist directory,
+  // which other suites rebuild in parallel.
 
   test('catches a planted from specifier in JavaScript and declarations', () => {
     const directory = writeFixture({

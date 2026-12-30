@@ -30,7 +30,7 @@ npm install @bootsmonday/corncob-design-language@latest
 
 ### Include Styles
 
-This contains the base styles for all the components and design tokens. You can also import individual component styles if you want to reduce the amount of CSS included in your project.
+The published package ships one bundled stylesheet. It contains the base styles, design tokens, and styles for every component. Import that file once. The package exports are `.` and `./style.css`. Individual component CSS files are not published as package exports.
 
 <CodeSample id="css-import-js">
 ```js
@@ -38,16 +38,17 @@ import '@bootsmonday/corncob-design-language/style.css';
 ```
 </CodeSample>
 
-HTML version:
+HTML version, using the CSS file from the installed package:
+
 <CodeSample id="css-import-html">
 ```html
-<link rel="stylesheet" href="./corncob-design-language.css" />
+<link rel="stylesheet" href="./node_modules/@bootsmonday/corncob-design-language/dist/corncob-design-language.css" />
 ```
 </CodeSample>
 
 ### Include Scripts
 
-You can also include the JavaScript file for any components that require behavior. This is optional and only needed for components that have interactive behavior.
+You can also include the JavaScript file for any components that require behavior. This is optional and only needed for components that have interactive behavior. Importing the JavaScript entry does not load the stylesheet.
 
 <CodeSample id="js-import">
 
@@ -55,11 +56,11 @@ You can also include the JavaScript file for any components that require behavio
 import '@bootsmonday/corncob-design-language';
 ```
 </CodeSample>
-HTML version:
+HTML version, using the ESM file from the installed package:
 
 <CodeSample id="js-import-html">
 ```html
-<script type="module" src="/assets/corncob-design-language.esm.js"></script>
+<script type="module" src="./node_modules/@bootsmonday/corncob-design-language/dist/corncob-design-language.esm.js"></script>
 ```
 </CodeSample>
 ### Use Markup
@@ -93,18 +94,23 @@ npm install react react-dom @bootsmonday/corncob-design-language
 ```
 </CodeSample>
 
-Use the React components in your project by importing them:
+Use the React components in your project by importing them. Load the core stylesheet once. The React package does not ship CSS.
 
 <CodeSample id="react-import">
 ```js
+import '@bootsmonday/corncob-design-language/style.css';
 import { CornButton, CornLink } from '@bootsmonday/corncob-design-language-react';
 ```
 </CodeSample>
 
-In a Next.js App Router app, import the package from a Client Component. The published entry is compiled JavaScript, so `transpilePackages` is not required. Importing it does not register custom elements or read `document`. Wrappers register Corncob custom elements on the client after hydration, and component props accept host attributes such as `href`, `id`, and `aria-*`.
+In a Next.js App Router app, import the package from a Client Component. The published entry is compiled JavaScript, so `transpilePackages` is not required. Importing it does not register custom elements or read `document`. Wrappers register Corncob custom elements on the client after hydration, and component props accept host attributes such as `href`, `id`, and `aria-*`. Load the core stylesheet once from the root layout.
 
 <CodeSample id="react-next-import">
 ```tsx
+// app/layout.tsx
+import '@bootsmonday/corncob-design-language/style.css';
+
+// app/help-link.tsx
 'use client';
 
 import { CornLink } from '@bootsmonday/corncob-design-language-react';

@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { assertPublishedCoreSourcemaps, CORE_SOURCEMAPS } from './core-package-sourcemaps.js';
 
 const root = path.resolve(__dirname, '..');
 
@@ -36,6 +37,16 @@ const ensureReactBuild = () => {
 
 const installedPackageDir = (consumer, name) => path.join(consumer, 'node_modules', name);
 
+const listFiles = (directory, prefix = '') => {
+  const found = [];
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const relative = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) found.push(...listFiles(path.join(directory, entry.name), relative));
+    else found.push(relative);
+  }
+  return found;
+};
+
 describe('published package contents', () => {
   jest.setTimeout(180000);
 
@@ -54,7 +65,9 @@ describe('published package contents', () => {
       'CHANGELOG.md',
       'dist/corncob-design-language.css',
       'dist/corncob-design-language.esm.js',
+      'dist/corncob-design-language.esm.js.map',
       'dist/corncob-design-language.umd.js',
+      'dist/corncob-design-language.umd.js.map',
       'DESIGN_SYSTEM_FOR_AI.md',
       'tokens.json',
       'components.json',
@@ -63,7 +76,9 @@ describe('published package contents', () => {
       'llms-full.txt',
     ]));
 
-    expect(forbidden(entries, /\.(map|html|svg)$/)).toEqual([]);
+    expect(entries.filter((entry) => entry.endsWith('.map')).sort()).toEqual([...CORE_SOURCEMAPS].sort());
+    expect(forbidden(entries, /\.(html|svg)$/)).toEqual([]);
+    assertPublishedCoreSourcemaps(path.join(root, '.release/npm/package'), entries);
     expect(forbidden(entries, /(^|\/)(src|packages|docs|testing|stickersheets|node_modules)\//)).toEqual([]);
     expect(entries.some((entry) => entry.endsWith('.d.ts'))).toBe(false);
 
@@ -179,6 +194,7 @@ describe('published package contents', () => {
       for (const asset of ['tokens.json', 'components.json', 'layouts.json', 'llms.txt', 'CHANGELOG.md']) {
         expect(fs.existsSync(path.join(installedCore, asset))).toBe(true);
       }
+      assertPublishedCoreSourcemaps(installedCore, listFiles(installedCore));
 
       const css = fs.readFileSync(path.join(installedCore, styleExport), 'utf8');
       const relativeUrls = [...css.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)]

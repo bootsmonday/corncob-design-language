@@ -12,7 +12,9 @@ const pkg = JSON.parse(readFileSync(path.join(projectRoot, 'package.json'), 'utf
 const publishedFiles = [
   'dist/corncob-design-language.css',
   'dist/corncob-design-language.esm.js',
+  'dist/corncob-design-language.esm.js.map',
   'dist/corncob-design-language.umd.js',
+  'dist/corncob-design-language.umd.js.map',
   'DESIGN_SYSTEM_FOR_AI.md',
   'tokens.json',
   'components.json',
@@ -69,7 +71,9 @@ const stagedPackageJson = {
   files: [
     'dist/corncob-design-language.css',
     'dist/corncob-design-language.esm.js',
+    'dist/corncob-design-language.esm.js.map',
     'dist/corncob-design-language.umd.js',
+    'dist/corncob-design-language.umd.js.map',
     'DESIGN_SYSTEM_FOR_AI.md',
     'tokens.json',
     'components.json',

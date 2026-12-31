@@ -8,7 +8,9 @@
   "files": [
     "dist/corncob-design-language.css",
     "dist/corncob-design-language.esm.js",
+    "dist/corncob-design-language.esm.js.map",
     "dist/corncob-design-language.umd.js",
+    "dist/corncob-design-language.umd.js.map",
     "DESIGN_SYSTEM_FOR_AI.md",
     "tokens.json",
     "components.json",

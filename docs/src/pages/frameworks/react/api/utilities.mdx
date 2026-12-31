@@ -82,17 +82,17 @@ joinClassNames('corn-button', false, null, undefined, 'extra');
 
 ## CornFormItem
 
-Renders the shared form-item wrapper used by field components and groups. Default host is a `div` with class `corn-form--item`.
+Renders the shared form-item wrapper used by field components and groups. The published type is generic on the host: `CornFormItem<Host extends React.ElementType = 'div'>`. Default host is a `div` with class `corn-form--item`.
 
 ### Props
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `as` | `React.ElementType` | `'div'` | Host element or component. Groups pass `'fieldset'`. |
+| `as` | `Host` (`Host extends React.ElementType`) | `'div'` | Host type parameter. Default `'div'`. Groups pass `'fieldset'`. |
 | `className` | `string` | `''` | Merged after `corn-form--item`. |
 | `children` | `React.ReactNode` |  | Optional. Rendered inside the host. |
-| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the host chosen by `as`. |
-| host attributes | HTML attributes for the host |  | Remaining props are forwarded to the host element. |
+| `ref` | Host ref type |  | Ref type follows the host: `React.Ref<HTMLDivElement>` by default, `React.Ref<HTMLFieldSetElement>` for `as="fieldset"`. Forwarded to the host chosen by `as`. |
+| host attributes | `CornHostProps<Host>` |  | Props are typed from the chosen host (`React.ComponentProps<Host>` plus `data-*`). `as="fieldset"` accepts `disabled`, `form`, and `name`. The default `div` rejects them. Remaining props are forwarded to the host element. |
 
 ### Events and callbacks
 

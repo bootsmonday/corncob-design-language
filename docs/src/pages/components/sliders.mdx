@@ -8,6 +8,8 @@ import { Code } from 'astro/components';
 import sliderTokens from '../../../../src/components/sliders/slider-tokens.css?raw';
 import { CornSlider } from '@bootsmonday/corncob-design-language-react';
 
+export const base = import.meta.env.BASE_URL;
+
 ## Sliders
 
 Sliders are used to allow users to select a value from a range. They can be used in forms, settings, and anywhere else where a range selection is needed.
@@ -131,6 +133,8 @@ The `xl` size is the largest size available for sliders. It is designed for use 
 </CodeSample>
 
 ## React Variant
+
+See the <a href={base + `frameworks/react/api/sliders/`}>React API reference</a>.
 
 <CornSlider id="slider-react" name="corn-slider-react" label="Adjust the Corn Slider:" min="0" max="100" value="50" />
 

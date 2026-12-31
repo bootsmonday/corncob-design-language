@@ -9,6 +9,8 @@ import { Code } from 'astro/components';
 import toggleTokens from '../../../../src/components/toggles/toggle-tokens.css?raw';
 import { CornToggleGroup, CornToggle } from '@bootsmonday/corncob-design-language-react';
 
+export const base = import.meta.env.BASE_URL;
+
 ## Toggles
 
 Toggles allow users to select one option from a set of mutually exclusive options. Corncob toggles are styled native radio buttons.
@@ -613,6 +615,9 @@ Icon toggles are a variation of the default toggle that uses icons instead of te
 
 
 ## React Variant
+
+See the <a href={base + `frameworks/react/api/toggles/`}>React API reference</a>.
+
 <CornToggleGroup legend="Group Label" name="example-disabled" size="sm">
   <CornToggle value="one" defaultChecked>One</CornToggle>
   <CornToggle value="two">Two</CornToggle>

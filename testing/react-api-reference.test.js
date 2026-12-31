@@ -1,11 +1,13 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { checkReactApiReference, collectDocumentedExports, collectPublicExports, diffExportSurface, loadPublicExports } from './react-api-reference.js';
+import { checkReactApiReference, checkReactVariantApiLinks, collectDocumentedExports, collectPublicExports, diffExportSurface, loadPublicExports } from './react-api-reference.js';
 
 const root = path.resolve(__dirname, '..');
 const indexPath = path.join(root, 'packages/react/src/index.js');
 const docsDirectory = path.join(root, 'docs/src/pages/frameworks/react');
+const componentsDirectory = path.join(root, 'docs/src/pages/components');
+const apiDirectory = path.join(root, 'docs/src/pages/frameworks/react/api');
 
 const writeFixture = (files) => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'react-api-reference-'));
@@ -141,5 +143,94 @@ describe('React API reference drift', () => {
       missingFromDocs: ['CornBadge'],
       extraInDocs: ['CornCard'],
     });
+  });
+});
+
+describe('React Variant API cross-links', () => {
+  test('links every component page with a React Variant heading to an existing API page', () => {
+    const result = checkReactVariantApiLinks({ componentsDirectory, apiDirectory });
+
+    expect(result.pagesWithHeading.length).toBeGreaterThan(0);
+    expect(result.missingLinks).toEqual([]);
+    expect(result.missingApiPages).toEqual([]);
+  });
+
+  test('fails when a React Variant heading is missing its API link', () => {
+    const directory = writeFixture({
+      'components/popovers.mdx': '## React Variant\n\n<ReactPopoverExample />\n',
+      'api/popovers.mdx': '## CornPopover\n',
+    });
+
+    const result = checkReactVariantApiLinks({
+      componentsDirectory: path.join(directory, 'components'),
+      apiDirectory: path.join(directory, 'api'),
+    });
+
+    expect(result.pagesWithHeading).toEqual(['popovers']);
+    expect(result.missingLinks).toEqual(['popovers']);
+    expect(result.missingApiPages).toEqual([]);
+  });
+
+  test('fails when a React Variant link points at an API page that does not exist', () => {
+    const directory = writeFixture({
+      'components/popovers.mdx': '## React Variant\n\nSee the <a href={base + `frameworks/react/api/missing-page/`}>React API reference</a>.\n',
+      'api/popovers.mdx': '## CornPopover\n',
+    });
+
+    const result = checkReactVariantApiLinks({
+      componentsDirectory: path.join(directory, 'components'),
+      apiDirectory: path.join(directory, 'api'),
+    });
+
+    expect(result.pagesWithHeading).toEqual(['popovers']);
+    expect(result.missingLinks).toEqual(['popovers']);
+    expect(result.missingApiPages).toEqual(['missing-page']);
+  });
+
+  test('ignores component pages that have no React Variant heading', () => {
+    const directory = writeFixture({
+      'components/badges.mdx': '## Badges\n\nNo React variant on this page.\n',
+      'api/badges.mdx': '## CornBadge\n',
+    });
+
+    const result = checkReactVariantApiLinks({
+      componentsDirectory: path.join(directory, 'components'),
+      apiDirectory: path.join(directory, 'api'),
+    });
+
+    expect(result.pagesWithHeading).toEqual([]);
+    expect(result.missingLinks).toEqual([]);
+    expect(result.missingApiPages).toEqual([]);
+  });
+
+  test('fails when the matching API page file is missing', () => {
+    const directory = writeFixture({
+      'components/popovers.mdx': '## React Variant\n\nSee the <a href={base + `frameworks/react/api/popovers/`}>React API reference</a>.\n',
+    });
+
+    const result = checkReactVariantApiLinks({
+      componentsDirectory: path.join(directory, 'components'),
+      apiDirectory: path.join(directory, 'api'),
+    });
+
+    expect(result.pagesWithHeading).toEqual(['popovers']);
+    expect(result.missingLinks).toEqual([]);
+    expect(result.missingApiPages).toEqual(['popovers']);
+  });
+
+  test('accepts the plural React Variants heading when the API page exists', () => {
+    const directory = writeFixture({
+      'components/messages.mdx': '## React Variants\n\nSee the <a href={base + `frameworks/react/api/messages/`}>React API reference</a>.\n',
+      'api/messages.mdx': '## CornMessage\n',
+    });
+
+    const result = checkReactVariantApiLinks({
+      componentsDirectory: path.join(directory, 'components'),
+      apiDirectory: path.join(directory, 'api'),
+    });
+
+    expect(result.pagesWithHeading).toEqual(['messages']);
+    expect(result.missingLinks).toEqual([]);
+    expect(result.missingApiPages).toEqual([]);
   });
 });

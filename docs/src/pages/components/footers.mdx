@@ -11,6 +11,7 @@ import SpriteIcon from '../../layouts/partials/SpriteIcon.jsx';
 
 import { CornFooter, CornFooterIntro, CornFooterContent, CornFooterSection, CornFooterSocial, CornFooterCopyright, CornLink } from '@bootsmonday/corncob-design-language-react';
 
+export const base = import.meta.env.BASE_URL;
 
 ## Overview
 
@@ -219,6 +220,8 @@ Footers should be avoided when they would add unnecessary clutter to the page or
 <hr />
 
 ## React Variant
+
+See the <a href={base + `frameworks/react/api/footers/`}>React API reference</a>.
 
   <CornFooter>
     <CornFooterIntro>

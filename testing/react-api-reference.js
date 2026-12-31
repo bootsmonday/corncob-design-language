@@ -3,6 +3,8 @@ import path from 'node:path';
 
 const DOCUMENTED_EXPORT = /data-react-api=["']([A-Za-z0-9_]+)["']/g;
 const DOC_EXTENSIONS = new Set(['.astro', '.mdx', '.md', '.html']);
+const REACT_VARIANT_HEADING = /^## React Variants?\s*$/m;
+const API_PATH = /frameworks\/react\/api\/([a-z0-9-]+)\//;
 
 /**
  * Collect public export names from a loaded module namespace.
@@ -97,4 +99,75 @@ export async function checkReactApiReference({ indexPath, docsDirectory }) {
     documentedNames,
     ...diffExportSurface(exportedNames, documentedNames),
   };
+}
+
+/**
+ * Return the first non-empty line after a React Variant heading, or null.
+ *
+ * @param {string} source
+ * @returns {string | null}
+ */
+export function lineAfterReactVariantHeading(source) {
+  const heading = source.match(REACT_VARIANT_HEADING);
+  if (!heading) return null;
+
+  const afterHeading = source.slice(heading.index + heading[0].length);
+  for (const line of afterHeading.split('\n')) {
+    const trimmed = line.trim();
+    if (trimmed) return trimmed;
+  }
+  return '';
+}
+
+/**
+ * Check that every component page with a React Variant heading links to a
+ * matching API page that exists on disk.
+ *
+ * @param {{ componentsDirectory: string, apiDirectory: string }} options
+ * @returns {{ pagesWithHeading: string[], missingLinks: string[], missingApiPages: string[] }}
+ */
+export function checkReactVariantApiLinks({ componentsDirectory, apiDirectory }) {
+  const pagesWithHeading = [];
+  const missingLinks = [];
+  const missingApiPages = [];
+
+  if (!fs.existsSync(componentsDirectory)) {
+    return { pagesWithHeading, missingLinks, missingApiPages };
+  }
+
+  const entries = fs.readdirSync(componentsDirectory, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && path.extname(entry.name) === '.mdx')
+    .map((entry) => entry.name)
+    .sort();
+
+  for (const fileName of entries) {
+    const slug = path.basename(fileName, '.mdx');
+    const source = fs.readFileSync(path.join(componentsDirectory, fileName), 'utf8');
+    if (!REACT_VARIANT_HEADING.test(source)) continue;
+
+    pagesWithHeading.push(slug);
+
+    const linkLine = lineAfterReactVariantHeading(source);
+    const apiMatch = linkLine ? linkLine.match(API_PATH) : null;
+    const linkedSlug = apiMatch ? apiMatch[1] : null;
+
+    const usesBasePath = Boolean(linkLine && /(?:BASE_URL|\bbase(?:Url)?\b)/.test(linkLine));
+    if (linkedSlug !== slug || !usesBasePath) {
+      missingLinks.push(slug);
+    }
+
+    const expectedApiPage = path.join(apiDirectory, `${slug}.mdx`);
+    if (!fs.existsSync(expectedApiPage) && !missingApiPages.includes(slug)) {
+      missingApiPages.push(slug);
+    }
+
+    if (linkedSlug && linkedSlug !== slug) {
+      const linkedApiPage = path.join(apiDirectory, `${linkedSlug}.mdx`);
+      if (!fs.existsSync(linkedApiPage) && !missingApiPages.includes(linkedSlug)) {
+        missingApiPages.push(linkedSlug);
+      }
+    }
+  }
+
+  return { pagesWithHeading, missingLinks, missingApiPages };
 }

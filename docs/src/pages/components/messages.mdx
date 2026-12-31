@@ -11,6 +11,8 @@ import { CornMessage, CornMessageContent, CornMessageStatus, CornMessageTitle } 
 import SpriteIcon from '../../layouts/partials/SpriteIcon.jsx';
 import React from 'react';
 
+export const base = import.meta.env.BASE_URL;
+
 ## Messages
 
 Messages are used to display important information to the user, such as informational, success, error, or warning messages.
@@ -238,6 +240,8 @@ Header-only messages are used to display short messages that do not require addi
 
 
 ## React Variants
+
+See the <a href={base + `frameworks/react/api/messages/`}>React API reference</a>.
 
 - **Success:** Green message indicating a successful action.
 - **Warning:** Yellow message indicating a warning situation.

@@ -8,6 +8,8 @@ import { Code } from 'astro/components';
 import popoverTokens from '../../../../src/components/popovers/popover-tokens.css?raw';
 import ReactPopoverExample from '../../layouts/partials/ReactPopoverExample.jsx';
 
+export const base = import.meta.env.BASE_URL;
+
 ## Popovers
 
 Popovers are used to display additional content or actions related to a specific element on the page. They can be triggered by clicking or hovering over an element, and they can contain any type of content, including text, images, and interactive elements.
@@ -671,6 +673,8 @@ The default position for the popover is `top`, but it can be positioned in any o
 </CodeSample>
 
 ## React Variant
+
+See the <a href={base + `frameworks/react/api/popovers/`}>React API reference</a>.
 
 <ReactPopoverExample />
 

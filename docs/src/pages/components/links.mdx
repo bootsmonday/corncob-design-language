@@ -8,6 +8,7 @@ import { Code } from 'astro/components';
 import linkTokens from '../../../../src/components/links/link-tokens.css?raw';
 import { CornLink } from '@bootsmonday/corncob-design-language-react';
 
+export const base = import.meta.env.BASE_URL;
 
 ## Links
 
@@ -95,6 +96,8 @@ A link list is a collection of links grouped together in a list structure, typic
 </CodeSample>
 
 ## React Variant
+
+See the <a href={base + `frameworks/react/api/links/`}>React API reference</a>.
 
 ### Stand-alone Link
 <CornLink href="https://bootsmonday.github.io/color-palette-tool/">Stand-alone Link</CornLink>

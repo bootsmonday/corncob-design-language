@@ -10,6 +10,8 @@ import { Code } from 'astro/components';
 import SpriteIcon from '../../layouts/partials/SpriteIcon.jsx';
 import { CornExpandable, CornExpandableSummary, CornExpandableContent, CornAccordion } from '@bootsmonday/corncob-design-language-react';
 
+export const base = import.meta.env.BASE_URL;
+
 ## Overview
 
 Expandables allow hiding and showing content, reducing UI clutter by letting users reveal additional details on demand. Common patterns include accordions, collapsible panels, panel menus, and tree views.
@@ -214,6 +216,8 @@ Supports recursion. Add `corn-tree-view` class for styling.
 </CodeSample>
 
 ## React Variants
+
+See the <a href={base + `frameworks/react/api/expandables/`}>React API reference</a>.
 
 ### Default Expandable
 

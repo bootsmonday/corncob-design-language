@@ -6,7 +6,7 @@ import { CornRadioButton } from './radio-button.jsx';
 /**
  * Renders a radio button group component with the specified legend, name, inline state, class name, and children.
  * @param {import('../../types/host-props.js').CornHostProps<'fieldset'> & { legend?: string, name: string, inline?: boolean, children: React.ReactNode }} param0
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 export function CornRadioButtonGroup({ ref, legend, name, inline = false, className = '', children, ...props }) {
   return (

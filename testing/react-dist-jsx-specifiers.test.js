@@ -96,4 +96,22 @@ describe('React dist JSX specifiers', () => {
       '',
     ].join('\n'));
   });
+
+  test('strips inline JSDoc type casts and leaves runtime expressions', () => {
+    const source = [
+      'const allowed = new Set(types);',
+      'allowed.has(/** @type {React.ElementType} */ (child.type));',
+      'cloneElement(/** @type {React.ReactElement<{ name?: string }>} */ (child), { name });',
+      'const PopoverContext = createContext(/** @type {CornPopoverContextValue | null} */ (null));',
+      '',
+    ].join('\n');
+
+    expect(callHelper('stripJsDocTypeCasts', source)).toBe([
+      'const allowed = new Set(types);',
+      'allowed.has( (child.type));',
+      'cloneElement( (child), { name });',
+      'const PopoverContext = createContext( (null));',
+      '',
+    ].join('\n'));
+  });
 });

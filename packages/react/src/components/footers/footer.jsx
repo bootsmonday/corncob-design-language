@@ -3,7 +3,7 @@ import { joinClassNames } from '../../utils/class-names.js';
 /**
  * Renders a footer component with the specified class name and children.
  * @param {import('../../types/host-props.js').CornHostProps<'footer'> & { children: React.ReactNode }} param0
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 export function CornFooter({ ref, className = '', children, ...props }) {
   return (
@@ -16,7 +16,7 @@ export function CornFooter({ ref, className = '', children, ...props }) {
 /**
  * Renders a footer intro component with the specified class name and children.
  * @param {import('../../types/host-props.js').CornHostProps<'div'> & { children: React.ReactNode }} param0
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 export function CornFooterIntro({ ref, className = '', children, ...props }) {
   return (
@@ -29,7 +29,7 @@ export function CornFooterIntro({ ref, className = '', children, ...props }) {
 /**
  * Renders a footer content component with the specified class name and children.
  * @param {import('../../types/host-props.js').CornHostProps<'div'> & { children: React.ReactNode }} param0
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 export function CornFooterContent({ ref, className = '', children, ...props }) {
   return (
@@ -42,7 +42,7 @@ export function CornFooterContent({ ref, className = '', children, ...props }) {
 /**
  * Renders a footer section component with the specified class name, title, and children.
  * @param {import('../../types/host-props.js').CornHostProps<'div'> & { as?: React.ElementType, title?: React.ReactNode, children: React.ReactNode }} param0
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 export function CornFooterSection({ ref, as: Component = 'div', className = '', title, children, ...props }) {
   return (
@@ -56,7 +56,7 @@ export function CornFooterSection({ ref, as: Component = 'div', className = '', 
 /**
  * Renders a footer social component with the specified class name and children.
  * @param {import('../../types/host-props.js').CornHostProps<'div'> & { children: React.ReactNode }} param0
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 export function CornFooterSocial({ ref, className = '', children, ...props }) {
   return (
@@ -69,7 +69,7 @@ export function CornFooterSocial({ ref, className = '', children, ...props }) {
 /**
  * Renders a footer copyright component with the specified class name and children.
  * @param {import('../../types/host-props.js').CornHostProps<'div'> & { children: React.ReactNode }} param0
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 export function CornFooterCopyright({ ref, className = '', children, ...props }) {
   return (

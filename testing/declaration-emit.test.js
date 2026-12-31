@@ -49,6 +49,7 @@ describe('TypeScript declarations', () => {
     expect(reactTypes).toContain(path.join('packages/react/dist', 'index.d.ts'));
     expect(reactTypes).toContain(path.join('packages/react/dist', 'components/links/link.d.ts'));
     expect(reactTypes.some((file) => file.includes('custom-elements'))).toBe(false);
+    expect(reactTypes.some((file) => file.includes('core-module'))).toBe(false);
 
     const linkTypes = fs.readFileSync(path.join(root, 'packages/react/dist/components/links/link.d.ts'), 'utf8');
     expect(linkTypes).toContain('CornLink');

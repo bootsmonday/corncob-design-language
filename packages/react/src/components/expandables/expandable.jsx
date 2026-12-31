@@ -4,7 +4,7 @@ import { useCornElements } from '../../use-corn-elements.js';
 /**
  * Renders an expandable component with the specified open state, name, and children.
  * @param {import('../../types/host-props.js').CornCustomElementProps & { open?: boolean, name?: string, children: React.ReactNode }} param0
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 export function CornExpandable({ ref, className = '', open, name, children, ...props }) {
   useCornElements();
@@ -20,7 +20,7 @@ export function CornExpandable({ ref, className = '', open, name, children, ...p
 /**
  * Renders an expandable summary component with the specified class name and children.
  * @param {import('../../types/host-props.js').CornHostProps<'summary'> & { children: React.ReactNode }} param0
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 export function CornExpandableSummary({ ref, className = '', children, ...props }) {
   return (
@@ -33,7 +33,7 @@ export function CornExpandableSummary({ ref, className = '', children, ...props 
 /**
  * Renders an expandable content component with the specified class name and children.
  * @param {import('../../types/host-props.js').CornHostProps<'div'> & { children: React.ReactNode }} param0
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 export function CornExpandableContent({ ref, className = '', children, ...props }) {
   return (
@@ -46,7 +46,7 @@ export function CornExpandableContent({ ref, className = '', children, ...props 
 /**
  * Renders an accordion component with the specified class name and children.
  * @param {import('../../types/host-props.js').CornHostProps<'div'> & { children: React.ReactNode }} param0
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 export function CornAccordion({ ref, className = '', children, ...props }) {
   return (

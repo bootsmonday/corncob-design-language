@@ -6,7 +6,7 @@ import { CornCheckbox } from './checkbox.jsx';
 /**
  * Renders a checkbox group component with the specified legend, name, inline display, and children.
  * @param {import('../../types/host-props.js').CornHostProps<'fieldset'> & { legend?: string, name: string, inline?: boolean, children: React.ReactNode }} param0
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 export function CornCheckboxGroup({ ref, legend, name, inline = false, className = '', children, ...props }) {
   return (

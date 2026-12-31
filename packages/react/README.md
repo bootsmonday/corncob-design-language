@@ -14,6 +14,8 @@ React 19 is the only supported React version. Install `react` and `react-dom` `^
 
 This package always requires the current plain JavaScript release of `@bootsmonday/corncob-design-language`. The peer range is `^` plus that core version. When the core package version changes, the React peer range is updated to match.
 
+Browsers follow the core package policy: the current latest stable versions of Chrome, Edge, Safari, and Firefox are supported. Older versions of those browsers are not supported. A platform feature is used only when [Can I Use](https://caniuse.com/) shows it as fully supported in the current versions of all four browsers. Partial support, flags, and prefixes do not count as fully supported. See the [Browser support](https://bootsmonday.github.io/corncob-design-language/browser-support/) docs page.
+
 This package is licensed under the [Boost Software License 1.0](./LICENSE), the same license as the core package.
 
 ## Next.js App Router

@@ -1,0 +1,28 @@
+---
+layout: ../layouts/DocsLayout.astro
+title: Browser Support | Corncob
+---
+
+export const base = import.meta.env.BASE_URL;
+
+## Browser support
+
+Corncob supports the current latest stable versions of Chrome, Edge, Safari, and Firefox. Older versions of those browsers are not supported.
+
+Corncob uses a web platform feature only when [Can I Use](https://caniuse.com/) shows that feature as fully supported in the current versions of Chrome, Edge, Safari, and Firefox. Partial support, features behind a flag, and prefixed implementations do not count as fully supported.
+
+This policy follows the current browsers. It does not publish a table of pinned minimum version numbers, because those numbers would go stale as soon as a browser ships a new stable release.
+
+The React package uses the same browser policy as the core package. React 19 remains the supported React version; see the <a href={base + `frameworks/react/`}>React guide</a>.
+
+## Existing fallbacks
+
+These fallbacks already exist in the shipped code. They cover a missing API. They do not extend support to older browsers.
+
+- Toast icon markup calls `Element.setHTML()` when that method exists. Otherwise it assigns `innerHTML`, then runs the existing sanitizer.
+- The copy button writes a failure message when `navigator.clipboard` is missing.
+- `corn-select` and `corn-button-bar` call `attachInternals()` only when that method exists. Form value and validity updates on `corn-select` run only when internals were attached.
+
+## Reference
+
+Feature support is checked against [Can I Use](https://caniuse.com/). Installation steps are on the <a href={base + `getting-started/`}>Getting Started</a> page.

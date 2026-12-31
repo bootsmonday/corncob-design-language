@@ -2,6 +2,7 @@ import { createRequire } from 'node:module';
 import { readdir, readFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { findDistJsxSpecifiers, rewriteJsxSpecifiers } from './jsx-specifiers.mjs';
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = path.resolve(packageRoot, '../..');
@@ -32,8 +33,6 @@ const collectEntries = async (directory) => {
   }
   return entries;
 };
-
-const rewriteJsxSpecifiers = (source) => source.replaceAll(/(from\s+['"])([^'"]+)\.jsx(['"])/g, '$1$2.js$3');
 
 const buildJavaScript = async () => {
   const entryPoints = await collectEntries(srcDir);
@@ -77,4 +76,13 @@ const types = spawnSync(process.execPath, [path.join(packageRoot, 'scripts/build
 
 if (types.status !== 0) {
   process.exit(types.status || 1);
+}
+
+const leftoverJsx = findDistJsxSpecifiers(outDir);
+if (leftoverJsx.length > 0) {
+  console.error('React dist still contains .jsx module specifiers:');
+  for (const finding of leftoverJsx) {
+    console.error(`  ${finding.file}: ${finding.specifier}`);
+  }
+  process.exit(1);
 }

@@ -1,6 +1,6 @@
 import { useId } from 'react';
-import { FieldStatus, fieldItemClassName, resolveFieldLabel } from '../../common/field.js';
-import { CornFormItem } from '../../common/form-item.js';
+import { FieldStatus, fieldItemClassName, resolveFieldLabel } from '../../common/field.jsx';
+import { CornFormItem } from '../../common/form-item.jsx';
 import { joinClassNames, modifierClass } from '../../utils/class-names.js';
 
 export const CORN_SLIDER_SIZES = ['xs', 'sm', 'md', 'lg', 'xl'];

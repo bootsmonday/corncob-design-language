@@ -1,7 +1,8 @@
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, unlinkSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { rewriteJsxSpecifiers } from './jsx-specifiers.mjs';
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = path.resolve(packageRoot, '../..');
@@ -65,3 +66,22 @@ if (leakedFiles.length > 0) {
 }
 
 mkdirSync(typesDir, { recursive: true });
+
+// Source files import .jsx siblings by their on-disk names. Declaration emit
+// copies those specifiers, including from, export *, and import() forms, but
+// the published package only ships compiled .js.
+const rewriteDeclarationSpecifiers = (directory) => {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const fullPath = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      rewriteDeclarationSpecifiers(fullPath);
+      continue;
+    }
+    if (!entry.name.endsWith('.d.ts')) continue;
+    const source = readFileSync(fullPath, 'utf8');
+    const rewritten = rewriteJsxSpecifiers(source);
+    if (rewritten !== source) writeFileSync(fullPath, rewritten);
+  }
+};
+
+rewriteDeclarationSpecifiers(typesDir);

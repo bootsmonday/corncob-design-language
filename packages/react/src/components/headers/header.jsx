@@ -1,5 +1,5 @@
 import { joinClassNames } from '../../utils/class-names.js';
-import { CornButton } from '../buttons/button.js';
+import { CornButton } from '../buttons/button.jsx';
 
 /**
  * Renders a header component with the specified class name and children.

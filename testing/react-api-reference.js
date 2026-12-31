@@ -1,35 +1,34 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const EXPORT_BLOCK = /export\s*\{([^}]+)\}\s*from\s*['"][^'"]+['"]/g;
 const DOCUMENTED_EXPORT = /data-react-api=["']([A-Za-z0-9_]+)["']/g;
 const DOC_EXTENSIONS = new Set(['.astro', '.mdx', '.md', '.html']);
 
-const stripComments = (source) => source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
-
 /**
- * Collect public named exports from the React package entry.
- * Handles `export { A, B as C } from '...'` re-exports.
+ * Collect public export names from a loaded module namespace.
+ * The namespace is the runtime API consumers import, so every export form is
+ * included: re-exports, `export const`, `export function`, `export *`, and a
+ * default export. Source is preferred over `dist` because the issue treats
+ * `packages/react/src/index.js` as the source of truth and the check should
+ * fail before a rebuild if a new export is added.
  *
- * @param {string} source
+ * @param {Record<string, unknown>} namespace
  * @returns {string[]}
  */
-export function collectPublicExports(source) {
-  const names = [];
-  const seen = new Set();
+export function collectPublicExports(namespace) {
+  return Object.keys(namespace);
+}
 
-  for (const match of stripComments(source).matchAll(EXPORT_BLOCK)) {
-    for (const part of match[1].split(',')) {
-      const trimmed = part.trim();
-      if (!trimmed) continue;
-      const exported = trimmed.includes(' as ') ? trimmed.split(/\s+as\s+/).pop().trim() : trimmed;
-      if (!exported || seen.has(exported)) continue;
-      seen.add(exported);
-      names.push(exported);
-    }
-  }
-
-  return names;
+/**
+ * Import a React entry module and return its public export names.
+ *
+ * @param {string} indexPath
+ * @returns {Promise<string[]>}
+ */
+export async function loadPublicExports(indexPath) {
+  // Jest resolves this path and transforms the React source, including .jsx imports.
+  const namespace = await import(indexPath);
+  return collectPublicExports(namespace);
 }
 
 /**
@@ -85,13 +84,13 @@ export function diffExportSurface(exportedNames, documentedNames) {
 }
 
 /**
- * Read the live React entry and API docs, then report drift.
+ * Load the live React entry and API docs, then report drift.
  *
  * @param {{ indexPath: string, docsDirectory: string }} options
- * @returns {{ exportedNames: string[], documentedNames: string[], missingFromDocs: string[], extraInDocs: string[] }}
+ * @returns {Promise<{ exportedNames: string[], documentedNames: string[], missingFromDocs: string[], extraInDocs: string[] }>}
  */
-export function checkReactApiReference({ indexPath, docsDirectory }) {
-  const exportedNames = collectPublicExports(fs.readFileSync(indexPath, 'utf8'));
+export async function checkReactApiReference({ indexPath, docsDirectory }) {
+  const exportedNames = await loadPublicExports(indexPath);
   const documentedNames = collectDocumentedExports(docsDirectory);
   return {
     exportedNames,

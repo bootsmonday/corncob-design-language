@@ -1,0 +1,69 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: React API | Sliders | Corncob
+---
+
+import CodeSample from '../../../../layouts/partials/CodeSample.astro';
+import SlidersExample from '../../../../components/react/api/SlidersExample.jsx';
+
+<div hidden data-react-api="CornSlider"></div>
+
+## CornSlider
+
+Renders a labeled range input inside `CornFormItem`. The wrapper owns `type="range"`. `ref` is forwarded to the native input.
+
+The slider id is `id`, then `name`, then a generated id. The label text is `label` when it is a non-empty value; otherwise `children` is used. When `value` is not `undefined`, the input is controlled. Otherwise `defaultValue` is used.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | `name` or generated | Input id and label `htmlFor`. |
+| `name` | `string` |  | Forwarded to the input. Also used as the id fallback. |
+| `label` | `React.ReactNode` |  | Visible label. Falls back to `children`. |
+| `size` | `string` | `'md'` | Becomes `corn-slider--{size}` on the wrapper. Known values are listed in `CORN_SLIDER_SIZES`. This is not forwarded as the HTML `size` attribute. |
+| `className` | `string` | `''` | Merged onto the `.corn-slider` wrapper. |
+| `itemClassName` | `string` | `''` | Merged onto the form item. |
+| `labelClassName` | `string` | `''` | Applied to the label when non-empty. |
+| `status` | `React.ReactNode` |  | When not `null` or `undefined`, rendered in `.corn-status`. |
+| `statusVariant` | `string` |  | When truthy, adds `corn-status--{statusVariant}` to the form item. |
+| `min` | `number \| string` | `0` | Forwarded to the input. |
+| `max` | `number \| string` | `100` | Forwarded to the input. |
+| `step` | `number \| string` |  | Forwarded to the input. |
+| `value` | `number \| string` |  | Controlled value. |
+| `defaultValue` | `number \| string` | `50` | Uncontrolled initial value. |
+| `disabled` | `boolean` | `false` | Forwarded to the input. |
+| `onChange` | `function` |  | Called with the native change event. |
+| `children` | `React.ReactNode` |  | Used as the label when `label` is empty. |
+| `ref` | `React.Ref<HTMLInputElement>` |  | Forwarded to the native input. |
+| input attributes | `input` attributes except `size` and `type` |  | Remaining props are forwarded to the input. |
+
+### Events and callbacks
+
+`onChange(event)` is called with the native change event. Other native input events are forwarded.
+
+### Example
+
+<SlidersExample client:load />
+
+
+
+<div hidden data-react-api="CORN_SLIDER_SIZES"></div>
+
+## CORN_SLIDER_SIZES
+
+Array of supported slider size strings: `xs`, `sm`, `md`, `lg`, `xl`.
+
+### Example
+
+<CodeSample id="react-api-corn-slider">
+```jsx
+import { CornSlider } from '@bootsmonday/corncob-design-language-react';
+
+export function Example() {
+  return <CornSlider id="volume" label="Volume" defaultValue={40} />;
+}
+```
+</CodeSample>
+
+

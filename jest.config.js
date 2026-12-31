@@ -3,6 +3,8 @@ module.exports = {
   roots: ['<rootDir>/src', '<rootDir>/testing'],
   testMatch: ['**/__tests__/**/*.js', '**/?(*.)+(spec|test).js'],
   moduleNameMapper: {
+    '^@bootsmonday/corncob-design-language$': '<rootDir>/src/index.js',
+    '^@bootsmonday/corncob-design-language-react$': '<rootDir>/packages/react/src/index.js',
     '\\.(css|less|scss|sass)$': 'identity-obj-proxy',
   },
   testPathIgnorePatterns: [

@@ -1,0 +1,99 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: React API | Buttons | Corncob
+---
+
+import CodeSample from '../../../../layouts/partials/CodeSample.astro';
+import ButtonsExample from '../../../../components/react/api/ButtonsExample.jsx';
+
+React 19 wrappers for Corncob buttons and button bars. Core button markup and classes are documented on the [Buttons](../../../../components/buttons/) page.
+
+<div hidden data-react-api="CornButton"></div>
+
+## CornButton
+
+Renders a Corncob button. The default host is a native `<button>`. Pass `as` to render another host, such as an anchor.
+
+While a parent form action is pending, a native submit button is disabled and gets `aria-busy` unless `disabled` is set explicitly.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `as` | `React.ElementType` | `'button'` | Host element or component. |
+| `variant` | `string` | `'primary'` | Visual variant. `'primary'` adds no modifier class. Other values become `corn-button--{variant}`. Core CSS includes `secondary` and `danger`. The wrapper does not validate the value. |
+| `size` | `string` | `'md'` | Size. `'md'` adds no modifier class. Other values become `corn-button--{size}`. Core CSS includes `xs`, `sm`, `md`, `lg`, and `xl`. |
+| `icon` | `boolean` | `false` | When truthy, adds `corn-button--icon`. |
+| `type` | `string` | `'button'` | Applied only when the host is a native `button`. Omitted for other hosts. |
+| `disabled` | `boolean` |  | Forwarded to the host. For a pending submit button, `disabled ?? isPendingSubmit` is used. |
+| `className` | `string` | `''` | Merged after the generated button classes. |
+| `children` | `React.ReactNode` |  | Button content. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the rendered host. |
+| host attributes | HTML attributes for the host |  | Remaining props, including `href`, `onClick`, and `aria-*`, are forwarded to the host. |
+
+### Events and callbacks
+
+Native events such as `onClick` are forwarded to the host. There is no wrapper-specific callback.
+
+### Example
+
+<ButtonsExample client:load />
+
+<CodeSample id="react-api-corn-button">
+```jsx
+import { CornButton } from '@bootsmonday/corncob-design-language-react';
+
+export function Example() {
+  return (
+    <>
+      <CornButton type="button">Primary</CornButton>
+      <CornButton type="button" variant="secondary">Secondary</CornButton>
+      <CornButton as="a" href="/help">Link button</CornButton>
+    </>
+  );
+}
+```
+</CodeSample>
+
+
+
+<div hidden data-react-api="CornButtonBar"></div>
+
+## CornButtonBar
+
+Renders a `<corn-button-bar>` custom element. The wrapper registers Corncob custom elements after hydration.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `overflowLabel` | `string` |  | Mapped to the `overflow-label` attribute on `corn-button-bar`. |
+| `className` | `string` | `''` | Merged after `corn-button-bar`. |
+| `children` | `React.ReactNode` |  | Bar content, usually buttons. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the `corn-button-bar` host. |
+| host attributes | HTML attributes for `HTMLElement` |  | Remaining props are forwarded to `corn-button-bar`. |
+
+### Events and callbacks
+
+Native events are forwarded to the custom element. There is no wrapper-specific callback.
+
+### Example
+
+<ButtonsExample client:load />
+
+<CodeSample id="react-api-corn-button-bar">
+```jsx
+import { CornButton, CornButtonBar } from '@bootsmonday/corncob-design-language-react';
+
+export function Example() {
+  return (
+    <CornButtonBar overflowLabel="More">
+      <CornButton type="button">One</CornButton>
+      <CornButton type="button" variant="secondary">Two</CornButton>
+    </CornButtonBar>
+  );
+}
+```
+</CodeSample>
+
+

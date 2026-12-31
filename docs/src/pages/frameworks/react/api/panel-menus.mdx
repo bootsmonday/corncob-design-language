@@ -1,0 +1,96 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: React API | Panel Menus | Corncob
+---
+
+import CodeSample from '../../../../layouts/partials/CodeSample.astro';
+import PanelMenusExample from '../../../../components/react/api/PanelMenusExample.jsx';
+
+<div hidden data-react-api="CornPanelMenu"></div>
+
+## CornPanelMenu
+
+Renders a host with class `corn-panel-menu`. Default host is a `div`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `as` | `React.ElementType` | `'div'` | Host element or component. |
+| `className` | `string` | `''` | Merged after `corn-panel-menu`. |
+| `children` | `React.ReactNode` |  | Menu content. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the host chosen by `as`. |
+| host attributes | HTML attributes for the host |  | Remaining props are forwarded to the host. |
+
+### Events and callbacks
+
+Native events are forwarded to the host.
+
+### Example
+
+<PanelMenusExample client:load />
+
+
+
+<div hidden data-react-api="CornPanelMenuItem"></div>
+
+## CornPanelMenuItem
+
+Renders a menu item. Default host is an `<a>` with class `corn-panel-menu--item`. When `active` is true, the item also gets `corn-panel-menu--item--active` and `aria-current="page"`. When `active` is false, an explicit `aria-current` prop is kept.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `as` | `React.ElementType` | `'a'` | Host element or component. |
+| `active` | `boolean` | `false` | Marks the current item. |
+| `className` | `string` | `''` | Merged after the generated item classes. |
+| `children` | `React.ReactNode` |  | Item content. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the host chosen by `as`. |
+| host attributes | HTML attributes for the host |  | Remaining props, including `href`, are forwarded to the host. |
+
+### Events and callbacks
+
+Native events such as `onClick` are forwarded to the host.
+
+
+
+<div hidden data-react-api="CornPanelMenuSubmenu"></div>
+
+## CornPanelMenuSubmenu
+
+Renders a `div` with class `corn-panel-menu--submenu`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `''` | Merged after `corn-panel-menu--submenu`. |
+| `children` | `React.ReactNode` |  | Nested items. |
+| `ref` | `React.Ref<HTMLDivElement>` |  | Forwarded to the `div`. |
+| host attributes | `div` attributes |  | Remaining props are forwarded to the `div`. |
+
+### Events and callbacks
+
+Native events are forwarded to the `div`.
+
+### Example
+
+<CodeSample id="react-api-corn-panel-menu">
+```jsx
+import { CornPanelMenu, CornPanelMenuItem, CornPanelMenuSubmenu } from '@bootsmonday/corncob-design-language-react';
+
+export function Example() {
+  return (
+    <CornPanelMenu>
+      <CornPanelMenuItem href="/overview" active>Overview</CornPanelMenuItem>
+      <CornPanelMenuSubmenu>
+        <CornPanelMenuItem href="/nested">Nested item</CornPanelMenuItem>
+      </CornPanelMenuSubmenu>
+    </CornPanelMenu>
+  );
+}
+```
+</CodeSample>
+
+

@@ -1,0 +1,237 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: React API | Headers | Corncob
+---
+
+import CodeSample from '../../../../layouts/partials/CodeSample.astro';
+import HeadersExample from '../../../../components/react/api/HeadersExample.jsx';
+
+<div hidden data-react-api="CornHeader"></div>
+
+## CornHeader
+
+Renders a `<header>` with class `corn-header`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `''` | Merged after `corn-header`. |
+| `children` | `React.ReactNode` |  | Header content. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the `header`. |
+| host attributes | `header` attributes |  | Remaining props are forwarded to the `header`. |
+
+### Events and callbacks
+
+Native events are forwarded to the `header`.
+
+### Example
+
+<HeadersExample client:load />
+
+
+
+<div hidden data-react-api="CornHeaderCompany"></div>
+
+## CornHeaderCompany
+
+Renders a `div` with class `corn-company`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `''` | Merged after `corn-company`. |
+| `children` | `React.ReactNode` |  | Company content. |
+| `ref` | `React.Ref<HTMLDivElement>` |  | Forwarded to the `div`. |
+| host attributes | `div` attributes |  | Remaining props are forwarded to the `div`. |
+
+### Events and callbacks
+
+Native events are forwarded to the `div`.
+
+
+
+<div hidden data-react-api="CornHeaderCompanyLogo"></div>
+
+## CornHeaderCompanyLogo
+
+Renders a `div` with class `corn-company--logo`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `''` | Merged after `corn-company--logo`. |
+| `children` | `React.ReactNode` |  | Logo content. |
+| `ref` | `React.Ref<HTMLDivElement>` |  | Forwarded to the `div`. |
+| host attributes | `div` attributes |  | Remaining props are forwarded to the `div`. |
+
+### Events and callbacks
+
+Native events are forwarded to the `div`.
+
+
+
+<div hidden data-react-api="CornHeaderCompanyName"></div>
+
+## CornHeaderCompanyName
+
+Renders a host with class `corn-company--name`. Default host is a `div`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `as` | `React.ElementType` | `'div'` | Host element or component. |
+| `className` | `string` | `''` | Merged after `corn-company--name`. |
+| `children` | `React.ReactNode` |  | Company name. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the host chosen by `as`. |
+| host attributes | HTML attributes for the host |  | Remaining props are forwarded to the host. |
+
+### Events and callbacks
+
+Native events are forwarded to the host.
+
+
+
+<div hidden data-react-api="CornHeaderTitle"></div>
+
+## CornHeaderTitle
+
+Renders a host with class `corn-header--title`. Default host is a `div`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `as` | `React.ElementType` | `'div'` | Host element or component. |
+| `className` | `string` | `''` | Merged after `corn-header--title`. |
+| `children` | `React.ReactNode` |  | Title content. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the host chosen by `as`. |
+| host attributes | HTML attributes for the host |  | Remaining props are forwarded to the host. |
+
+### Events and callbacks
+
+Native events are forwarded to the host.
+
+
+
+<div hidden data-react-api="CornHeaderTitleLink"></div>
+
+## CornHeaderTitleLink
+
+Renders a `CornButton` whose default host is an `<a>`. When `current` is true, the wrapper sets `aria-current="page"` and adds `corn-header--current`. Other `CornButton` defaults still apply, including `variant="primary"` and `size="md"`. `type` is omitted because the default host is not a native button.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `as` | `React.ElementType` | `'a'` | Host element or component passed to `CornButton`. |
+| `current` | `boolean` | `false` | Marks the current page. |
+| `className` | `string` | `''` | Merged after the current-page class. |
+| `children` | `React.ReactNode` |  | Link content. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the `CornButton` host. |
+| button props | `CornButton` / host attributes |  | Remaining props, including `href`, `variant`, and `size`, are forwarded to `CornButton`. |
+
+### Events and callbacks
+
+Native events are forwarded through `CornButton`.
+
+
+
+<div hidden data-react-api="CornHeaderNav"></div>
+
+## CornHeaderNav
+
+Renders a `<nav>` with class `corn-header--nav`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `''` | Merged after `corn-header--nav`. |
+| `children` | `React.ReactNode` |  | Navigation content. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the `nav`. |
+| host attributes | `nav` attributes |  | Remaining props are forwarded to the `nav`. |
+
+### Events and callbacks
+
+Native events are forwarded to the `nav`.
+
+
+
+<div hidden data-react-api="CornHeaderNavLink"></div>
+
+## CornHeaderNavLink
+
+Renders a `CornButton` whose default host is an `<a>` and whose default size is `sm`. When `current` is true, the wrapper adds `corn-header--current` and sets `aria-current` to the provided `aria-current` or `'page'`. When `current` is false, an explicit `aria-current` is kept.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `as` | `React.ElementType` | `'a'` | Host element or component passed to `CornButton`. |
+| `current` | `boolean` | `false` | Marks the current page. |
+| `size` | `string` | `'sm'` | Passed to `CornButton`. |
+| `className` | `string` | `''` | Merged after the current-page class. |
+| `aria-current` | `string` |  | Used when `current` is true as `ariaCurrent ?? 'page'`. Otherwise forwarded as given. |
+| `children` | `React.ReactNode` |  | Link content. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the `CornButton` host. |
+| button props | `CornButton` / host attributes |  | Remaining props, including `href` and `variant`, are forwarded to `CornButton`. |
+
+### Events and callbacks
+
+Native events are forwarded through `CornButton`.
+
+
+
+<div hidden data-react-api="CornHeaderActions"></div>
+
+## CornHeaderActions
+
+Renders a `div` with class `corn-header--actions`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `''` | Merged after `corn-header--actions`. |
+| `children` | `React.ReactNode` |  | Action content. |
+| `ref` | `React.Ref<HTMLDivElement>` |  | Forwarded to the `div`. |
+| host attributes | `div` attributes |  | Remaining props are forwarded to the `div`. |
+
+### Events and callbacks
+
+Native events are forwarded to the `div`.
+
+### Example
+
+<CodeSample id="react-api-corn-header">
+```jsx
+import { CornButton, CornHeader, CornHeaderActions, CornHeaderCompany, CornHeaderCompanyLogo, CornHeaderCompanyName, CornHeaderNav, CornHeaderNavLink, CornHeaderTitle, CornHeaderTitleLink } from '@bootsmonday/corncob-design-language-react';
+
+export function Example() {
+  return (
+    <CornHeader>
+      <CornHeaderCompany>
+        <CornHeaderCompanyLogo>C</CornHeaderCompanyLogo>
+        <CornHeaderCompanyName>Corncob</CornHeaderCompanyName>
+      </CornHeaderCompany>
+      <CornHeaderTitle>
+        <CornHeaderTitleLink href="/" current>Title page</CornHeaderTitleLink>
+      </CornHeaderTitle>
+      <CornHeaderNav>
+        <CornHeaderNavLink href="/one" current>Link 1</CornHeaderNavLink>
+        <CornHeaderNavLink href="/two">Link 2</CornHeaderNavLink>
+      </CornHeaderNav>
+      <CornHeaderActions>
+        <CornButton type="button" size="xs">Action</CornButton>
+      </CornHeaderActions>
+    </CornHeader>
+  );
+}
+```
+</CodeSample>
+
+

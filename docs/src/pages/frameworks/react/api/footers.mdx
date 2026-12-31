@@ -1,0 +1,164 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: React API | Footers | Corncob
+---
+
+import CodeSample from '../../../../layouts/partials/CodeSample.astro';
+import FootersExample from '../../../../components/react/api/FootersExample.jsx';
+
+<div hidden data-react-api="CornFooter"></div>
+
+## CornFooter
+
+Renders a `<footer>` with class `corn-footer`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `''` | Merged after `corn-footer`. |
+| `children` | `React.ReactNode` |  | Footer content. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the `footer`. |
+| host attributes | `footer` attributes |  | Remaining props are forwarded to the `footer`. |
+
+### Events and callbacks
+
+Native events are forwarded to the `footer`.
+
+### Example
+
+<FootersExample client:load />
+
+
+
+<div hidden data-react-api="CornFooterIntro"></div>
+
+## CornFooterIntro
+
+Renders a `div` with class `corn-footer--intro`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `''` | Merged after `corn-footer--intro`. |
+| `children` | `React.ReactNode` |  | Intro content. |
+| `ref` | `React.Ref<HTMLDivElement>` |  | Forwarded to the `div`. |
+| host attributes | `div` attributes |  | Remaining props are forwarded to the `div`. |
+
+### Events and callbacks
+
+Native events are forwarded to the `div`.
+
+
+
+<div hidden data-react-api="CornFooterContent"></div>
+
+## CornFooterContent
+
+Renders a `div` with class `corn-footer--content`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `''` | Merged after `corn-footer--content`. |
+| `children` | `React.ReactNode` |  | Usually `CornFooterSection` children. |
+| `ref` | `React.Ref<HTMLDivElement>` |  | Forwarded to the `div`. |
+| host attributes | `div` attributes |  | Remaining props are forwarded to the `div`. |
+
+### Events and callbacks
+
+Native events are forwarded to the `div`.
+
+
+
+<div hidden data-react-api="CornFooterSection"></div>
+
+## CornFooterSection
+
+Renders a host with class `corn-footer--content--section`. When `title` is not `null` or `undefined`, the wrapper also renders an `<h3>` with that title.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `as` | `React.ElementType` | `'div'` | Host element or component. |
+| `title` | `React.ReactNode` |  | Optional section heading rendered as `h3`. |
+| `className` | `string` | `''` | Merged after `corn-footer--content--section`. |
+| `children` | `React.ReactNode` |  | Section content. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the host chosen by `as`. |
+| host attributes | HTML attributes for the host |  | Remaining props are forwarded to the host. |
+
+### Events and callbacks
+
+Native events are forwarded to the host.
+
+
+
+<div hidden data-react-api="CornFooterSocial"></div>
+
+## CornFooterSocial
+
+Renders a `div` with class `corn-footer--social`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `''` | Merged after `corn-footer--social`. |
+| `children` | `React.ReactNode` |  | Social links or icons. |
+| `ref` | `React.Ref<HTMLDivElement>` |  | Forwarded to the `div`. |
+| host attributes | `div` attributes |  | Remaining props are forwarded to the `div`. |
+
+### Events and callbacks
+
+Native events are forwarded to the `div`.
+
+
+
+<div hidden data-react-api="CornFooterCopyright"></div>
+
+## CornFooterCopyright
+
+Renders a `div` with class `corn-footer--copyright`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `''` | Merged after `corn-footer--copyright`. |
+| `children` | `React.ReactNode` |  | Copyright content. |
+| `ref` | `React.Ref<HTMLDivElement>` |  | Forwarded to the `div`. |
+| host attributes | `div` attributes |  | Remaining props are forwarded to the `div`. |
+
+### Events and callbacks
+
+Native events are forwarded to the `div`.
+
+### Example
+
+<CodeSample id="react-api-corn-footer">
+```jsx
+import { CornFooter, CornFooterContent, CornFooterCopyright, CornFooterIntro, CornFooterSection, CornFooterSocial, CornLink } from '@bootsmonday/corncob-design-language-react';
+
+export function Example() {
+  return (
+    <CornFooter>
+      <CornFooterIntro>Footer intro text.</CornFooterIntro>
+      <CornFooterContent>
+        <CornFooterSection title="Company">
+          <CornLink href="/about">About</CornLink>
+        </CornFooterSection>
+      </CornFooterContent>
+      <CornFooterSocial>
+        <CornLink href="/social">Social</CornLink>
+      </CornFooterSocial>
+      <CornFooterCopyright>© 2026 Corncob</CornFooterCopyright>
+    </CornFooter>
+  );
+}
+```
+</CodeSample>
+
+

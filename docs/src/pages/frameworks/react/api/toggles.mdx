@@ -1,0 +1,92 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: React API | Toggles | Corncob
+---
+
+import CodeSample from '../../../../layouts/partials/CodeSample.astro';
+import TogglesExample from '../../../../components/react/api/TogglesExample.jsx';
+
+<div hidden data-react-api="CornToggle"></div>
+
+## CornToggle
+
+Renders a labeled toggle. The wrapper owns `type="radio"`. `ref` is forwarded to the native input. If `id` is omitted, React `useId()` supplies one.
+
+The visible label is `label` when provided; otherwise `children`. When `checked` is not `undefined`, the input is controlled. Otherwise `defaultChecked` is used. Size is set on `CornToggleGroup`, not on `CornToggle`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | generated | Input id and label `htmlFor`. |
+| `name` | `string` |  | Forwarded to the input. A parent `CornToggleGroup` fills this in when it is omitted. |
+| `label` | `React.ReactNode` |  | Visible label. Falls back to `children`. |
+| `className` | `string` | `''` | Merged onto the `.corn-toggle` wrapper. |
+| `checked` | `boolean` |  | Controlled checked state. |
+| `defaultChecked` | `boolean` | `false` | Uncontrolled initial checked state. |
+| `disabled` | `boolean` | `false` | Forwarded to the input. |
+| `onChange` | `function` |  | Called with the native change event. |
+| `value` | `string \| number` |  | Forwarded to the input. |
+| `children` | `React.ReactNode` |  | Used as the label when `label` is omitted. |
+| `ref` | `React.Ref<HTMLInputElement>` |  | Forwarded to the native input. |
+| input attributes | `input` attributes except `type` |  | Remaining props are forwarded to the input. |
+
+### Events and callbacks
+
+`onChange(event)` is called with the native change event. Other native input events are forwarded.
+
+### Example
+
+<TogglesExample client:load />
+
+
+
+<div hidden data-react-api="CornToggleGroup"></div>
+
+## CornToggleGroup
+
+Renders a `fieldset` form item and a `.corn-toggles` container. Direct `CornToggle` children inherit `name` when they do not already have one. Size classes are applied to the fieldset as `corn-toggle--{size}`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `legend` | `React.ReactNode` |  | When not `null` or `undefined`, rendered as a `<legend>`. |
+| `name` | `string` |  | Required by the wrapper contract. Applied to child toggles that omit `name`. |
+| `size` | `string` | `'md'` | Becomes `corn-toggle--{size}` on the fieldset. Known values are listed in `CORN_TOGGLE_SIZES`. |
+| `className` | `string` | `''` | Merged onto the fieldset. |
+| `togglesClassName` | `string` | `''` | Merged onto the `.corn-toggles` container. |
+| `children` | `React.ReactNode` |  | Group content. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the `fieldset`. |
+| host attributes | `fieldset` attributes |  | Remaining props are forwarded to the `fieldset` through `CornFormItem`. |
+
+### Events and callbacks
+
+Native fieldset events are forwarded. Child toggle `onChange` handlers stay on the toggles.
+
+
+
+<div hidden data-react-api="CORN_TOGGLE_SIZES"></div>
+
+## CORN_TOGGLE_SIZES
+
+Array of supported toggle size strings: `xs`, `sm`, `md`, `lg`, `xl`.
+
+### Example
+
+<CodeSample id="react-api-corn-toggle">
+```jsx
+import { CornToggle, CornToggleGroup } from '@bootsmonday/corncob-design-language-react';
+
+export function Example() {
+  return (
+    <CornToggleGroup legend="View" name="view" size="md">
+      <CornToggle value="list" defaultChecked>List</CornToggle>
+      <CornToggle value="grid">Grid</CornToggle>
+    </CornToggleGroup>
+  );
+}
+```
+</CodeSample>
+
+

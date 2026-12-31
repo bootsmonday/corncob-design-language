@@ -1,0 +1,76 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: React API | Links | Corncob
+---
+
+import CodeSample from '../../../../layouts/partials/CodeSample.astro';
+import LinksExample from '../../../../components/react/api/LinksExample.jsx';
+
+<div hidden data-react-api="CornLink"></div>
+
+## CornLink
+
+Renders a Corncob link. Default host is an `<a>` with class `corn-link`. Pass `as` to render a router link component.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `as` | `React.ElementType` | `'a'` | Host element or component. |
+| `underline` | `boolean` | `false` | When truthy, adds `corn-link--underline`. |
+| `className` | `string` | `''` | Merged after the generated link classes. |
+| `children` | `React.ReactNode` |  | Link content. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the host chosen by `as`. |
+| host attributes | HTML attributes for the host |  | Remaining props, including `href` and `onClick`, are forwarded to the host. |
+
+### Events and callbacks
+
+Native events such as `onClick` are forwarded to the host. There is no wrapper-specific callback.
+
+### Example
+
+<LinksExample client:load />
+
+
+
+<div hidden data-react-api="CornLinkList"></div>
+
+## CornLinkList
+
+Renders a `<ul>` with class `corn-link-list`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `''` | Merged after `corn-link-list`. |
+| `children` | `React.ReactNode` |  | List items. |
+| `ref` | `React.Ref<HTMLUListElement>` |  | Forwarded to the `ul`. |
+| host attributes | `ul` attributes |  | Remaining props are forwarded to the `ul`. |
+
+### Events and callbacks
+
+Native events are forwarded to the `ul`.
+
+### Example
+
+<CodeSample id="react-api-corn-link">
+```jsx
+import { CornLink, CornLinkList } from '@bootsmonday/corncob-design-language-react';
+
+export function Example() {
+  return (
+    <CornLinkList>
+      <li>
+        <CornLink href="/docs">Docs</CornLink>
+      </li>
+      <li>
+        <CornLink href="/underline" underline>Underlined link</CornLink>
+      </li>
+    </CornLinkList>
+  );
+}
+```
+</CodeSample>
+
+

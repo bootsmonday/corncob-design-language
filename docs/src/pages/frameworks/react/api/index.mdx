@@ -1,0 +1,40 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: React API Reference | Corncob
+---
+
+export const base = import.meta.env.BASE_URL;
+
+This reference documents every public export of `@bootsmonday/corncob-design-language-react`. The package targets React 19. Import from the package root. Load `@bootsmonday/corncob-design-language/style.css` once.
+
+The source of truth for the export list is `packages/react/src/index.js`. The package currently exports components, constants, and helpers. It does not export a public hook.
+
+Host attributes such as `id`, `href`, `aria-*`, `data-*`, event handlers, and React 19 `ref` are forwarded unless a component page says otherwise.
+
+See the <a href={base + `frameworks/react/`}>React guide</a> for install and Next.js notes.
+
+## Package helpers
+
+- <a href={base + `frameworks/react/api/utilities/`}>Utilities and form item</a> — `registerCornElements`, `joinClassNames`, `CornFormItem`
+
+## Components
+
+- <a href={base + `frameworks/react/api/buttons/`}>Buttons</a> — `CornButton`, `CornButtonBar`
+- <a href={base + `frameworks/react/api/badges/`}>Badges</a> — `CornBadge`
+- <a href={base + `frameworks/react/api/messages/`}>Messages</a> — `CornMessage`, `CornMessageStatus`, `CornMessageContent`, `CornMessageTitle`
+- <a href={base + `frameworks/react/api/modals/`}>Modals</a> — `CornModal`, `CornModalHeader`, `CornModalContent`
+- <a href={base + `frameworks/react/api/expandables/`}>Expandables</a> — `CornAccordion`, `CornExpandable`, `CornExpandableSummary`, `CornExpandableContent`
+- <a href={base + `frameworks/react/api/panels/`}>Panels</a> — `CornPanel`
+- <a href={base + `frameworks/react/api/footers/`}>Footers</a> — `CornFooter`, `CornFooterIntro`, `CornFooterContent`, `CornFooterSection`, `CornFooterSocial`, `CornFooterCopyright`
+- <a href={base + `frameworks/react/api/text-inputs/`}>Text inputs</a> — `CornTextInput`
+- <a href={base + `frameworks/react/api/links/`}>Links</a> — `CornLink`, `CornLinkList`
+- <a href={base + `frameworks/react/api/checkboxes/`}>Checkboxes</a> — `CornCheckbox`, `CornCheckboxGroup`
+- <a href={base + `frameworks/react/api/radio-buttons/`}>Radio buttons</a> — `CornRadioButton`, `CornRadioButtonGroup`
+- <a href={base + `frameworks/react/api/popovers/`}>Popovers</a> — `CornPopover`, `CornPopoverTrigger`, `CornPopoverContent`, `CORN_POPOVER_POSITIONS`
+- <a href={base + `frameworks/react/api/selects/`}>Selects</a> — `CornSelect`, `CornSelectOption`, `CORN_SELECT_SIZES`
+- <a href={base + `frameworks/react/api/sliders/`}>Sliders</a> — `CornSlider`, `CORN_SLIDER_SIZES`
+- <a href={base + `frameworks/react/api/toggles/`}>Toggles</a> — `CornToggle`, `CornToggleGroup`, `CORN_TOGGLE_SIZES`
+- <a href={base + `frameworks/react/api/panel-menus/`}>Panel menus</a> — `CornPanelMenu`, `CornPanelMenuItem`, `CornPanelMenuSubmenu`
+- <a href={base + `frameworks/react/api/toasts/`}>Toasts</a> — `CornToast`
+- <a href={base + `frameworks/react/api/headers/`}>Headers</a> — `CornHeader`, `CornHeaderActions`, `CornHeaderCompany`, `CornHeaderCompanyLogo`, `CornHeaderCompanyName`, `CornHeaderNav`, `CornHeaderNavLink`, `CornHeaderTitle`, `CornHeaderTitleLink`
+- <a href={base + `frameworks/react/api/tooltips/`}>Tooltips</a> — `CornTooltip`, `CORN_TOOLTIP_POSITIONS`

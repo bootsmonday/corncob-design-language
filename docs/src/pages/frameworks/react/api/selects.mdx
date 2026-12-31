@@ -1,0 +1,92 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: React API | Selects | Corncob
+---
+
+import CodeSample from '../../../../layouts/partials/CodeSample.astro';
+import SelectsExample from '../../../../components/react/api/SelectsExample.jsx';
+
+<div hidden data-react-api="CornSelect"></div>
+
+## CornSelect
+
+Renders a labeled `<corn-select>` inside `CornFormItem`. The wrapper registers custom elements after hydration. `ref` is forwarded to `corn-select`.
+
+The select id is `id`, then `name`, then a generated id. The label uses `label` only; `children` are the options. For `xs` and `sm` sizes, the label gets `corn-assistive-text`. Size classes are applied to the `.corn-select` wrapper.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | `name` or generated | Select id and label `htmlFor`. |
+| `className` | `string` | `''` | Merged onto the `.corn-select` wrapper. |
+| `size` | `string` | `'md'` | Becomes `corn-select--{size}` on the wrapper. Known values are listed in `CORN_SELECT_SIZES`. |
+| `label` | `React.ReactNode` |  | Visible label. |
+| `name` | `string` |  | Forwarded to `corn-select`. Also used as the id fallback. |
+| `placeholder` | `string` |  | Forwarded to `corn-select`. |
+| `multiple` | `boolean` | `false` | Forwarded to `corn-select`. |
+| `required` | `boolean` | `false` | Forwarded to `corn-select`. |
+| `disabled` | `boolean` | `false` | Forwarded to `corn-select`. |
+| `value` | `string \| readonly string[] \| number` |  | Forwarded to `corn-select`. |
+| `status` | `React.ReactNode` |  | When not `null` or `undefined`, rendered in `.corn-status`. |
+| `statusVariant` | `string` |  | When truthy, adds `corn-status--{statusVariant}` to the form item. |
+| `itemClassName` | `string` | `''` | Merged onto the form item. |
+| `children` | `React.ReactNode` |  | Usually `CornSelectOption` children. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to `corn-select`. |
+| host attributes | HTML attributes for `HTMLElement` |  | Remaining props are forwarded to `corn-select`. |
+
+### Events and callbacks
+
+Native events are forwarded to `corn-select`. There is no wrapper-specific `onChange` adapter.
+
+### Example
+
+<SelectsExample client:load />
+
+
+
+<div hidden data-react-api="CornSelectOption"></div>
+
+## CornSelectOption
+
+Renders a native `<option>`. If `value` is omitted, the option value is `children`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string \| number` | `children` | Option value. Falls back to `children` when omitted. |
+| `children` | `React.ReactNode` |  | Option label. |
+| `ref` | `React.Ref<HTMLOptionElement>` |  | Forwarded to the `option`. |
+| host attributes | `option` attributes |  | Remaining props, including `disabled`, are forwarded to the `option`. |
+
+### Events and callbacks
+
+Native option events are forwarded to the `option`.
+
+
+
+<div hidden data-react-api="CORN_SELECT_SIZES"></div>
+
+## CORN_SELECT_SIZES
+
+Array of supported select size strings: `xs`, `sm`, `md`, `lg`, `xl`.
+
+### Example
+
+<CodeSample id="react-api-corn-select">
+```jsx
+import { CornSelect, CornSelectOption } from '@bootsmonday/corncob-design-language-react';
+
+export function Example() {
+  return (
+    <CornSelect id="flavor" label="Flavor" name="flavor" placeholder="Choose one">
+      <CornSelectOption value="vanilla">Vanilla</CornSelectOption>
+      <CornSelectOption value="chocolate">Chocolate</CornSelectOption>
+    </CornSelect>
+  );
+}
+```
+</CodeSample>
+
+

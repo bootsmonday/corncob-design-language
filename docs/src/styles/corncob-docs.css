@@ -28,6 +28,26 @@ p > code {
   background-color: var(--cc-yellow-20);
 }
 
+.corn-panel table {
+  border-collapse: collapse;
+  display: block;
+  margin: 1rem 0;
+  overflow-x: auto;
+  width: 100%;
+}
+
+.corn-panel th,
+.corn-panel td {
+  border: 1px solid var(--cc-border--color);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.corn-panel th {
+  background-color: var(--cc-yellow-20);
+}
+
 .corn-panel .docs-demo-panel {
   box-shadow: var(--cc-panel--shadow);
 }

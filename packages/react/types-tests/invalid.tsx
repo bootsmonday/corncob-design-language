@@ -1,6 +1,7 @@
 import {
   CornButton,
   CornCheckboxGroup,
+  CornFormItem,
   CornLink,
   CornMessage,
   CornRadioButton,
@@ -29,6 +30,10 @@ export function InvalidUsage() {
       </CornToggleGroup>
       {/* @ts-expect-error native input size is omitted; CornTextInput size is a Corncob token */}
       <CornTextInput size={12} />
+      {/* @ts-expect-error disabled is a fieldset attribute, not a default div host attribute */}
+      <CornFormItem disabled>Nope</CornFormItem>
+      {/* @ts-expect-error CornFormItem does not accept unknown props */}
+      <CornFormItem notARealProp>Nope</CornFormItem>
     </>
   );
 }

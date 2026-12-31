@@ -108,6 +108,16 @@ export function Example() {
 <button class="corn-button corn-button--secondary" type="button">Cancel</button>
 ```
 
+## Browser support
+
+Corncob supports the current latest stable versions of Chrome, Edge, Safari, and Firefox. Older versions of those browsers are not supported.
+
+A platform feature is used only when [Can I Use](https://caniuse.com/) shows it as fully supported in the current versions of all four browsers. Partial support, features behind a flag, and prefixed implementations do not count as fully supported.
+
+This statement follows current browsers. It does not pin minimum version numbers.
+
+The same policy is published on the [Browser support](https://bootsmonday.github.io/corncob-design-language/browser-support/) docs page.
+
 ## About Corncob
 
 Corncob Design Language is a design system created by BootsMonday to provide a consistent and cohesive user experience across products. It is built on the principles of simplicity, accessibility, and scalability, and includes components, patterns, and guidelines to help designers and developers create functional interfaces.
@@ -138,6 +148,7 @@ Corncob Design Language was born from a need for a unified system across experim
 ### Documentation
 
 - [Getting Started](https://bootsmonday.github.io/corncob-design-language/getting-started/) - Installation and setup
+- [Browser Support](https://bootsmonday.github.io/corncob-design-language/browser-support/) - Current Chrome, Edge, Safari, and Firefox
 - [Components](https://bootsmonday.github.io/corncob-design-language/components/) - Component library and examples
 - [Tokens](https://bootsmonday.github.io/corncob-design-language/tokens/) - Design tokens and theming
 - [Guides](https://bootsmonday.github.io/corncob-design-language/guides/) - Detailed guides for specific use cases

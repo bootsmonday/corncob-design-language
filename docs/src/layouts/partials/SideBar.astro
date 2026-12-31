@@ -22,6 +22,7 @@ const isGuidesSection = pathname.includes('/guides') ? true : null;
 
 <div class="corn-panel-menu">
   <a href={`${base}getting-started/`} class="corn-panel-menu--item" aria-current={isActive(`${base}getting-started/`) ? 'page' : false}>Getting Started</a>
+  <a href={`${base}browser-support/`} class="corn-panel-menu--item" aria-current={isActive(`${base}browser-support/`) ? 'page' : false}>Browser Support</a>
   <corn-expandable class="corn-expandable" open={isTokensSection} data-test={pathname}>
     <details slot="details">
       <summary class="corn-panel-menu--item corn-expandable-button">

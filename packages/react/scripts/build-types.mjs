@@ -67,6 +67,21 @@ if (leakedFiles.length > 0) {
 
 mkdirSync(typesDir, { recursive: true });
 
+// These declarations exist so the wrapper sources typecheck. They must not
+// ship: custom-elements.d.ts augments React's JSX namespace, and core-module.d.ts
+// describes the untyped vanilla package.
+const internalDeclarationFiles = [
+  path.join(typesDir, 'types/custom-elements.d.ts'),
+  path.join(typesDir, 'types/core-module.d.ts'),
+];
+for (const file of internalDeclarationFiles) {
+  try {
+    unlinkSync(file);
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+}
+
 // Source files import .jsx siblings by their on-disk names. Declaration emit
 // copies those specifiers, including from, export *, and import() forms, but
 // the published package only ships compiled .js.

@@ -6,7 +6,7 @@ export const CORN_TOOLTIP_POSITIONS = ['top', 'right', 'bottom', 'left'];
 /**
  * Renders a tooltip component with the specified ref, position, class name, children, and other props.
  * @param {import('../../types/host-props.js').CornCustomElementProps & { position?: string }} param0 The props for the CornTooltip component.
- * @returns {JSX.Element} The rendered CornTooltip component.
+ * @returns {React.JSX.Element} The rendered CornTooltip component.
  */
 export function CornTooltip({ ref, position = 'top', className = '', children, ...props }) {
   useCornElements();

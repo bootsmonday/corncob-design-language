@@ -2,7 +2,7 @@ import { createRequire } from 'node:module';
 import { readdir, readFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { findDistJsxSpecifiers, rewriteJsxSpecifiers } from './jsx-specifiers.mjs';
+import { findDistJsxSpecifiers, rewriteJsxSpecifiers, stripJsDocTypeCasts } from './jsx-specifiers.mjs';
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = path.resolve(packageRoot, '../..');
@@ -55,7 +55,9 @@ const buildJavaScript = async () => {
           build.onLoad({ filter: /\.[cm]?jsx?$/ }, async (args) => {
             const source = await readFile(args.path, 'utf8');
             return {
-              contents: rewriteJsxSpecifiers(source),
+              // esbuild keeps inline `@type` comments. Strip them so published
+              // JavaScript stays free of checkJs-only casts.
+              contents: stripJsDocTypeCasts(rewriteJsxSpecifiers(source)),
               loader: args.path.endsWith('x') ? 'jsx' : 'js',
             };
           });

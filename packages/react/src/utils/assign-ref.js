@@ -1,8 +1,9 @@
 /**
  * Assigns a reference to a DOM node or component instance.
- * @param {*} ref The reference to assign.
- * @param {*} node The DOM node or component instance.
- * @returns {Function|undefined} A cleanup function if applicable.
+ * @template T
+ * @param {React.Ref<T> | null | undefined} ref The reference to assign.
+ * @param {T | null} node The DOM node or component instance.
+ * @returns {(() => void) | undefined} A cleanup function if applicable.
  */
 export function assignRef(ref, node) {
   if (typeof ref === 'function') {

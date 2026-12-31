@@ -6,6 +6,7 @@
  *
  * @returns {Promise<boolean>} Resolves true when elements are registered, false when there is no DOM.
  */
+/** @type {Promise<boolean> | undefined} */
 let registration;
 
 export function registerCornElements() {

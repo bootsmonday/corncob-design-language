@@ -11,8 +11,8 @@ export function withChoiceName(children, name, types) {
   const allowed = new Set(types);
 
   return Children.map(children, (child) => {
-    if (!isValidElement(child) || !allowed.has(child.type)) return child;
-    if (child.props.name != null) return child;
-    return cloneElement(child, { name });
+    if (!isValidElement(child) || !allowed.has(/** @type {React.ElementType} */ (child.type))) return child;
+    if (/** @type {{ name?: string }} */ (child.props).name != null) return child;
+    return cloneElement(/** @type {React.ReactElement<{ name?: string }>} */ (child), { name });
   });
 }

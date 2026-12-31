@@ -9,6 +9,13 @@ export const rewriteJsxSpecifiers = (source) => source.replaceAll(
   '$1$2.js$3',
 );
 
+// Inline `@type` casts are for checkJs only. Nested braces appear in types such
+// as `React.ReactElement<{ name?: string }>`.
+export const stripJsDocTypeCasts = (source) => source.replaceAll(
+  /\/\*\*\s*@type\s*\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}\s*\*\//g,
+  '',
+);
+
 export const findJsxSpecifiers = (source) => {
   const found = [];
   for (const match of source.matchAll(JSX_SPECIFIER)) {

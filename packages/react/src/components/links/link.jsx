@@ -3,7 +3,7 @@ import { joinClassNames } from '../../utils/class-names.js';
 /**
  * Renders a link component with the specified class name, underline option, and children.
  * @param {import('../../types/host-props.js').CornHostProps<'a'> & { as?: React.ElementType, underline?: boolean, children: React.ReactNode }} param0
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 export function CornLink({ ref, as: Component = 'a', underline = false, className = '', children, ...props }) {
   return (
@@ -16,7 +16,7 @@ export function CornLink({ ref, as: Component = 'a', underline = false, classNam
 /**
  * Renders a link list component with the specified class name and children.
  * @param {import('../../types/host-props.js').CornHostProps<'ul'> & { children: React.ReactNode }} param0
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 export function CornLinkList({ ref, className = '', children, ...props }) {
   return (

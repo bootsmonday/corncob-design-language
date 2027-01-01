@@ -38,7 +38,10 @@ export class CornTooltip extends CornHTMLElement {
    */
   _addAccessibility() {
     this.setAttribute('role', 'tooltip');
-    if (!this.id) this.id = 'corn-tooltip--' + crypto.randomUUID().substring(0, 8);
+    if (!this.id) {
+      this.id = 'corn-tooltip--' + crypto.randomUUID().substring(0, 8);
+      this._generatedId = this.id;
+    }
     // Sets don't allow duplicates
     const parentLabelledby = new Set((this.parent.getAttribute('aria-labelledby') || '').split(' '));
     parentLabelledby.add(this.id);
@@ -225,9 +228,6 @@ export class CornTooltip extends CornHTMLElement {
     }
   }
 
-  /**
-   * TODO need to check if we added the ID or if it was generated, if it was generated we can remove it, but if it was added by the user we should probably leave it
-   */
   disconnectedCallback() {
     if (this.resizeObserver && this.scrollEl) {
       this.resizeObserver.unobserve(this.scrollEl);
@@ -242,6 +242,10 @@ export class CornTooltip extends CornHTMLElement {
     } else {
       this.parent.setAttribute('aria-labelledby', [...parentLabelledby].join(' ').trim());
     }
+    if (this._generatedId && this.id === this._generatedId) {
+      this.removeAttribute('id');
+    }
+    this._generatedId = null;
   }
 }
 if (typeof customElements !== 'undefined' && !customElements.get('corn-tooltip')) {

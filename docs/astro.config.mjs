@@ -18,7 +18,7 @@ export default defineConfig({
   vite: {
     resolve: {
       alias: {
-        '@bootsmonday/corncob-design-language': fileURLToPath(new URL('../', import.meta.url)),
+        '@bootsmonday/corncob-design-language': fileURLToPath(new URL('./src/js/corn-core-gated.js', import.meta.url)),
       },
     },
   },

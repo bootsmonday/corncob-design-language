@@ -1,6 +1,7 @@
+import { withDocsHydrationSignal } from '../DocsHydrationSignal';
 import { CORN_SELECT_SIZES, CornSelect, CornSelectOption } from '@bootsmonday/corncob-design-language-react';
 
-export default function SelectsExample() {
+function SelectsExample() {
   return (
     <div className="corn-form">
       <CornSelect id="react-api-flavor" label="Flavor" name="flavor" placeholder="Choose one">
@@ -13,3 +14,5 @@ export default function SelectsExample() {
     </div>
   );
 }
+
+export default withDocsHydrationSignal(SelectsExample);

@@ -1,6 +1,7 @@
+import { withDocsHydrationSignal } from './DocsHydrationSignal';
 import { CornCheckbox, CornCheckboxGroup } from '@bootsmonday/corncob-design-language-react';
 
-export default function CheckboxExample() {
+function CheckboxExample() {
   return (
     <div className="corn-form">
       <CornCheckboxGroup legend="Options" name="react-example">
@@ -28,3 +29,5 @@ export default function CheckboxExample() {
     </div>
   );
 }
+
+export default withDocsHydrationSignal(CheckboxExample);

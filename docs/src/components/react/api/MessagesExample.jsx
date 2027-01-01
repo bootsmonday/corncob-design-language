@@ -1,6 +1,7 @@
+import { withDocsHydrationSignal } from '../DocsHydrationSignal';
 import { CornMessage, CornMessageContent, CornMessageStatus, CornMessageTitle } from '@bootsmonday/corncob-design-language-react';
 
-export default function MessagesExample() {
+function MessagesExample() {
   return (
     <CornMessage variant="success">
       <CornMessageStatus>Success</CornMessageStatus>
@@ -11,3 +12,5 @@ export default function MessagesExample() {
     </CornMessage>
   );
 }
+
+export default withDocsHydrationSignal(MessagesExample);

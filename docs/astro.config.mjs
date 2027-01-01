@@ -1,10 +1,10 @@
 import { defineConfig } from 'astro/config';
-import { fileURLToPath } from 'node:url';
 import react from '@astrojs/react';
 import vue from '@astrojs/vue';
 import mdx from '@astrojs/mdx';
 import rehypeClassNames from 'rehype-class-names';
 import remarkGfm from 'remark-gfm';
+import { cornCoreAliases } from './core-alias.mjs';
 
 export default defineConfig({
   base: (process.env.BASE_PATH ?? '/').replace(/([^/])$/, '$1/'),
@@ -17,9 +17,7 @@ export default defineConfig({
   },
   vite: {
     resolve: {
-      alias: {
-        '@bootsmonday/corncob-design-language': fileURLToPath(new URL('./src/js/corn-core-gated.js', import.meta.url)),
-      },
+      alias: cornCoreAliases,
     },
   },
 });

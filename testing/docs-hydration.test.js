@@ -47,6 +47,7 @@ describe('docs hydration checker', () => {
     expect(isHydrationMessage('Minified React error #425')).toBe(true);
     expect(isHydrationMessage("Hydration failed because the server rendered HTML didn't match the client.")).toBe(true);
     expect(isHydrationMessage('A tree hydrated but some attributes of the server rendered HTML did not match the client properties.')).toBe(true);
+    expect(isHydrationMessage('Corncob docs: client:load island did not report hydration: /src/components/react/api/BadgesExample.jsx')).toBe(true);
     expect(isHydrationMessage('Warning: something unrelated')).toBe(false);
   });
 
@@ -92,6 +93,35 @@ describe('docs hydration checker', () => {
     } finally {
       await closeServer(cleanServer);
       await closeServer(brokenServer);
+    }
+  });
+
+  test('a missing hydration signal warning fails the check', async () => {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'docs-hydration-warning-'));
+    fs.writeFileSync(
+      path.join(directory, 'index.html'),
+      `<!doctype html>
+<html lang="en">
+  <body>
+    <script>
+      console.warn('Corncob docs: client:load island did not report hydration: BareExample.jsx');
+    </script>
+  </body>
+</html>
+`,
+    );
+    const server = serveDirectory(directory);
+    const port = await listen(server);
+
+    try {
+      const failures = await checkPagesForHydrationErrors({
+        baseUrl: `http://127.0.0.1:${port}`,
+        pages: ['/'],
+      });
+      expect(failures).toHaveLength(1);
+      expect(failures[0].messages.some(isHydrationMessage)).toBe(true);
+    } finally {
+      await closeServer(server);
     }
   });
 });

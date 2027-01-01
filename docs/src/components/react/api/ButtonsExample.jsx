@@ -1,6 +1,7 @@
+import { withDocsHydrationSignal } from '../DocsHydrationSignal';
 import { CornButton, CornButtonBar } from '@bootsmonday/corncob-design-language-react';
 
-export default function ButtonsExample() {
+function ButtonsExample() {
   return (
     <div className="corn-form">
       <div className="corn-form--row">
@@ -27,3 +28,5 @@ export default function ButtonsExample() {
     </div>
   );
 }
+
+export default withDocsHydrationSignal(ButtonsExample);

@@ -60,6 +60,9 @@ export default [
       'testing/accessibility/**/*.js',
       'testing/docs-hydration.js',
       'testing/docs-hydration.test.js',
+      'testing/docs-hydration-signal.js',
+      'testing/docs-hydration-signal.test.js',
+      'testing/docs-core-alias.test.js',
     ],
     languageOptions: {
       sourceType: 'commonjs',

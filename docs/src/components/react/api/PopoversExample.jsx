@@ -1,6 +1,7 @@
+import { withDocsHydrationSignal } from '../DocsHydrationSignal';
 import { CORN_POPOVER_POSITIONS, CornPopover, CornPopoverContent, CornPopoverTrigger } from '@bootsmonday/corncob-design-language-react';
 
-export default function PopoversExample() {
+function PopoversExample() {
   return (
     <div className="corn-form">
       <CornPopover id="react-api-popover" position="top">
@@ -15,3 +16,5 @@ export default function PopoversExample() {
     </div>
   );
 }
+
+export default withDocsHydrationSignal(PopoversExample);

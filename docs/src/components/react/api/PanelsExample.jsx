@@ -1,6 +1,7 @@
+import { withDocsHydrationSignal } from '../DocsHydrationSignal';
 import { CornPanel } from '@bootsmonday/corncob-design-language-react';
 
-export default function PanelsExample() {
+function PanelsExample() {
   return (
     <CornPanel>
       <p>Panel content.</p>
@@ -8,3 +9,5 @@ export default function PanelsExample() {
     </CornPanel>
   );
 }
+
+export default withDocsHydrationSignal(PanelsExample);

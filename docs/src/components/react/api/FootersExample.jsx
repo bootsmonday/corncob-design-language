@@ -1,6 +1,7 @@
+import { withDocsHydrationSignal } from '../DocsHydrationSignal';
 import { CornFooter, CornFooterContent, CornFooterCopyright, CornFooterIntro, CornFooterSection, CornFooterSocial, CornLink } from '@bootsmonday/corncob-design-language-react';
 
-export default function FootersExample() {
+function FootersExample() {
   return (
     <CornFooter>
       <CornFooterIntro>Footer intro text.</CornFooterIntro>
@@ -22,3 +23,5 @@ export default function FootersExample() {
     </CornFooter>
   );
 }
+
+export default withDocsHydrationSignal(FootersExample);

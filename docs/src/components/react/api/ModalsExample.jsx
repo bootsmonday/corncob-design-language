@@ -1,7 +1,8 @@
+import { withDocsHydrationSignal } from '../DocsHydrationSignal';
 import { useRef } from 'react';
 import { CornButton, CornModal, CornModalContent, CornModalHeader } from '@bootsmonday/corncob-design-language-react';
 
-export default function ModalsExample() {
+function ModalsExample() {
   const modalRef = useRef(null);
 
   return (
@@ -23,3 +24,5 @@ export default function ModalsExample() {
     </>
   );
 }
+
+export default withDocsHydrationSignal(ModalsExample);

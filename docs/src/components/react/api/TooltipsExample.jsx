@@ -1,6 +1,7 @@
+import { withDocsHydrationSignal } from '../DocsHydrationSignal';
 import { CORN_TOOLTIP_POSITIONS, CornButton, CornTooltip } from '@bootsmonday/corncob-design-language-react';
 
-export default function TooltipsExample() {
+function TooltipsExample() {
   return (
     <div className="corn-form">
       <CornButton type="button" className="corn-tooltip--anchor">
@@ -13,3 +14,5 @@ export default function TooltipsExample() {
     </div>
   );
 }
+
+export default withDocsHydrationSignal(TooltipsExample);

@@ -1,6 +1,7 @@
+import { withDocsHydrationSignal } from '../DocsHydrationSignal';
 import { CORN_SLIDER_SIZES, CornSlider } from '@bootsmonday/corncob-design-language-react';
 
-export default function SlidersExample() {
+function SlidersExample() {
   return (
     <div className="corn-form">
       <CornSlider id="react-api-slider" label="Volume" defaultValue={40} />
@@ -10,3 +11,5 @@ export default function SlidersExample() {
     </div>
   );
 }
+
+export default withDocsHydrationSignal(SlidersExample);

@@ -3,7 +3,7 @@ const http = require('node:http');
 const path = require('node:path');
 const { chromium } = require('playwright');
 
-const HYDRATION_PATTERN = /Minified React error #(418|423|425)|Hydration failed|did not match|didn't match|A tree hydrated but some attributes/i;
+const HYDRATION_PATTERN = /Minified React error #(418|423|425)|Hydration failed|did not match|didn't match|A tree hydrated but some attributes|client:load island did not report hydration/i;
 
 const MIME_TYPES = {
   '.css': 'text/css; charset=utf-8',

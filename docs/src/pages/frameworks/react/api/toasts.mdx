@@ -18,8 +18,8 @@ Renders a `<corn-toast>` custom element with class `corn-toast`. The wrapper reg
 | --- | --- | --- | --- |
 | `className` | `string` | `''` | Merged after `corn-toast`. |
 | `children` | `React.ReactNode` |  | Optional host children. Toast items are created by `addToast()`, not by React children. |
-| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the `corn-toast` host. The host exposes `addToast({ type, text, icon, duration })`. A positive `duration`, including a numeric string, overrides the host `delay`. `0`, negative, non-numeric, or missing `duration` values fall back to the host `delay`. |
-| host attributes | HTML attributes for `HTMLElement` |  | Remaining props are forwarded to `corn-toast`. The core element reads `delay` (milliseconds before a toast disappears, default `5000`) and `count` (maximum visible toasts, default `5`). Changing `delay` or `count` on a connected toast affects toasts added afterwards. Invalid, non-numeric, `0`, or removed `delay` values fall back to `5000`. Missing, empty, non-numeric, `0`, negative, or fractional `count` values fall back to `5`. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the `corn-toast` host. The host exposes `addToast({ type, text, icon, duration })`. A positive `duration`, including a numeric string, overrides the host `duration` attribute. `0`, negative, non-numeric, or missing `duration` values fall back to the host `duration` attribute. |
+| host attributes | HTML attributes for `HTMLElement` |  | Remaining props are forwarded to `corn-toast`. The core element reads `duration` (milliseconds before a toast disappears, default `5000`) and `count` (maximum visible toasts, default `5`). Changing `duration` or `count` on a connected toast affects toasts added afterwards. Invalid, non-numeric, `0`, or removed `duration` values fall back to `5000`. Missing, empty, non-numeric, `0`, negative, or fractional `count` values fall back to `5`. |
 
 ### Events and callbacks
 
@@ -45,7 +45,7 @@ export function Example() {
       >
         Show toast
       </CornButton>
-      <CornToast ref={toastRef} delay="2500" count="3" />
+      <CornToast ref={toastRef} duration="2500" count="3" />
     </>
   );
 }

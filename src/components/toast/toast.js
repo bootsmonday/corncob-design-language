@@ -7,11 +7,12 @@ export class CornToast extends CornHTMLElement {
   }
   /**
    * Attributes:
-   * - delay: duration in ms before the toast disappears (default: 5000)
+   * - duration: milliseconds a toast stays visible (default: 5000)
+   * - delay: deprecated alias for duration
    * - count: maximum number of toasts to show at once (default: 5)
    */
   static get observedAttributes() {
-    return ['delay', 'count'];
+    return ['duration', 'delay', 'count'];
   }
 
   /**
@@ -21,11 +22,66 @@ export class CornToast extends CornHTMLElement {
    * @param {*} newValue
    */
   attributeChangedCallback(name, oldValue, newValue) {
-    // Match connectedCallback: Number(x) || 5000. Missing, empty, non-numeric,
-    // and 0 values are falsy after Number() and fall back to 5000ms. Negative
-    // numbers stay truthy, so they pass through the same way they do on connect.
-    if (name === 'delay') this._duration = Number(newValue) || 5000;
-    if (name === 'count') this._count = newValue;
+    if (name === 'duration' || name === 'delay') this._syncDuration();
+    if (name === 'count') this._count = this._parseCount(newValue);
+  }
+
+  /**
+   * Resolve the element dismissal time from duration, then the deprecated
+   * delay alias. duration wins whenever that attribute is present, even if
+   * its value is invalid, so a leftover delay cannot silently override it.
+   * Removing duration while delay remains falls back to delay. Both use
+   * Number(x) || 5000: missing, empty, non-numeric, and 0 values fall back
+   * to 5000ms. Negative numbers stay truthy and pass through.
+   */
+  _syncDuration() {
+    if (this.hasAttribute('duration')) {
+      this._duration = Number(this.getAttribute('duration')) || 5000;
+      return;
+    }
+
+    if (this.hasAttribute('delay')) {
+      this._duration = Number(this.getAttribute('delay')) || 5000;
+      return;
+    }
+
+    this._duration = 5000;
+  }
+
+  /**
+   * Parse the count attribute into a positive integer visible-toast limit.
+   * Count is a discrete maximum, so missing, empty, non-numeric, 0, negative,
+   * and fractional values fall back to 5. Fractions are not floored: 2.5 would
+   * silently become 2, and 0.5 would become 0, which cannot show a toast.
+   * @param {*} value
+   * @returns {number}
+   */
+  _parseCount(value) {
+    const parsed = Number(value);
+
+    if (!Number.isInteger(parsed) || parsed < 1) {
+      return 5;
+    }
+
+    return parsed;
+  }
+
+  /**
+   * Resolve a per-message duration. 0, negative, non-numeric, and missing
+   * values fall back to the element duration, matching Number(duration) || 5000
+   * treating 0 as invalid. Positive numbers, including numeric strings such
+   * as "6000", override the element duration.
+   * @param {*} duration
+   * @returns {number}
+   */
+  _resolveMessageDuration(duration) {
+    const parsed = Number(duration);
+
+    if (Number.isFinite(parsed) && parsed > 0) {
+      return parsed;
+    }
+
+    return this._duration;
   }
 
   /**
@@ -36,8 +92,8 @@ export class CornToast extends CornHTMLElement {
    */
   connectedCallback() {
     this.setAttribute('popover', 'manual');
-    this._count = this.getAttribute('count') || 5;
-    this._duration = Number(this.getAttribute('delay')) || 5000;
+    this._count = this._parseCount(this.getAttribute('count'));
+    this._syncDuration();
     this._createElements();
     this._cacheElements();
   }
@@ -81,7 +137,7 @@ export class CornToast extends CornHTMLElement {
       if (this._toastList.childElementCount === 0) {
         this.hidePopover();
       }
-    }, message.duration || this._duration);
+    }, this._resolveMessageDuration(message.duration));
   }
 
   _removeToast(toastListItem) {

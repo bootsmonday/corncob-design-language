@@ -73,14 +73,16 @@ describe('CornToast', () => {
   });
 });
 
-describe('CornToast delay', () => {
-  const mountToast = (delay) => {
+describe('CornToast duration', () => {
+  const mountToast = (attributes = {}) => {
     document.body.innerHTML = '';
     const element = document.createElement('corn-toast');
 
-    if (delay !== undefined) {
-      element.setAttribute('delay', delay);
-    }
+    Object.entries(attributes).forEach(([name, value]) => {
+      if (value !== undefined) {
+        element.setAttribute(name, value);
+      }
+    });
 
     document.body.appendChild(element);
     return element;
@@ -112,35 +114,35 @@ describe('CornToast delay', () => {
     jest.clearAllMocks();
   });
 
-  test('observes delay rather than duration', () => {
-    expect(customElements.get('corn-toast').observedAttributes).toEqual(['delay', 'count']);
+  test('observes duration, the deprecated delay alias, and count', () => {
+    expect(customElements.get('corn-toast').observedAttributes).toEqual(['duration', 'delay', 'count']);
   });
 
-  test('uses the default 5000ms delay when no delay attribute is set', () => {
+  test('uses the default 5000ms duration when no duration attribute is set', () => {
     const element = mountToast();
 
     expectVisibleUntil(element, 5000);
   });
 
-  test('uses the initial delay attribute for dismissal timing', () => {
-    const element = mountToast('3000');
+  test('uses the initial duration attribute for dismissal timing', () => {
+    const element = mountToast({ duration: '3000' });
 
     expectVisibleUntil(element, 3000);
   });
 
-  test('changing delay after connect updates the dismissal time of the next toast', () => {
-    const element = mountToast('5000');
+  test('changing duration after connect updates the dismissal time of the next toast', () => {
+    const element = mountToast({ duration: '5000' });
 
-    element.setAttribute('delay', '1500');
+    element.setAttribute('duration', '1500');
 
     expectVisibleUntil(element, 1500);
   });
 
-  test('changing delay after connect does not retime a toast that is already visible', () => {
-    const element = mountToast('4000');
+  test('changing duration after connect does not retime a toast that is already visible', () => {
+    const element = mountToast({ duration: '4000' });
 
     element.addToast({ text: 'Already visible' });
-    element.setAttribute('delay', '1000');
+    element.setAttribute('duration', '1000');
 
     jest.advanceTimersByTime(1000);
     expect(element.querySelectorAll('li')).toHaveLength(1);
@@ -148,8 +150,8 @@ describe('CornToast delay', () => {
     expect(element.querySelectorAll('li')).toHaveLength(0);
   });
 
-  test('per-message duration overrides the element delay', () => {
-    const element = mountToast('2000');
+  test('per-message duration overrides the element duration', () => {
+    const element = mountToast({ duration: '2000' });
 
     element.addToast({ text: 'Longer toast', duration: 6000 });
 
@@ -169,18 +171,18 @@ describe('CornToast delay', () => {
     ['non-numeric', 'soon'],
     ['empty', ''],
     ['zero', '0'],
-  ])('falls back to 5000ms when delay is %s after connect', (_label, value) => {
-    const element = mountToast('1200');
+  ])('falls back to 5000ms when duration is %s after connect', (_label, value) => {
+    const element = mountToast({ duration: '1200' });
 
-    element.setAttribute('delay', value);
+    element.setAttribute('duration', value);
 
     expectVisibleUntil(element, 5000);
   });
 
-  test('falls back to 5000ms when delay is removed after connect', () => {
-    const element = mountToast('1200');
+  test('falls back to 5000ms when duration is removed after connect', () => {
+    const element = mountToast({ duration: '1200' });
 
-    element.removeAttribute('delay');
+    element.removeAttribute('duration');
 
     expectVisibleUntil(element, 5000);
   });
@@ -189,30 +191,334 @@ describe('CornToast delay', () => {
     ['non-numeric', 'soon'],
     ['empty', ''],
     ['zero', '0'],
-  ])('falls back to 5000ms when the initial delay is %s', (_label, value) => {
-    const element = mountToast(value);
+  ])('falls back to 5000ms when the initial duration is %s', (_label, value) => {
+    const element = mountToast({ duration: value });
 
     expectVisibleUntil(element, 5000);
   });
 
   // Why: Number('-100') is truthy, so connectedCallback keeps -100. Live
   // updates use the same expression. Browsers clamp a negative timeout to 0.
-  test('keeps a negative delay the same way connectedCallback does', () => {
-    const element = mountToast('1200');
+  test('keeps a negative duration the same way connectedCallback does', () => {
+    const element = mountToast({ duration: '1200' });
 
-    element.setAttribute('delay', '-100');
-    element.addToast({ text: 'Negative delay' });
+    element.setAttribute('duration', '-100');
+    element.addToast({ text: 'Negative duration' });
 
     expect(element.querySelectorAll('li')).toHaveLength(1);
     jest.advanceTimersByTime(0);
     expect(element.querySelectorAll('li')).toHaveLength(0);
   });
+});
 
-  test('setting a duration attribute does not change dismissal timing', () => {
-    const element = mountToast();
+describe('CornToast delay alias', () => {
+  const mountToast = (attributes = {}) => {
+    document.body.innerHTML = '';
+    const element = document.createElement('corn-toast');
 
-    element.setAttribute('duration', '1000');
+    Object.entries(attributes).forEach(([name, value]) => {
+      if (value !== undefined) {
+        element.setAttribute(name, value);
+      }
+    });
+
+    document.body.appendChild(element);
+    return element;
+  };
+
+  const expectVisibleUntil = (element, duration) => {
+    element.addToast({ text: 'Timed toast' });
+
+    expect(element.querySelectorAll('li')).toHaveLength(1);
+    jest.advanceTimersByTime(duration - 1);
+    expect(element.querySelectorAll('li')).toHaveLength(1);
+    jest.advanceTimersByTime(1);
+    expect(element.querySelectorAll('li')).toHaveLength(0);
+  };
+
+  beforeAll(() => {
+    HTMLElement.prototype.showPopover = jest.fn();
+    HTMLElement.prototype.hidePopover = jest.fn();
+  });
+
+  beforeEach(() => {
+    jest.useFakeTimers();
+    document.body.innerHTML = '';
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+    document.body.innerHTML = '';
+    jest.clearAllMocks();
+  });
+
+  test('uses the initial delay alias for dismissal timing', () => {
+    const element = mountToast({ delay: '3000' });
+
+    expectVisibleUntil(element, 3000);
+  });
+
+  test('changing delay after connect updates the dismissal time of the next toast', () => {
+    const element = mountToast({ delay: '5000' });
+
+    element.setAttribute('delay', '1500');
+
+    expectVisibleUntil(element, 1500);
+  });
+
+  test.each([
+    ['non-numeric', 'soon'],
+    ['empty', ''],
+    ['zero', '0'],
+  ])('falls back to 5000ms when the initial delay alias is %s', (_label, value) => {
+    const element = mountToast({ delay: value });
 
     expectVisibleUntil(element, 5000);
+  });
+
+  test.each([
+    ['non-numeric', 'soon'],
+    ['empty', ''],
+    ['zero', '0'],
+  ])('falls back to 5000ms when delay is %s after connect', (_label, value) => {
+    const element = mountToast({ delay: '1200' });
+
+    element.setAttribute('delay', value);
+
+    expectVisibleUntil(element, 5000);
+  });
+
+  test('falls back to 5000ms when delay is removed after connect', () => {
+    const element = mountToast({ delay: '1200' });
+
+    element.removeAttribute('delay');
+
+    expectVisibleUntil(element, 5000);
+  });
+
+  test('duration wins when both duration and delay are set', () => {
+    const element = mountToast({ duration: '1800', delay: '4200' });
+
+    expectVisibleUntil(element, 1800);
+  });
+
+  test('changing delay does not override a duration attribute that is still set', () => {
+    const element = mountToast({ duration: '1800', delay: '4200' });
+
+    element.setAttribute('delay', '900');
+
+    expectVisibleUntil(element, 1800);
+  });
+
+  test('removing duration falls back to delay when delay is still present', () => {
+    const element = mountToast({ duration: '1800', delay: '4200' });
+
+    element.removeAttribute('duration');
+
+    expectVisibleUntil(element, 4200);
+  });
+
+  test('removing delay keeps the duration attribute', () => {
+    const element = mountToast({ duration: '1800', delay: '4200' });
+
+    element.removeAttribute('delay');
+
+    expectVisibleUntil(element, 1800);
+  });
+
+  test('an invalid duration still wins over a valid delay alias', () => {
+    const element = mountToast({ duration: 'soon', delay: '2200' });
+
+    expectVisibleUntil(element, 5000);
+  });
+});
+
+describe('CornToast count', () => {
+  const mountToast = (count) => {
+    document.body.innerHTML = '';
+    const element = document.createElement('corn-toast');
+
+    if (count !== undefined) {
+      element.setAttribute('count', count);
+    }
+
+    document.body.appendChild(element);
+    return element;
+  };
+
+  const addToasts = (element, total) => {
+    for (let index = 1; index <= total; index += 1) {
+      element.addToast({ text: `Toast ${index}` });
+    }
+  };
+
+  beforeAll(() => {
+    HTMLElement.prototype.showPopover = jest.fn();
+    HTMLElement.prototype.hidePopover = jest.fn();
+  });
+
+  beforeEach(() => {
+    jest.useFakeTimers();
+    document.body.innerHTML = '';
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+    document.body.innerHTML = '';
+    jest.clearAllMocks();
+  });
+
+  test('enforces a numeric count of 5 so a sixth toast is queued', () => {
+    const element = mountToast('5');
+
+    addToasts(element, 6);
+
+    expect(element.querySelectorAll('li')).toHaveLength(5);
+    expect(element.querySelector('ul').textContent).not.toContain('Toast 6');
+  });
+
+  test('enforces a numeric count of 10 rather than comparing count strings', () => {
+    const element = mountToast('10');
+
+    addToasts(element, 11);
+
+    expect(element.querySelectorAll('li')).toHaveLength(10);
+    expect(element.querySelector('ul').textContent).toContain('Toast 10');
+    expect(element.querySelector('ul').textContent).not.toContain('Toast 11');
+  });
+
+  test('uses the default count of 5 when no count attribute is set', () => {
+    const element = mountToast();
+
+    addToasts(element, 6);
+
+    expect(element.querySelectorAll('li')).toHaveLength(5);
+  });
+
+  test.each([
+    ['missing after connect', null],
+    ['empty', ''],
+    ['non-numeric', 'many'],
+    ['zero', '0'],
+    ['negative', '-2'],
+    ['fractional', '2.5'],
+  ])('falls back to 5 when the initial count is %s', (_label, value) => {
+    const element = value === null ? mountToast() : mountToast(value);
+
+    addToasts(element, 6);
+
+    expect(element.querySelectorAll('li')).toHaveLength(5);
+  });
+
+  test.each([
+    ['empty', ''],
+    ['non-numeric', 'many'],
+    ['zero', '0'],
+    ['negative', '-2'],
+    ['fractional', '2.5'],
+  ])('falls back to 5 when count is changed to %s after connect', (_label, value) => {
+    const element = mountToast('2');
+
+    element.setAttribute('count', value);
+    addToasts(element, 6);
+
+    expect(element.querySelectorAll('li')).toHaveLength(5);
+  });
+
+  test('falls back to 5 when count is removed after connect', () => {
+    const element = mountToast('2');
+
+    element.removeAttribute('count');
+    addToasts(element, 6);
+
+    expect(element.querySelectorAll('li')).toHaveLength(5);
+  });
+
+  test('changing count after connect updates the visible-toast limit', () => {
+    const element = mountToast('2');
+
+    element.addToast({ text: 'Toast 1' });
+    element.addToast({ text: 'Toast 2' });
+    element.addToast({ text: 'Toast 3' });
+    expect(element.querySelectorAll('li')).toHaveLength(2);
+
+    element.setAttribute('count', '4');
+    element.addToast({ text: 'Toast 4' });
+    element.addToast({ text: 'Toast 5' });
+
+    expect(element.querySelectorAll('li')).toHaveLength(4);
+    expect(element.querySelector('ul').textContent).toContain('Toast 4');
+  });
+});
+
+describe('CornToast per-message duration', () => {
+  const mountToast = (duration) => {
+    document.body.innerHTML = '';
+    const element = document.createElement('corn-toast');
+
+    if (duration !== undefined) {
+      element.setAttribute('duration', duration);
+    }
+
+    document.body.appendChild(element);
+    return element;
+  };
+
+  const expectVisibleUntil = (element, duration) => {
+    expect(element.querySelectorAll('li')).toHaveLength(1);
+    jest.advanceTimersByTime(duration - 1);
+    expect(element.querySelectorAll('li')).toHaveLength(1);
+    jest.advanceTimersByTime(1);
+    expect(element.querySelectorAll('li')).toHaveLength(0);
+  };
+
+  beforeAll(() => {
+    HTMLElement.prototype.showPopover = jest.fn();
+    HTMLElement.prototype.hidePopover = jest.fn();
+  });
+
+  beforeEach(() => {
+    jest.useFakeTimers();
+    document.body.innerHTML = '';
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+    document.body.innerHTML = '';
+    jest.clearAllMocks();
+  });
+
+  test.each([
+    ['zero', 0],
+    ['negative', -100],
+    ['non-numeric', 'soon'],
+    ['missing', undefined],
+  ])('uses the element duration when per-message duration is %s', (_label, duration) => {
+    const element = mountToast('1800');
+    const message = { text: 'Fallback duration' };
+
+    if (duration !== undefined) {
+      message.duration = duration;
+    }
+
+    element.addToast(message);
+
+    expectVisibleUntil(element, 1800);
+  });
+
+  test('a valid per-message duration overrides the element duration', () => {
+    const element = mountToast('1800');
+
+    element.addToast({ text: 'Custom duration', duration: 3200 });
+
+    expectVisibleUntil(element, 3200);
+  });
+
+  test('a numeric string duration overrides the element duration', () => {
+    const element = mountToast('1800');
+
+    element.addToast({ text: 'String duration', duration: '3200' });
+
+    expectVisibleUntil(element, 3200);
   });
 });

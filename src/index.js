@@ -31,7 +31,6 @@ import './components/panel-menus/panel-menu.css';
 import './components/button-bars/button-bar.css';
 import './components/headers/header.css';
 import './components/footers/footer.css';
-import './components/sliders/slider.css';
 import './components/selects/select.css';
 import './components/typography/typography.css';
 
@@ -49,4 +48,4 @@ import './components/expandables/expandable.js';
 import './components/selects/select.js';
 
 // Re-export all components for package consumers
-export { CornSlider, CornToast, CornCopyButton, CornTooltip, CornExpandable, CornPopover, CornButtonBar, CornSelect } from './components/index.js';
+export { CornToast, CornCopyButton, CornTooltip, CornExpandable, CornPopover, CornButtonBar, CornSelect } from './components/index.js';

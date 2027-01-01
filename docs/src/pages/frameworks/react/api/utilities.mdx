@@ -1,0 +1,119 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: React API | Utilities | Corncob
+---
+
+import CodeSample from '../../../../layouts/partials/CodeSample.astro';
+import UtilitiesExample from '../../../../components/react/api/UtilitiesExample.jsx';
+
+These helpers and the shared form item are public exports of `@bootsmonday/corncob-design-language-react`.
+
+<div hidden data-react-api="registerCornElements"></div>
+
+## registerCornElements
+
+Loads the core Corncob bundle and registers custom elements on the client. Repeated calls share one in-flight load. Wrappers that render a `corn-*` element already call this from an effect. Call it yourself only when you render raw `<corn-*>` tags.
+
+### Signature
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| (none) |  |  | Takes no arguments. |
+| return value | `Promise<boolean>` |  | Resolves `true` when elements are registered. Resolves `false` when `window` or `customElements` is missing, including during server rendering. Rejects if the core bundle fails to load; a later call retries. |
+
+### Events and callbacks
+
+None. The function returns a promise.
+
+### Example
+
+<UtilitiesExample client:load />
+
+<CodeSample id="react-api-register-corn-elements">
+```jsx
+import { useEffect } from 'react';
+import { registerCornElements } from '@bootsmonday/corncob-design-language-react';
+
+export function RegisterElements() {
+  useEffect(() => {
+    registerCornElements();
+  }, []);
+
+  return null;
+}
+```
+</CodeSample>
+
+
+
+<div hidden data-react-api="joinClassNames"></div>
+
+## joinClassNames
+
+Joins class name parts into one string. The runtime filters out falsy values, including `false`, `null`, `undefined`, and `''`.
+
+### Signature
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `...parts` | `string \| boolean \| null \| undefined` |  | Class name parts. Falsy parts are omitted. |
+| return value | `string` |  | Space-separated class names. |
+
+### Events and callbacks
+
+None.
+
+### Example
+
+<UtilitiesExample client:load />
+
+<CodeSample id="react-api-join-class-names">
+```jsx
+import { joinClassNames } from '@bootsmonday/corncob-design-language-react';
+
+joinClassNames('corn-button', false, null, undefined, 'extra');
+// 'corn-button extra'
+```
+</CodeSample>
+
+
+
+<div hidden data-react-api="CornFormItem"></div>
+
+## CornFormItem
+
+Renders the shared form-item wrapper used by field components and groups. The published type is generic on the host: `CornFormItem<Host extends React.ElementType = 'div'>`. Default host is a `div` with class `corn-form--item`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `as` | `Host` (`Host extends React.ElementType`) | `'div'` | Host type parameter. Default `'div'`. Groups pass `'fieldset'`. |
+| `className` | `string` | `''` | Merged after `corn-form--item`. |
+| `children` | `React.ReactNode` |  | Optional. Rendered inside the host. |
+| `ref` | Host ref type |  | Ref type follows the host: `React.Ref<HTMLDivElement>` by default, `React.Ref<HTMLFieldSetElement>` for `as="fieldset"`. Forwarded to the host chosen by `as`. |
+| host attributes | `CornHostProps<Host>` |  | Props are typed from the chosen host (`React.ComponentProps<Host>` plus `data-*`). `as="fieldset"` accepts `disabled`, `form`, and `name`. The default `div` rejects them. Remaining props are forwarded to the host element. |
+
+### Events and callbacks
+
+Native events are forwarded to the host. There is no wrapper-specific callback.
+
+### Example
+
+<UtilitiesExample client:load />
+
+<CodeSample id="react-api-corn-form-item">
+```jsx
+import { CornFormItem } from '@bootsmonday/corncob-design-language-react';
+
+export function Example() {
+  return (
+    <CornFormItem>
+      <p>Field wrapper</p>
+    </CornFormItem>
+  );
+}
+```
+</CodeSample>
+
+

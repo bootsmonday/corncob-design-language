@@ -8,6 +8,8 @@ import { Code } from 'astro/components';
 import panelTokens from '../../../../src/components/panels/panel-tokens.css?raw';
 import { CornPanel } from '@bootsmonday/corncob-design-language-react';
 
+export const base = import.meta.env.BASE_URL;
+
 ## Panels
 
 Panels are used to group related content and provide a visual separation between different sections of a page.
@@ -76,6 +78,8 @@ This allows for more visual separation between nested panels and their parent pa
 </CodeSample>
 
 ## React Variant
+
+See the <a href={base + `frameworks/react/api/panels/`}>React API reference</a>.
 
 <CornPanel>
   <h2 class="corn-h2">Corn Panel</h2>

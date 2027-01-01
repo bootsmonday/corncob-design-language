@@ -1,0 +1,58 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: React API | Tooltips | Corncob
+---
+
+import CodeSample from '../../../../layouts/partials/CodeSample.astro';
+import TooltipsExample from '../../../../components/react/api/TooltipsExample.jsx';
+
+<div hidden data-react-api="CornTooltip"></div>
+
+## CornTooltip
+
+Renders a `<corn-tooltip>` custom element with class `corn-tooltip`. The wrapper registers custom elements after hydration. Place the tooltip inside an element with class `corn-tooltip--anchor`, matching the core tooltip pattern.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `position` | `string` | `'top'` | Forwarded to the `position` attribute. Known values are listed in `CORN_TOOLTIP_POSITIONS`. |
+| `className` | `string` | `''` | Merged after `corn-tooltip`. |
+| `children` | `React.ReactNode` |  | Tooltip content. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the `corn-tooltip` host. |
+| host attributes | HTML attributes for `HTMLElement` |  | Remaining props are forwarded to `corn-tooltip`. |
+
+### Events and callbacks
+
+Native events are forwarded to `corn-tooltip`. There is no wrapper-specific callback. Show and hide behavior comes from the core custom element.
+
+### Example
+
+<TooltipsExample client:load />
+
+
+
+<div hidden data-react-api="CORN_TOOLTIP_POSITIONS"></div>
+
+## CORN_TOOLTIP_POSITIONS
+
+Array of supported tooltip position strings: `top`, `right`, `bottom`, `left`.
+
+### Example
+
+<CodeSample id="react-api-corn-tooltip">
+```jsx
+import { CornButton, CornTooltip } from '@bootsmonday/corncob-design-language-react';
+
+export function Example() {
+  return (
+    <CornButton type="button" className="corn-tooltip--anchor">
+      Hover or focus
+      <CornTooltip position="top">Default tooltip</CornTooltip>
+    </CornButton>
+  );
+}
+```
+</CodeSample>
+
+

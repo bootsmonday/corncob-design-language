@@ -9,6 +9,7 @@ import textInputTokens from '../../../../src/components/text-inputs/text-input-t
 
 import { CornTextInput } from '@bootsmonday/corncob-design-language-react';
 
+export const base = import.meta.env.BASE_URL;
 
 ## Text Inputs
 
@@ -180,6 +181,8 @@ The `xl` size is the largest size available for text inputs and is designed for 
 </CodeSample>
 
 ## React Variant
+
+See the <a href={base + `frameworks/react/api/text-inputs/`}>React API reference</a>.
 
 <CornTextInput id="input-react" name="input-react" label="What is your name?" placeholder="Enter Full Name..." />
 

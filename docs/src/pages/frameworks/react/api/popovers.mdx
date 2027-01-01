@@ -1,0 +1,107 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: React API | Popovers | Corncob
+---
+
+import CodeSample from '../../../../layouts/partials/CodeSample.astro';
+import PopoversExample from '../../../../components/react/api/PopoversExample.jsx';
+
+<div hidden data-react-api="CornPopover"></div>
+
+## CornPopover
+
+Provides popover context and renders the anchor `div` with class `corn-popover--anchor`. If `id` is omitted, React `useId()` supplies one. `CornPopoverTrigger` and `CornPopoverContent` must be rendered inside this component.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | generated | Base id. The trigger uses `{id}-trigger` and the content uses `{id}-content`. |
+| `position` | `string` | `'top'` | Passed to `CornPopoverContent` through context. Known values are listed in `CORN_POPOVER_POSITIONS`. |
+| `className` | `string` | `''` | Merged onto the anchor `div`. |
+| `anchorClassName` | `string` | `''` | Also merged onto the anchor `div`. |
+| `children` | `React.ReactNode` |  | Usually a trigger and content pair. |
+| `ref` | `React.Ref<HTMLDivElement>` |  | Forwarded to the anchor `div`. |
+| host attributes | `div` attributes |  | Remaining props are forwarded to the anchor `div`. |
+
+### Events and callbacks
+
+Native events are forwarded to the anchor `div`. There is no wrapper-specific callback.
+
+### Example
+
+<PopoversExample client:load />
+
+
+
+<div hidden data-react-api="CornPopoverTrigger"></div>
+
+## CornPopoverTrigger
+
+Renders a `CornButton` with class `corn-pop`. Throws if used outside `CornPopover`. The wrapper sets `id` to `{context.id}-trigger` and `aria-controls` to `{context.id}-content`. `type` defaults to `'button'` when omitted.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `''` | Merged after `corn-pop`. |
+| `children` | `React.ReactNode` |  | Trigger content. |
+| `type` | `string` | `'button'` | Passed to `CornButton` when omitted. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the button host. |
+| button props | `CornButton` / button attributes |  | Remaining props, including `variant` and `onClick`, are forwarded to `CornButton`. |
+
+### Events and callbacks
+
+Native button events such as `onClick` are forwarded through `CornButton`. The core popover also uses the trigger id and `aria-controls` pairing.
+
+
+
+<div hidden data-react-api="CornPopoverContent"></div>
+
+## CornPopoverContent
+
+Renders a `<corn-popover>` custom element. Throws if used outside `CornPopover`. The wrapper sets `id`, `position`, and `aria-labelledby` from context, and registers custom elements after hydration.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `''` | Merged after `corn-popover`. |
+| `children` | `React.ReactNode` |  | Popover content. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the `corn-popover` host. |
+| host attributes | HTML attributes for `HTMLElement` |  | Remaining props are forwarded to `corn-popover`. `id`, `position`, and `aria-labelledby` are then overwritten from context. |
+
+### Events and callbacks
+
+Native events are forwarded to `corn-popover`.
+
+
+
+<div hidden data-react-api="CORN_POPOVER_POSITIONS"></div>
+
+## CORN_POPOVER_POSITIONS
+
+Array of supported popover position strings:
+
+`top`, `top-right`, `top-left`, `right`, `right-top`, `right-bottom`, `bottom`, `bottom-right`, `bottom-left`, `left`, `left-top`, `left-bottom`.
+
+### Example
+
+<CodeSample id="react-api-corn-popover">
+```jsx
+import { CornPopover, CornPopoverContent, CornPopoverTrigger } from '@bootsmonday/corncob-design-language-react';
+
+export function Example() {
+  return (
+    <CornPopover id="filters" position="top">
+      <CornPopoverTrigger>Open popover</CornPopoverTrigger>
+      <CornPopoverContent>
+        <p>Popover content.</p>
+      </CornPopoverContent>
+    </CornPopover>
+  );
+}
+```
+</CodeSample>
+
+

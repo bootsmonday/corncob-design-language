@@ -121,6 +121,7 @@
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "rehype-class-names": "^2.0.0",
+    "remark-gfm": "^4.0.1",
     "stylelint": "^17.4.0",
     "stylelint-config-standard": "^40.0.0",
     "stylelint-order": "^7.0.1",

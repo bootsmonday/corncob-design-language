@@ -1,0 +1,62 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: React API | Text Inputs | Corncob
+---
+
+import CodeSample from '../../../../layouts/partials/CodeSample.astro';
+import TextInputsExample from '../../../../components/react/api/TextInputsExample.jsx';
+
+<div hidden data-react-api="CornTextInput"></div>
+
+## CornTextInput
+
+Renders a labeled text field inside `CornFormItem`. The `ref` is forwarded to the native `<input>`. If `id` is omitted, React `useId()` supplies one.
+
+The label text is `label` when it is a non-empty value; otherwise `children` is used. For `xs` and `sm` sizes, the label also gets `corn-assistive-text`.
+
+When `statusVariant` is `'error'` and `aria-invalid` is omitted, the input gets `aria-invalid={true}`. An explicit `aria-invalid` value is kept.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `string` | `'md'` | Becomes `corn-text-input--{size}` on the wrapper. Core CSS includes `xs`, `sm`, `md`, `lg`, and `xl`. This is not forwarded as the HTML `size` attribute. |
+| `label` | `React.ReactNode` |  | Visible label. Falls back to `children`. |
+| `id` | `string` | generated | Input id and label `htmlFor`. |
+| `status` | `React.ReactNode` |  | When not `null` or `undefined`, rendered in `.corn-status`. |
+| `statusVariant` | `string` |  | When truthy, adds `corn-status--{statusVariant}` to the form item. |
+| `placeholder` | `string` |  | Forwarded to the input. |
+| `disabled` | `boolean` |  | Forwarded to the input. |
+| `className` | `string` | `''` | Merged onto the `.corn-text-input` wrapper. |
+| `itemClassName` | `string` | `''` | Merged onto the form item. |
+| `labelClassName` | `string` |  | Merged onto the label. |
+| `aria-invalid` | `boolean \| 'true' \| 'false'` |  | Forwarded to the input. Defaults to `true` when `statusVariant === 'error'` and this prop is omitted. |
+| `children` | `React.ReactNode` |  | Used as the label when `label` is empty. |
+| `ref` | `React.Ref<HTMLInputElement>` |  | Forwarded to the native input. |
+| input attributes | `input` attributes except `size` |  | Remaining props, including `name`, `value`, `defaultValue`, and `onChange`, are forwarded to the input. |
+
+### Events and callbacks
+
+`onChange` and other native input events are forwarded to the `<input>`. There is no wrapper-specific callback.
+
+### Example
+
+<TextInputsExample client:load />
+
+<CodeSample id="react-api-corn-text-input">
+```jsx
+import { CornTextInput } from '@bootsmonday/corncob-design-language-react';
+
+export function Example() {
+  return (
+    <CornTextInput
+      label="What is your name?"
+      placeholder="Enter Full Name..."
+      status="Helper Text"
+    />
+  );
+}
+```
+</CodeSample>
+
+

@@ -1,0 +1,47 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: React API | Panels | Corncob
+---
+
+import CodeSample from '../../../../layouts/partials/CodeSample.astro';
+import PanelsExample from '../../../../components/react/api/PanelsExample.jsx';
+
+<div hidden data-react-api="CornPanel"></div>
+
+## CornPanel
+
+Renders a host with class `corn-panel`. Default host is a `div`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `as` | `React.ElementType` | `'div'` | Host element or component. |
+| `className` | `string` | `''` | Merged after `corn-panel`. |
+| `children` | `React.ReactNode` |  | Panel content. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the host chosen by `as`. |
+| host attributes | HTML attributes for the host |  | Remaining props are forwarded to the host. |
+
+### Events and callbacks
+
+Native events are forwarded to the host. There is no wrapper-specific callback.
+
+### Example
+
+<PanelsExample client:load />
+
+<CodeSample id="react-api-corn-panel">
+```jsx
+import { CornPanel } from '@bootsmonday/corncob-design-language-react';
+
+export function Example() {
+  return (
+    <CornPanel>
+      <p>Panel content.</p>
+    </CornPanel>
+  );
+}
+```
+</CodeSample>
+
+

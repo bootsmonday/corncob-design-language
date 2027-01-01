@@ -1,0 +1,49 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: React API | Badges | Corncob
+---
+
+import CodeSample from '../../../../layouts/partials/CodeSample.astro';
+import BadgesExample from '../../../../components/react/api/BadgesExample.jsx';
+
+<div hidden data-react-api="CornBadge"></div>
+
+## CornBadge
+
+Renders a `div` with class `corn-badge`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `string` | `'neutral'` | `'neutral'` adds no modifier class. Other values become `corn-badge--{variant}`. Core CSS includes `info`, `success`, `warning`, and `error`. The wrapper does not validate the value. |
+| `size` | `string` | `'md'` | `'md'` adds no modifier class. Other values become `corn-badge--{size}`. Core CSS includes `sm`. |
+| `className` | `string` | `''` | Merged after the generated badge classes. |
+| `children` | `React.ReactNode` |  | Badge content. |
+| `ref` | `React.Ref<HTMLDivElement>` |  | Forwarded to the `div`. |
+| host attributes | `div` attributes |  | Remaining props are forwarded to the `div`. |
+
+### Events and callbacks
+
+Native events are forwarded to the `div`. There is no wrapper-specific callback.
+
+### Example
+
+<BadgesExample client:load />
+
+<CodeSample id="react-api-corn-badge">
+```jsx
+import { CornBadge } from '@bootsmonday/corncob-design-language-react';
+
+export function Example() {
+  return (
+    <>
+      <CornBadge>Neutral</CornBadge>
+      <CornBadge variant="success" size="sm">Success</CornBadge>
+    </>
+  );
+}
+```
+</CodeSample>
+
+

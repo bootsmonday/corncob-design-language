@@ -1,0 +1,116 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: React API | Expandables | Corncob
+---
+
+import CodeSample from '../../../../layouts/partials/CodeSample.astro';
+import ExpandablesExample from '../../../../components/react/api/ExpandablesExample.jsx';
+
+<div hidden data-react-api="CornAccordion"></div>
+
+## CornAccordion
+
+Renders a `div` with class `corn-accordion`. Group related expandables inside it.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `''` | Merged after `corn-accordion`. |
+| `children` | `React.ReactNode` |  | Accordion content. |
+| `ref` | `React.Ref<HTMLDivElement>` |  | Forwarded to the `div`. |
+| host attributes | `div` attributes |  | Remaining props are forwarded to the `div`. |
+
+### Events and callbacks
+
+Native events are forwarded to the `div`.
+
+### Example
+
+<ExpandablesExample client:load />
+
+
+
+<div hidden data-react-api="CornExpandable"></div>
+
+## CornExpandable
+
+Renders a `<corn-expandable>` custom element. The wrapper creates the inner `<details slot="details">` and registers custom elements after hydration.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` |  | Forwarded to the `corn-expandable` `open` attribute. |
+| `name` | `string` |  | Set on the inner `<details>` element, which is how exclusive accordion groups share a name. |
+| `className` | `string` | `''` | Merged after `corn-expandable`. |
+| `children` | `React.ReactNode` |  | Usually `CornExpandableSummary` and `CornExpandableContent`. Rendered inside the inner `details`. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the `corn-expandable` host. |
+| host attributes | HTML attributes for `HTMLElement` |  | Remaining props are forwarded to `corn-expandable`. |
+
+### Events and callbacks
+
+Native events are forwarded to `corn-expandable`. There is no wrapper-specific callback.
+
+
+
+<div hidden data-react-api="CornExpandableSummary"></div>
+
+## CornExpandableSummary
+
+Renders a `<summary>` with class `corn-expandable-button`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `''` | Merged after `corn-expandable-button`. |
+| `children` | `React.ReactNode` |  | Summary content. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the `summary`. |
+| host attributes | `summary` attributes |  | Remaining props are forwarded to the `summary`. |
+
+### Events and callbacks
+
+Native events are forwarded to the `summary`.
+
+
+
+<div hidden data-react-api="CornExpandableContent"></div>
+
+## CornExpandableContent
+
+Renders a `div` with class `corn-expandable--content`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `''` | Merged after `corn-expandable--content`. |
+| `children` | `React.ReactNode` |  | Expanded content. |
+| `ref` | `React.Ref<HTMLDivElement>` |  | Forwarded to the `div`. |
+| host attributes | `div` attributes |  | Remaining props are forwarded to the `div`. |
+
+### Events and callbacks
+
+Native events are forwarded to the `div`.
+
+### Example
+
+<CodeSample id="react-api-corn-expandable">
+```jsx
+import { CornAccordion, CornExpandable, CornExpandableContent, CornExpandableSummary } from '@bootsmonday/corncob-design-language-react';
+
+export function Example() {
+  return (
+    <CornAccordion>
+      <CornExpandable name="react-api-accordion" open>
+        <CornExpandableSummary>First section</CornExpandableSummary>
+        <CornExpandableContent>First section content.</CornExpandableContent>
+      </CornExpandable>
+    </CornAccordion>
+  );
+}
+```
+</CodeSample>
+
+

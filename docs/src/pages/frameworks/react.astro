@@ -16,6 +16,9 @@ import CheckboxExample from '../../components/react/CheckboxExample.jsx';
   <p>
     Import the stylesheet once, then import components from a Client Component. Wrappers that render a Corncob custom element call <code>registerCornElements()</code> from an effect, so nothing reads <code>document</code> during server rendering and custom elements are not defined before hydration. Do not alias or stub that registration. Host attributes such as <code>href</code>, <code>id</code>, and <code>aria-*</code> are valid props.
   </p>
+  <p>
+    The <a href={`${import.meta.env.BASE_URL}frameworks/react/api/`}>React API reference</a> documents every public component, helper, and constant exported by <code>@bootsmonday/corncob-design-language-react</code>, including props, types, defaults, events, and examples. The package targets React 19.
+  </p>
   <pre class="docs-code"><code>{`import "@bootsmonday/corncob-design-language/style.css";
 import { CornButton, CornLink } from "@bootsmonday/corncob-design-language-react";
 

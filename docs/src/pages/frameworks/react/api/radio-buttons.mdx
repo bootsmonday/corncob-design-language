@@ -1,0 +1,83 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: React API | Radio Buttons | Corncob
+---
+
+import CodeSample from '../../../../layouts/partials/CodeSample.astro';
+import RadioButtonsExample from '../../../../components/react/api/RadioButtonsExample.jsx';
+
+<div hidden data-react-api="CornRadioButton"></div>
+
+## CornRadioButton
+
+Renders a labeled radio button. The wrapper owns `type="radio"`. `ref` is forwarded to the native input. If `id` is omitted, React `useId()` supplies one.
+
+The visible label is `label` when provided; otherwise `children`. When `checked` is not `undefined`, the input is controlled. Otherwise `defaultChecked` is used.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `string` | `'md'` | Becomes `corn-radio-button--{size}`. This is not forwarded as the HTML `size` attribute. |
+| `id` | `string` | generated | Input id and label `htmlFor`. |
+| `name` | `string` |  | Forwarded to the input. A parent `CornRadioButtonGroup` fills this in when it is omitted. |
+| `label` | `string` |  | Visible label. Falls back to `children`. |
+| `className` | `string` | `''` | Merged onto the `.corn-radio-button` wrapper. |
+| `checked` | `boolean` |  | Controlled checked state. |
+| `defaultChecked` | `boolean` | `false` | Uncontrolled initial checked state. |
+| `onChange` | `function` |  | Called with the native change event. |
+| `value` | `string \| number` |  | Forwarded to the input. |
+| `children` | `React.ReactNode` |  | Used as the label when `label` is omitted. |
+| `ref` | `React.Ref<HTMLInputElement>` |  | Forwarded to the native input. |
+| input attributes | `input` attributes except `size` and `type` |  | Remaining props, including `disabled`, are forwarded to the input. |
+
+### Events and callbacks
+
+`onChange(event)` is called with the native change event. Other native input events are forwarded.
+
+### Example
+
+<RadioButtonsExample client:load />
+
+
+
+<div hidden data-react-api="CornRadioButtonGroup"></div>
+
+## CornRadioButtonGroup
+
+Renders a `fieldset` form item. Direct `CornRadioButton` children inherit `name` when they do not already have one.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `legend` | `string` |  | When not `null` or `undefined`, rendered as a `<legend>`. |
+| `name` | `string` |  | Required by the wrapper contract. Applied to child radio buttons that omit `name`. |
+| `inline` | `boolean` | `false` | When truthy, adds `corn-radio-button-group--inline`. |
+| `className` | `string` | `''` | Merged after `corn-form--item corn-radio-button-group`. |
+| `children` | `React.ReactNode` |  | Group content. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the `fieldset`. |
+| host attributes | `fieldset` attributes |  | Remaining props are forwarded to the `fieldset` through `CornFormItem`. |
+
+### Events and callbacks
+
+Native fieldset events are forwarded. Child radio `onChange` handlers stay on the radio buttons.
+
+### Example
+
+<CodeSample id="react-api-corn-radio-button">
+```jsx
+import { CornRadioButton, CornRadioButtonGroup } from '@bootsmonday/corncob-design-language-react';
+
+export function Example() {
+  return (
+    <CornRadioButtonGroup legend="Plan" name="plan">
+      <CornRadioButton value="starter" defaultChecked>Starter</CornRadioButton>
+      <CornRadioButton value="pro">Pro</CornRadioButton>
+    </CornRadioButtonGroup>
+  );
+}
+```
+</CodeSample>
+
+

@@ -1,0 +1,117 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: React API | Messages | Corncob
+---
+
+import CodeSample from '../../../../layouts/partials/CodeSample.astro';
+import MessagesExample from '../../../../components/react/api/MessagesExample.jsx';
+
+<div hidden data-react-api="CornMessage"></div>
+
+## CornMessage
+
+Renders a `div` with class `corn-message`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'info' \| 'success' \| 'warning' \| 'error'` | `'info'` | Becomes `corn-message--{variant}`. The default `'info'` still adds `corn-message--info`. |
+| `className` | `string` | `''` | Merged after the generated message classes. |
+| `children` | `React.ReactNode` |  | Message content, usually status, title, and body parts. |
+| `ref` | `React.Ref<HTMLDivElement>` |  | Forwarded to the `div`. |
+| host attributes | `div` attributes |  | Remaining props are forwarded to the `div`. |
+
+### Events and callbacks
+
+Native events are forwarded to the `div`. There is no wrapper-specific callback.
+
+### Example
+
+<MessagesExample client:load />
+
+
+
+<div hidden data-react-api="CornMessageStatus"></div>
+
+## CornMessageStatus
+
+Renders a `div` with class `corn-message--status`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `''` | Merged after `corn-message--status`. |
+| `children` | `React.ReactNode` |  | Status content. |
+| `ref` | `React.Ref<HTMLDivElement>` |  | Forwarded to the `div`. |
+| host attributes | `div` attributes |  | Remaining props are forwarded to the `div`. |
+
+### Events and callbacks
+
+Native events are forwarded to the `div`.
+
+
+
+<div hidden data-react-api="CornMessageContent"></div>
+
+## CornMessageContent
+
+Renders a `div` with class `corn-message--content`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `''` | Merged after `corn-message--content`. |
+| `children` | `React.ReactNode` |  | Body content. |
+| `ref` | `React.Ref<HTMLDivElement>` |  | Forwarded to the `div`. |
+| host attributes | `div` attributes |  | Remaining props are forwarded to the `div`. |
+
+### Events and callbacks
+
+Native events are forwarded to the `div`.
+
+
+
+<div hidden data-react-api="CornMessageTitle"></div>
+
+## CornMessageTitle
+
+Renders a heading with class `corn-message--title`. Default host is `h3`.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `as` | `React.ElementType` | `'h3'` | Host element or component. |
+| `className` | `string` | `''` | Merged after `corn-message--title`. |
+| `children` | `React.ReactNode` |  | Title content. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the host chosen by `as`. |
+| host attributes | HTML attributes for the host |  | Remaining props are forwarded to the host. |
+
+### Events and callbacks
+
+Native events are forwarded to the host.
+
+### Example
+
+<CodeSample id="react-api-corn-message">
+```jsx
+import { CornMessage, CornMessageContent, CornMessageStatus, CornMessageTitle } from '@bootsmonday/corncob-design-language-react';
+
+export function Example() {
+  return (
+    <CornMessage variant="success">
+      <CornMessageStatus>Success</CornMessageStatus>
+      <CornMessageContent>
+        <CornMessageTitle>Saved</CornMessageTitle>
+        The record was updated.
+      </CornMessageContent>
+    </CornMessage>
+  );
+}
+```
+</CodeSample>
+
+

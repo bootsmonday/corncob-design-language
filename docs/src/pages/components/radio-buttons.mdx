@@ -8,6 +8,7 @@ import { Code } from 'astro/components';
 import radioButtonTokens from '../../../../src/components/radio-buttons/radio-button-tokens.css?raw';
 import { CornRadioButton, CornRadioButtonGroup } from '@bootsmonday/corncob-design-language-react';
 
+export const base = import.meta.env.BASE_URL;
 
 ## Radio Buttons
 
@@ -111,6 +112,8 @@ They can be used in various states such as checked, unchecked, and disabled.
 </CodeSample>
 
 ## React Variant
+
+See the <a href={base + `frameworks/react/api/radio-buttons/`}>React API reference</a>.
 
 <CornRadioButtonGroup legend="Group Label" name="example-task">
   <CornRadioButton task defaultChecked name="example-task-react">

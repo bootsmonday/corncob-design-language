@@ -1,0 +1,55 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: React API | Toasts | Corncob
+---
+
+import CodeSample from '../../../../layouts/partials/CodeSample.astro';
+import ToastsExample from '../../../../components/react/api/ToastsExample.jsx';
+
+<div hidden data-react-api="CornToast"></div>
+
+## CornToast
+
+Renders a `<corn-toast>` custom element with class `corn-toast`. The wrapper registers custom elements after hydration. Show a toast by calling `addToast()` on the forwarded ref.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `''` | Merged after `corn-toast`. |
+| `children` | `React.ReactNode` |  | Optional host children. Toast items are created by `addToast()`, not by React children. |
+| `ref` | `React.Ref<HTMLElement>` |  | Forwarded to the `corn-toast` host. The host exposes `addToast({ type, text, icon, duration })`. |
+| host attributes | HTML attributes for `HTMLElement` |  | Remaining props are forwarded to `corn-toast`. The core element reads `delay` (milliseconds before a toast disappears, default `5000`) and `count` (maximum visible toasts, default `5`). |
+
+### Events and callbacks
+
+Native events are forwarded to `corn-toast`. There is no React `onToast` callback. Use the host `addToast()` method.
+
+### Example
+
+<ToastsExample client:load />
+
+<CodeSample id="react-api-corn-toast">
+```jsx
+import { useRef } from 'react';
+import { CornButton, CornToast } from '@bootsmonday/corncob-design-language-react';
+
+export function Example() {
+  const toastRef = useRef(null);
+
+  return (
+    <>
+      <CornButton
+        type="button"
+        onClick={() => toastRef.current?.addToast({ type: 'success', text: 'Saved' })}
+      >
+        Show toast
+      </CornButton>
+      <CornToast ref={toastRef} delay="2500" count="3" />
+    </>
+  );
+}
+```
+</CodeSample>
+
+

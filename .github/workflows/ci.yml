@@ -87,3 +87,42 @@ jobs:
           wait-on: http://127.0.0.1:5173/stickersheets/index.html
           wait-on-timeout: 120
           command: npm run accessibility:test
+
+  nextjs-hydration:
+    name: Next.js React hydration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            testing/nextjs-hydration/package-lock.json
+
+      - name: Install dependencies
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "true"
+        run: npm ci
+
+      - name: Cache Playwright Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build core package
+        run: npm run build
+
+      - name: Build React package
+        run: npm run build -w @bootsmonday/corncob-design-language-react
+
+      - name: Check Next.js React hydration
+        run: npm run nextjs:hydration

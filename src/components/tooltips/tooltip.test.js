@@ -1,7 +1,7 @@
 import { CornTooltip } from './tooltip';
 
 describe('CornTooltip', () => {
-  const createTooltipFixture = ({ position, labelledby } = {}) => {
+  const createTooltipFixture = ({ position, labelledby, id } = {}) => {
     const anchor = document.createElement('div');
     anchor.className = 'corn-tooltip--anchor';
 
@@ -17,6 +17,10 @@ describe('CornTooltip', () => {
 
     if (position) {
       tooltip.setAttribute('position', position);
+    }
+
+    if (id) {
+      tooltip.id = id;
     }
 
     anchor.appendChild(trigger);
@@ -120,6 +124,93 @@ describe('CornTooltip', () => {
     const labelledBy = anchor.getAttribute('aria-labelledby');
     expect(labelledBy).toBe('external-label');
     expect(labelledBy).not.toContain(tooltipId);
+  });
+
+  test('keeps a user-supplied id after disconnect', () => {
+    const { anchor, tooltip } = createTooltipFixture({ id: 'user-tooltip' });
+
+    expect(tooltip.id).toBe('user-tooltip');
+    expect(anchor.getAttribute('aria-labelledby')).toBe('user-tooltip');
+
+    anchor.removeChild(tooltip);
+
+    expect(tooltip.id).toBe('user-tooltip');
+    expect(anchor.hasAttribute('aria-labelledby')).toBe(false);
+  });
+
+  test('removes a generated id on disconnect', () => {
+    const { anchor, tooltip } = createTooltipFixture();
+
+    expect(tooltip.id).toMatch(/^corn-tooltip--/);
+
+    anchor.removeChild(tooltip);
+
+    expect(tooltip.hasAttribute('id')).toBe(false);
+    expect(tooltip.id).toBe('');
+  });
+
+  test('keeps a generated id that the user replaced', () => {
+    const { anchor, tooltip } = createTooltipFixture();
+
+    expect(tooltip.id).toMatch(/^corn-tooltip--/);
+    tooltip.id = 'replaced-tooltip';
+
+    anchor.removeChild(tooltip);
+
+    expect(tooltip.id).toBe('replaced-tooltip');
+  });
+
+  test('reconnects with a fresh generated id and updates aria-labelledby', () => {
+    const { anchor, tooltip } = createTooltipFixture({ labelledby: 'external-label' });
+    const firstId = tooltip.id;
+
+    anchor.removeChild(tooltip);
+    expect(tooltip.hasAttribute('id')).toBe(false);
+
+    anchor.appendChild(tooltip);
+
+    expect(tooltip.id).toMatch(/^corn-tooltip--/);
+    expect(tooltip.id).not.toBe(firstId);
+
+    const labelledBy = anchor.getAttribute('aria-labelledby').split(' ');
+    expect(labelledBy).toContain('external-label');
+    expect(labelledBy).toContain(tooltip.id);
+    expect(labelledBy).not.toContain(firstId);
+  });
+
+  test('leaves other ids in the parent aria-labelledby intact on disconnect', () => {
+    const { anchor, tooltip } = createTooltipFixture({ labelledby: 'external-label extra-label' });
+    const tooltipId = tooltip.id;
+
+    anchor.removeChild(tooltip);
+
+    const labelledBy = anchor.getAttribute('aria-labelledby').split(' ');
+    expect(labelledBy).toEqual(['external-label', 'extra-label']);
+    expect(labelledBy).not.toContain(tooltipId);
+  });
+
+  test('moves a tooltip to another anchor after disconnect and reconnect', () => {
+    const { anchor, tooltip } = createTooltipFixture({ labelledby: 'external-label' });
+    const firstId = tooltip.id;
+    const nextAnchor = document.createElement('div');
+    nextAnchor.className = 'corn-tooltip--anchor';
+    nextAnchor.setAttribute('aria-labelledby', 'next-label');
+    document.body.appendChild(nextAnchor);
+
+    anchor.removeChild(tooltip);
+    expect(anchor.getAttribute('aria-labelledby')).toBe('external-label');
+    expect(tooltip.hasAttribute('id')).toBe(false);
+
+    nextAnchor.appendChild(tooltip);
+
+    expect(tooltip.id).toMatch(/^corn-tooltip--/);
+    expect(tooltip.id).not.toBe(firstId);
+    expect(anchor.getAttribute('aria-labelledby')).toBe('external-label');
+
+    const nextLabelledBy = nextAnchor.getAttribute('aria-labelledby').split(' ');
+    expect(nextLabelledBy).toContain('next-label');
+    expect(nextLabelledBy).toContain(tooltip.id);
+    expect(nextLabelledBy).not.toContain(firstId);
   });
 
   test('finds a scrollable parent inside Shadow DOM', () => {

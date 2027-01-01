@@ -46,9 +46,9 @@ describe('CornExpandable', () => {
     expect(customElements.get('corn-expandable')).toBeDefined();
   });
 
-  test('observes name and open attributes', async () => {
+  test('observes only the open attribute', async () => {
     const { CornExpandable } = await import('./expandable.js');
-    expect(CornExpandable.observedAttributes).toEqual(['name', 'open']);
+    expect(CornExpandable.observedAttributes).toEqual(['open']);
   });
 
   test('starts closed and opens when the summary is clicked', () => {
@@ -93,6 +93,20 @@ describe('CornExpandable', () => {
 
     expect(details.open).toBe(true);
     expect(details.classList.contains('corn-expandable--open')).toBe(true);
+  });
+
+  test('closes when the open attribute is removed after connect', () => {
+    const { host, details, content } = createExpandable({ open: true });
+    document.body.appendChild(host);
+
+    host.removeAttribute('open');
+
+    expect(details.classList.contains('corn-expandable--open')).toBe(false);
+    expect(details.open).toBe(true);
+
+    finishTransition(content);
+
+    expect(details.open).toBe(false);
   });
 
   test('closes sibling accordion items that share a name', () => {
@@ -159,6 +173,47 @@ describe('CornExpandable', () => {
 
     first.details.setAttribute('name', 'late-group');
     second.details.setAttribute('name', 'late-group');
+    second.summary.click();
+    finishTransition(first.content);
+
+    expect(first.details.open).toBe(false);
+    expect(second.details.open).toBe(true);
+  });
+
+  test('groups an expandable added after connect that shares the details name', () => {
+    const group = document.createElement('div');
+    const first = createExpandable({ name: 'corn-single', open: true });
+    group.append(first.host);
+    document.body.appendChild(group);
+
+    const second = createExpandable({ name: 'corn-single' });
+    group.append(second.host);
+
+    second.summary.click();
+    finishTransition(first.content);
+
+    expect(first.details.open).toBe(false);
+    expect(second.details.open).toBe(true);
+  });
+
+  test('ignores a name set on the host and keeps grouping on the inner details', () => {
+    const group = document.createElement('div');
+    const first = createExpandable({ name: 'corn-single', open: true });
+    const second = createExpandable({ name: 'corn-single' });
+    group.append(first.host, second.host);
+    document.body.appendChild(group);
+
+    const firstChanged = jest.spyOn(first.host, 'attributeChangedCallback');
+    const secondChanged = jest.spyOn(second.host, 'attributeChangedCallback');
+
+    first.host.setAttribute('name', 'host-group');
+    second.host.setAttribute('name', 'host-group');
+
+    expect(firstChanged).not.toHaveBeenCalled();
+    expect(secondChanged).not.toHaveBeenCalled();
+    expect(first.details.open).toBe(true);
+    expect(second.details.open).toBe(false);
+
     second.summary.click();
     finishTransition(first.content);
 

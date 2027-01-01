@@ -1,7 +1,7 @@
 /**
  * CornExpandable is a custom web component that represents an expandable section of content, similar to the native HTML <details> element but with enhanced functionality and styling.
  * It uses a shadow DOM to encapsulate its structure and styles, and it provides methods for toggling the open/closed state of the expandable content.
- * The component also observes changes to a 'name' attribute, allowing for potential grouping of multiple expandables based on their name.
+ * Grouping is done with the `name` attribute on the slotted `<details>` element, matching native exclusive accordion behavior.
  * Event listeners are set up to handle user interactions, such as clicking the summary to toggle the details, and to manage CSS transitions for smooth opening and closing animations.
  * Overall, CornExpandable is designed to provide a flexible and interactive way to display expandable content in a web application.
  */
@@ -23,7 +23,7 @@ export class CornExpandable extends CornHTMLElement {
    * When any of these attributes change, the attributeChangedCallback is invoked.
    */
   static get observedAttributes() {
-    return ['name', 'open'];
+    return ['open'];
   }
   /**
    * Constructor is called when the element is created.
@@ -45,7 +45,6 @@ export class CornExpandable extends CornHTMLElement {
 
   /**
    * Called when one of the observed attributes is added, removed, or changed.
-   * TODO: Implement logic to handle changes to the 'name' attribute, such as updating internal state or modifying the component's appearance based on the new value.
    * @param {string} name - The name of the attribute that changed.
    * @param {string} oldValue - The previous value of the attribute.
    * @param {string} newValue - The new value of the attribute.

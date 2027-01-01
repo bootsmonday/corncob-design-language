@@ -60,6 +60,21 @@ function packLocalPackages() {
   fs.renameSync(packedReact, REACT_TARBALL);
 }
 
+function withRestoredFile(filePath, fn) {
+  const existed = fs.existsSync(filePath);
+  const snapshot = existed ? fs.readFileSync(filePath) : null;
+
+  try {
+    return fn();
+  } finally {
+    if (existed) {
+      fs.writeFileSync(filePath, snapshot);
+    } else if (fs.existsSync(filePath)) {
+      fs.unlinkSync(filePath);
+    }
+  }
+}
+
 function installFixture() {
   if (!fs.existsSync(CORE_TARBALL) || !fs.existsSync(REACT_TARBALL)) {
     throw new Error('Packed Corncob tarballs are missing. Pack the local packages first.');
@@ -67,7 +82,14 @@ function installFixture() {
 
   // Packed tarball hashes change with each build, so refresh the fixture
   // install instead of requiring `npm ci` against a committed integrity hash.
-  run('npm', ['install', '--no-audit', '--no-fund'], { cwd: FIXTURE_DIR });
+  // `npm install` rewrites package-lock.json with those new hashes. Snapshot
+  // the committed bytes first and restore them in a finally so a local run
+  // leaves the tracked lockfile as it started, whether install succeeds or
+  // fails. Restore uses a plain filesystem copy and does not depend on git.
+  const lockfile = path.join(FIXTURE_DIR, 'package-lock.json');
+  withRestoredFile(lockfile, () => {
+    run('npm', ['install', '--no-audit', '--no-fund'], { cwd: FIXTURE_DIR });
+  });
 }
 
 function buildFixture() {
@@ -433,6 +455,7 @@ module.exports = {
   isHydrationMessage,
   packLocalPackages,
   startFixtureServer,
+  withRestoredFile,
 };
 
 if (require.main === module) {

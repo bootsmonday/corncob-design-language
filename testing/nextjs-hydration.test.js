@@ -4,7 +4,7 @@ const http = require('node:http');
 const os = require('node:os');
 const path = require('node:path');
 const { chromium } = require('playwright');
-const { checkPage, isHydrationMessage } = require('./nextjs-hydration.js');
+const { checkPage, isHydrationMessage, withRestoredFile } = require('./nextjs-hydration.js');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -155,5 +155,61 @@ describe('Next.js hydration checker', () => {
       await browser.close();
       await closeServer(server);
     }
+  });
+});
+
+describe('fixture lockfile restore', () => {
+  function withTempLockfile(setup) {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'nextjs-hydration-lockfile-'));
+    const lockfile = path.join(directory, 'package-lock.json');
+    try {
+      return setup(lockfile);
+    } finally {
+      fs.rmSync(directory, { recursive: true, force: true });
+    }
+  }
+
+  test('restores the lockfile byte-for-byte after a successful install rewrite', () => {
+    withTempLockfile((lockfile) => {
+      const original = Buffer.from('{\n  "lockfileVersion": 3,\n  "integrity": "committed"\n}\n');
+      fs.writeFileSync(lockfile, original);
+
+      const result = withRestoredFile(lockfile, () => {
+        fs.writeFileSync(lockfile, Buffer.from('{\n  "lockfileVersion": 3,\n  "integrity": "rewritten"\n}\n'));
+        return 'installed';
+      });
+
+      expect(result).toBe('installed');
+      expect(fs.readFileSync(lockfile).equals(original)).toBe(true);
+    });
+  });
+
+  test('restores the lockfile and rethrows when install fails after rewriting it', () => {
+    withTempLockfile((lockfile) => {
+      const original = Buffer.from('{\n  "lockfileVersion": 3,\n  "integrity": "committed"\n}\n');
+      fs.writeFileSync(lockfile, original);
+      const installError = new Error('npm install failed');
+
+      expect(() => {
+        withRestoredFile(lockfile, () => {
+          fs.writeFileSync(lockfile, Buffer.from('{\n  "lockfileVersion": 3,\n  "integrity": "partial"\n}\n'));
+          throw installError;
+        });
+      }).toThrow(installError);
+
+      expect(fs.readFileSync(lockfile).equals(original)).toBe(true);
+    });
+  });
+
+  test('removes a lockfile created by install when none existed beforehand', () => {
+    withTempLockfile((lockfile) => {
+      expect(fs.existsSync(lockfile)).toBe(false);
+
+      withRestoredFile(lockfile, () => {
+        fs.writeFileSync(lockfile, Buffer.from('{\n  "lockfileVersion": 3\n}\n'));
+      });
+
+      expect(fs.existsSync(lockfile)).toBe(false);
+    });
   });
 });

@@ -18,7 +18,7 @@ function ToastsExample() {
       >
         Show toast
       </CornButton>
-      <CornToast ref={toastRef} delay="2500" count="3" />
+      <CornToast ref={toastRef} duration="2500" count="3" />
     </div>
   );
 }

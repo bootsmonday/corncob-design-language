@@ -1,4 +1,5 @@
 const { spawnSync } = require('node:child_process');
+const fs = require('node:fs');
 const path = require('node:path');
 
 const repoRoot = path.resolve(__dirname, '..');
@@ -60,5 +61,29 @@ describe('docs core package alias', () => {
     expect(resolved.bare).toBe(path.join(docsDir, 'src/js/corn-core-gated.js'));
     expect(resolved.css).toBe(path.join(repoRoot, 'style.css'));
     expect(resolved.css.includes('corn-core-gated.js')).toBe(false);
+  });
+
+  test('the gated entry waits, then dynamically imports the core bundle', () => {
+    const source = fs.readFileSync(path.join(docsDir, 'src/js/corn-core-gated.js'), 'utf8');
+    expect(source).toMatch(/await waitForCornCoreReady\(\)/);
+    expect(source).toMatch(/await import\(/);
+    expect(source).not.toMatch(/^\s*export \* from/m);
+    expect(source).not.toMatch(/^\s*import\s+['"].*corncob-design-language\.esm\.js['"]/m);
+  });
+
+  test('evaluating the gated entry without a window does not load the core bundle', () => {
+    const gatedEntry = path.join(docsDir, 'src/js/corn-core-gated.js');
+    const result = spawnSync(process.execPath, [
+      '--input-type=module',
+      '-e',
+      `await import(${JSON.stringify(gatedEntry)});
+       process.stdout.write('loaded');`,
+    ], { encoding: 'utf8' });
+
+    if (result.status !== 0) {
+      throw new Error(result.stderr || result.stdout || 'SSR gated entry import failed');
+    }
+
+    expect(result.stdout).toBe('loaded');
   });
 });

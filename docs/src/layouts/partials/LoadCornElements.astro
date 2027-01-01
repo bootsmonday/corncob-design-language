@@ -14,6 +14,9 @@ const coreBundleUrl = `${base}assets/corncob-design-language.esm.js`;
   const HYDRATED_ATTR = 'data-corn-hydrated';
   const HYDRATED_EVENT = 'corn:island-hydrated';
   const DEFAULT_HYDRATE_TIMEOUT_MS = 10000;
+  // Keep these keys in sync with docs/src/js/corn-core-gate.js. This loader is
+  // an inline module, so it cannot import that file; both sides share the wait
+  // through these window properties.
   const READY_PROMISE_KEY = '__cornDocsCoreReadyPromise';
   const READY_RESOLVE_KEY = '__cornDocsResolveCoreReady';
 

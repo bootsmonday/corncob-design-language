@@ -7,6 +7,10 @@
  * `corn-*` nodes that still belong to a later island.
  */
 
+// Keep these keys in sync with the inline loader in
+// docs/src/layouts/partials/LoadCornElements.astro. The loader is an inline
+// module, so it cannot import this file; both sides share the wait through
+// these window properties.
 const READY_PROMISE_KEY = '__cornDocsCoreReadyPromise';
 const READY_RESOLVE_KEY = '__cornDocsResolveCoreReady';
 

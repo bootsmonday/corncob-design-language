@@ -11,7 +11,7 @@ export class CornToast extends CornHTMLElement {
    * - count: maximum number of toasts to show at once (default: 5)
    */
   static get observedAttributes() {
-    return ['duration', 'count'];
+    return ['delay', 'count'];
   }
 
   /**
@@ -21,7 +21,10 @@ export class CornToast extends CornHTMLElement {
    * @param {*} newValue
    */
   attributeChangedCallback(name, oldValue, newValue) {
-    if (name === 'delay') this._duration = Number(newValue);
+    // Match connectedCallback: Number(x) || 5000. Missing, empty, non-numeric,
+    // and 0 values are falsy after Number() and fall back to 5000ms. Negative
+    // numbers stay truthy, so they pass through the same way they do on connect.
+    if (name === 'delay') this._duration = Number(newValue) || 5000;
     if (name === 'count') this._count = newValue;
   }
 

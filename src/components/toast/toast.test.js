@@ -72,3 +72,147 @@ describe('CornToast', () => {
     expect(toast.querySelector('.corn-toast--status')).toBeNull();
   });
 });
+
+describe('CornToast delay', () => {
+  const mountToast = (delay) => {
+    document.body.innerHTML = '';
+    const element = document.createElement('corn-toast');
+
+    if (delay !== undefined) {
+      element.setAttribute('delay', delay);
+    }
+
+    document.body.appendChild(element);
+    return element;
+  };
+
+  const expectVisibleUntil = (element, duration) => {
+    element.addToast({ text: 'Timed toast' });
+
+    expect(element.querySelectorAll('li')).toHaveLength(1);
+    jest.advanceTimersByTime(duration - 1);
+    expect(element.querySelectorAll('li')).toHaveLength(1);
+    jest.advanceTimersByTime(1);
+    expect(element.querySelectorAll('li')).toHaveLength(0);
+  };
+
+  beforeAll(() => {
+    HTMLElement.prototype.showPopover = jest.fn();
+    HTMLElement.prototype.hidePopover = jest.fn();
+  });
+
+  beforeEach(() => {
+    jest.useFakeTimers();
+    document.body.innerHTML = '';
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+    document.body.innerHTML = '';
+    jest.clearAllMocks();
+  });
+
+  test('observes delay rather than duration', () => {
+    expect(customElements.get('corn-toast').observedAttributes).toEqual(['delay', 'count']);
+  });
+
+  test('uses the default 5000ms delay when no delay attribute is set', () => {
+    const element = mountToast();
+
+    expectVisibleUntil(element, 5000);
+  });
+
+  test('uses the initial delay attribute for dismissal timing', () => {
+    const element = mountToast('3000');
+
+    expectVisibleUntil(element, 3000);
+  });
+
+  test('changing delay after connect updates the dismissal time of the next toast', () => {
+    const element = mountToast('5000');
+
+    element.setAttribute('delay', '1500');
+
+    expectVisibleUntil(element, 1500);
+  });
+
+  test('changing delay after connect does not retime a toast that is already visible', () => {
+    const element = mountToast('4000');
+
+    element.addToast({ text: 'Already visible' });
+    element.setAttribute('delay', '1000');
+
+    jest.advanceTimersByTime(1000);
+    expect(element.querySelectorAll('li')).toHaveLength(1);
+    jest.advanceTimersByTime(3000);
+    expect(element.querySelectorAll('li')).toHaveLength(0);
+  });
+
+  test('per-message duration overrides the element delay', () => {
+    const element = mountToast('2000');
+
+    element.addToast({ text: 'Longer toast', duration: 6000 });
+
+    expect(element.querySelectorAll('li')).toHaveLength(1);
+    jest.advanceTimersByTime(2000);
+    expect(element.querySelectorAll('li')).toHaveLength(1);
+    jest.advanceTimersByTime(3999);
+    expect(element.querySelectorAll('li')).toHaveLength(1);
+    jest.advanceTimersByTime(1);
+    expect(element.querySelectorAll('li')).toHaveLength(0);
+  });
+
+  // Why: connectedCallback uses Number(x) || 5000, so missing, empty,
+  // non-numeric, and 0 values fall back to 5000ms. attributeChangedCallback
+  // uses the same fallback so live updates stay consistent with connect.
+  test.each([
+    ['non-numeric', 'soon'],
+    ['empty', ''],
+    ['zero', '0'],
+  ])('falls back to 5000ms when delay is %s after connect', (_label, value) => {
+    const element = mountToast('1200');
+
+    element.setAttribute('delay', value);
+
+    expectVisibleUntil(element, 5000);
+  });
+
+  test('falls back to 5000ms when delay is removed after connect', () => {
+    const element = mountToast('1200');
+
+    element.removeAttribute('delay');
+
+    expectVisibleUntil(element, 5000);
+  });
+
+  test.each([
+    ['non-numeric', 'soon'],
+    ['empty', ''],
+    ['zero', '0'],
+  ])('falls back to 5000ms when the initial delay is %s', (_label, value) => {
+    const element = mountToast(value);
+
+    expectVisibleUntil(element, 5000);
+  });
+
+  // Why: Number('-100') is truthy, so connectedCallback keeps -100. Live
+  // updates use the same expression. Browsers clamp a negative timeout to 0.
+  test('keeps a negative delay the same way connectedCallback does', () => {
+    const element = mountToast('1200');
+
+    element.setAttribute('delay', '-100');
+    element.addToast({ text: 'Negative delay' });
+
+    expect(element.querySelectorAll('li')).toHaveLength(1);
+    jest.advanceTimersByTime(0);
+    expect(element.querySelectorAll('li')).toHaveLength(0);
+  });
+
+  test('setting a duration attribute does not change dismissal timing', () => {
+    const element = mountToast();
+
+    element.setAttribute('duration', '1000');
+
+    expectVisibleUntil(element, 5000);
+  });
+});

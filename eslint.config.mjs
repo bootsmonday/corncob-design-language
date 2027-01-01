@@ -28,6 +28,8 @@ export default [
       'testing/backstop/backstop_data/html_report/**',
       // BackstopJS vendor engine scripts copied into the repo in 9f54978.
       'testing/backstop/backstop_data/engine_scripts/**',
+      'testing/nextjs-hydration/.next/**',
+      'testing/nextjs-hydration/vendor/**',
       '.release/**',
     ],
   },
@@ -63,6 +65,8 @@ export default [
       'testing/docs-hydration-signal.js',
       'testing/docs-hydration-signal.test.js',
       'testing/docs-core-alias.test.js',
+      'testing/nextjs-hydration.js',
+      'testing/nextjs-hydration.test.js',
     ],
     languageOptions: {
       sourceType: 'commonjs',

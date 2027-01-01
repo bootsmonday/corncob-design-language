@@ -83,7 +83,7 @@ Simple Toast messages should last between 3-5 seconds, while more complex messag
 
 (Optional)
 
-- `delay`: The duration (in milliseconds) for which the toast should be visible before automatically dismissing. Default is 5000ms (5 seconds).
+- `delay`: The duration (in milliseconds) for which the toast should be visible before automatically dismissing. Default is 5000ms (5 seconds). Changing `delay` on a connected toast affects toasts added afterwards. Invalid, non-numeric, `0`, or removed values fall back to 5000ms.
 - `count`: The maximum number of toasts that can be displayed at once. Default is 5.
 
 <CodeSample id="default-toast-code">

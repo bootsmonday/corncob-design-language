@@ -10,12 +10,4 @@ describe('CornCopyButton SSR safety', () => {
       }).not.toThrow();
     });
   });
-
-  test('can load slider module when customElements is unavailable', () => {
-    jest.isolateModules(() => {
-      expect(() => {
-        require('../sliders/slider.js');
-      }).not.toThrow();
-    });
-  });
 });

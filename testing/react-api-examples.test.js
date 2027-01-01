@@ -13,7 +13,6 @@ import CheckboxesExample from '../docs/src/components/react/api/CheckboxesExampl
 import RadioButtonsExample from '../docs/src/components/react/api/RadioButtonsExample.jsx';
 import PopoversExample from '../docs/src/components/react/api/PopoversExample.jsx';
 import SelectsExample from '../docs/src/components/react/api/SelectsExample.jsx';
-import SlidersExample from '../docs/src/components/react/api/SlidersExample.jsx';
 import TogglesExample from '../docs/src/components/react/api/TogglesExample.jsx';
 import PanelMenusExample from '../docs/src/components/react/api/PanelMenusExample.jsx';
 import ToastsExample from '../docs/src/components/react/api/ToastsExample.jsx';
@@ -35,7 +34,6 @@ const examples = [
   ['radio-buttons', RadioButtonsExample],
   ['popovers', PopoversExample],
   ['selects', SelectsExample],
-  ['sliders', SlidersExample],
   ['toggles', TogglesExample],
   ['panel-menus', PanelMenusExample],
   ['toasts', ToastsExample],

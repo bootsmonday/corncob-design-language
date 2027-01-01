@@ -41,8 +41,6 @@ describe('react package export surface', () => {
       'CornSelect',
       'CornSelectOption',
       'CORN_SELECT_SIZES',
-      'CornSlider',
-      'CORN_SLIDER_SIZES',
       'CornToggle',
       'CornToggleGroup',
       'CORN_TOGGLE_SIZES',

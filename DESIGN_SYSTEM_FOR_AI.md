@@ -84,7 +84,7 @@ Use this path when the target is `.jsx` or `.tsx`, or the user asks for React. K
 8. `indeterminate` is a `CornCheckbox` prop. `CornRadioButton` does not accept it.
 9. `CornExpandable` leaves `open` uncontrolled when the prop is omitted. Pass `open={true}` or `open={false}` to control it.
 10. `CornSelect` children are `CornSelectOption` elements. Put the visible label in the `label` prop.
-11. `status` and `statusVariant` belong on `CornTextInput`, `CornSelect`, and `CornSlider`.
+11. `status` and `statusVariant` belong on `CornTextInput` and `CornSelect`.
 12. `CornLink` with `underline` keeps `corn-link` and adds `corn-link--underline`.
 13. `CornPanelMenuItem` `active` sets `corn-panel-menu--item--active` and `aria-current="page"`.
 14. For active header nav links, use `CornHeaderNavLink` `current`. For linked header titles, use `CornHeaderTitleLink` inside `CornHeaderTitle`.
@@ -122,7 +122,7 @@ export function AccountForm() {
 ### Public wrappers
 
 - `CornButton`, `CornButtonBar`, `CornBadge`
-- `CornTextInput`, `CornSelect`, `CornSelectOption`, `CornSlider`
+- `CornTextInput`, `CornSelect`, `CornSelectOption`
 - `CornCheckbox`, `CornCheckboxGroup`, `CornRadioButton`, `CornRadioButtonGroup`, `CornToggle`, `CornToggleGroup`
 - `CornMessage`, `CornMessageStatus`, `CornMessageContent`, `CornMessageTitle`
 - `CornModal`, `CornModalHeader`, `CornModalContent`
@@ -355,26 +355,7 @@ Use `corn-checkbox--task` on the `.corn-checkbox` wrapper to render a checklist-
 - ✅ For icon toggles, keep icons inside the `<label>` and provide `aria-label` on `.corn-icon`
 - ✅ Apply `disabled` directly on `<input>` when disabling toggle options
 
-### 4. Sliders
-
-**Always follow this pattern**:
-
-```html
-<div class="corn-slider corn-slider--md">
-  <label for="slider-id">Label Text</label>
-  <input type="range" min="0" max="100" value="50" id="slider-id" />
-</div>
-```
-
-**Validation**:
-
-- ✅ Wrap in `corn-slider`; the size modifier goes on the same element, not a parent
-- ✅ Always include a `<label>` with `for` matching the input `id`
-- ✅ Always include `min`, `max`, and `value` attributes
-- ✅ Use documented size modifiers: `corn-slider--xs|sm|md|lg|xl`; default (`md`) may omit the modifier
-- ✅ Apply `disabled` directly on `<input>` when disabling the slider
-
-### 5. Interactive Components (Tooltips, Popovers, Expandables)
+### 4. Interactive Components (Tooltips, Popovers, Expandables)
 
 **Check `jsRequired` field**:
 

@@ -70,14 +70,6 @@ Toggle-specific rules
 - For icon toggles, keep icons inside labels and provide aria-label on .corn-icon.
 - Apply disabled directly on input elements.
 
-Slider-specific rules
-
-- Wrap in corn-slider; the size modifier goes on the same wrapper element.
-- Always include a label with for matching the input id.
-- Always include min, max, and value attributes on the range input.
-- Use only documented size modifiers: corn-slider--xs, corn-slider--sm, corn-slider--md, corn-slider--lg, corn-slider--xl.
-- Apply disabled directly on the input element.
-
 Select-specific rules
 
 - Wrap in corn-form--item and div.corn-select.
@@ -139,7 +131,7 @@ Rules
 8. indeterminate is a CornCheckbox prop. CornRadioButton does not accept it.
 9. CornExpandable leaves open uncontrolled when the prop is omitted. Pass open={true} or open={false} to control it.
 10. CornSelect children are CornSelectOption elements. Put the visible label in the label prop.
-11. status and statusVariant belong on CornTextInput, CornSelect, and CornSlider.
+11. status and statusVariant belong on CornTextInput and CornSelect.
 12. CornLink with underline keeps corn-link and adds corn-link--underline.
 13. CornPanelMenuItem active sets corn-panel-menu--item--active and aria-current="page".
 14. For active header nav links, use CornHeaderNavLink current. For linked header titles, use CornHeaderTitleLink inside CornHeaderTitle.
@@ -175,7 +167,7 @@ export function AccountForm() {
 Public wrappers
 
 - CornButton, CornButtonBar, CornBadge
-- CornTextInput, CornSelect, CornSelectOption, CornSlider
+- CornTextInput, CornSelect, CornSelectOption
 - CornCheckbox, CornCheckboxGroup, CornRadioButton, CornRadioButtonGroup, CornToggle, CornToggleGroup
 - CornMessage, CornMessageStatus, CornMessageContent, CornMessageTitle
 - CornModal, CornModalHeader, CornModalContent

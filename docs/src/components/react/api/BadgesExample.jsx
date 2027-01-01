@@ -1,6 +1,7 @@
+import { withDocsHydrationSignal } from '../DocsHydrationSignal';
 import { CornBadge } from '@bootsmonday/corncob-design-language-react';
 
-export default function BadgesExample() {
+function BadgesExample() {
   return (
     <div className="corn-form--row">
       <CornBadge>Neutral</CornBadge>
@@ -11,3 +12,5 @@ export default function BadgesExample() {
     </div>
   );
 }
+
+export default withDocsHydrationSignal(BadgesExample);

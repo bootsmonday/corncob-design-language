@@ -1,7 +1,8 @@
+import { withDocsHydrationSignal } from '../DocsHydrationSignal';
 import { useRef } from 'react';
 import { CornButton, CornToast } from '@bootsmonday/corncob-design-language-react';
 
-export default function ToastsExample() {
+function ToastsExample() {
   const toastRef = useRef(null);
 
   return (
@@ -21,3 +22,5 @@ export default function ToastsExample() {
     </div>
   );
 }
+
+export default withDocsHydrationSignal(ToastsExample);

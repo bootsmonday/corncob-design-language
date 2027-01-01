@@ -47,6 +47,12 @@ jobs:
         # workspace; skipping it would hide a broken Vue workspace script.
         run: npm run wrappers:test
 
+      - name: Build docs
+        run: npm run docs:build
+
+      - name: Check docs React hydration
+        run: npm run docs:hydration
+
       - name: Stylelint
         run: npm run lint:css
 

@@ -1,6 +1,7 @@
+import { withDocsHydrationSignal } from '../DocsHydrationSignal';
 import { CORN_TOGGLE_SIZES, CornToggle, CornToggleGroup } from '@bootsmonday/corncob-design-language-react';
 
-export default function TogglesExample() {
+function TogglesExample() {
   return (
     <div className="corn-form">
       <CornToggleGroup legend="View" name="react-api-view" size="md">
@@ -15,3 +16,5 @@ export default function TogglesExample() {
     </div>
   );
 }
+
+export default withDocsHydrationSignal(TogglesExample);

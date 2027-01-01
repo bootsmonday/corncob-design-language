@@ -1,7 +1,8 @@
+import { withDocsHydrationSignal } from '../DocsHydrationSignal';
 import { useEffect } from 'react';
 import { CornFormItem, joinClassNames, registerCornElements } from '@bootsmonday/corncob-design-language-react';
 
-export default function UtilitiesExample() {
+function UtilitiesExample() {
   useEffect(() => {
     registerCornElements();
   }, []);
@@ -20,3 +21,5 @@ export default function UtilitiesExample() {
     </div>
   );
 }
+
+export default withDocsHydrationSignal(UtilitiesExample);

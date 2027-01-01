@@ -1,6 +1,7 @@
+import { withDocsHydrationSignal } from './DocsHydrationSignal';
 import { CornTextInput } from '@bootsmonday/corncob-design-language-react';
 
-export default function TextInputExample() {
+function TextInputExample() {
   return (
     <div className="corn-form">
       <CornTextInput label="What is your name?" placeholder="Enter Full Name..." status="Helper Text" />
@@ -9,3 +10,5 @@ export default function TextInputExample() {
     </div>
   );
 }
+
+export default withDocsHydrationSignal(TextInputExample);

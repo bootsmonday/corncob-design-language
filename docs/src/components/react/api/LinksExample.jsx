@@ -1,6 +1,7 @@
+import { withDocsHydrationSignal } from '../DocsHydrationSignal';
 import { CornLink, CornLinkList } from '@bootsmonday/corncob-design-language-react';
 
-export default function LinksExample() {
+function LinksExample() {
   return (
     <CornLinkList>
       <li>
@@ -14,3 +15,5 @@ export default function LinksExample() {
     </CornLinkList>
   );
 }
+
+export default withDocsHydrationSignal(LinksExample);

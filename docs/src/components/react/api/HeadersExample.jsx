@@ -1,6 +1,7 @@
+import { withDocsHydrationSignal } from '../DocsHydrationSignal';
 import { CornButton, CornHeader, CornHeaderActions, CornHeaderCompany, CornHeaderCompanyLogo, CornHeaderCompanyName, CornHeaderNav, CornHeaderNavLink, CornHeaderTitle, CornHeaderTitleLink } from '@bootsmonday/corncob-design-language-react';
 
-export default function HeadersExample() {
+function HeadersExample() {
   return (
     <CornHeader>
       <CornHeaderCompany>
@@ -28,3 +29,5 @@ export default function HeadersExample() {
     </CornHeader>
   );
 }
+
+export default withDocsHydrationSignal(HeadersExample);

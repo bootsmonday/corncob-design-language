@@ -1,6 +1,7 @@
+import { withDocsHydrationSignal } from '../DocsHydrationSignal';
 import { CornPanelMenu, CornPanelMenuItem, CornPanelMenuSubmenu } from '@bootsmonday/corncob-design-language-react';
 
-export default function PanelMenusExample() {
+function PanelMenusExample() {
   return (
     <CornPanelMenu>
       <CornPanelMenuItem href="#overview" active>
@@ -12,3 +13,5 @@ export default function PanelMenusExample() {
     </CornPanelMenu>
   );
 }
+
+export default withDocsHydrationSignal(PanelMenusExample);

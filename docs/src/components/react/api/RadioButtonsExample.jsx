@@ -1,6 +1,7 @@
+import { withDocsHydrationSignal } from '../DocsHydrationSignal';
 import { CornRadioButton, CornRadioButtonGroup } from '@bootsmonday/corncob-design-language-react';
 
-export default function RadioButtonsExample() {
+function RadioButtonsExample() {
   return (
     <CornRadioButtonGroup legend="Plan" name="react-api-plan">
       <CornRadioButton value="starter" defaultChecked>
@@ -10,3 +11,5 @@ export default function RadioButtonsExample() {
     </CornRadioButtonGroup>
   );
 }
+
+export default withDocsHydrationSignal(RadioButtonsExample);

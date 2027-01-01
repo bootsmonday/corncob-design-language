@@ -1,6 +1,7 @@
+import { withDocsHydrationSignal } from '../DocsHydrationSignal';
 import { CornAccordion, CornExpandable, CornExpandableContent, CornExpandableSummary } from '@bootsmonday/corncob-design-language-react';
 
-export default function ExpandablesExample() {
+function ExpandablesExample() {
   return (
     <CornAccordion>
       <CornExpandable name="react-api-accordion" open>
@@ -14,3 +15,5 @@ export default function ExpandablesExample() {
     </CornAccordion>
   );
 }
+
+export default withDocsHydrationSignal(ExpandablesExample);

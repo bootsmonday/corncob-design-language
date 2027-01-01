@@ -25,7 +25,43 @@ export class CornToast extends CornHTMLElement {
     // and 0 values are falsy after Number() and fall back to 5000ms. Negative
     // numbers stay truthy, so they pass through the same way they do on connect.
     if (name === 'delay') this._duration = Number(newValue) || 5000;
-    if (name === 'count') this._count = newValue;
+    if (name === 'count') this._count = this._parseCount(newValue);
+  }
+
+  /**
+   * Parse the count attribute into a positive integer visible-toast limit.
+   * Count is a discrete maximum, so missing, empty, non-numeric, 0, negative,
+   * and fractional values fall back to 5. Fractions are not floored: 2.5 would
+   * silently become 2, and 0.5 would become 0, which cannot show a toast.
+   * @param {*} value
+   * @returns {number}
+   */
+  _parseCount(value) {
+    const parsed = Number(value);
+
+    if (!Number.isInteger(parsed) || parsed < 1) {
+      return 5;
+    }
+
+    return parsed;
+  }
+
+  /**
+   * Resolve a per-message duration. 0, negative, non-numeric, and missing
+   * values fall back to the element delay, matching Number(delay) || 5000
+   * treating 0 as invalid. Positive numbers, including numeric strings such
+   * as "6000", override the element delay.
+   * @param {*} duration
+   * @returns {number}
+   */
+  _resolveMessageDuration(duration) {
+    const parsed = Number(duration);
+
+    if (Number.isFinite(parsed) && parsed > 0) {
+      return parsed;
+    }
+
+    return this._duration;
   }
 
   /**
@@ -36,7 +72,7 @@ export class CornToast extends CornHTMLElement {
    */
   connectedCallback() {
     this.setAttribute('popover', 'manual');
-    this._count = this.getAttribute('count') || 5;
+    this._count = this._parseCount(this.getAttribute('count'));
     this._duration = Number(this.getAttribute('delay')) || 5000;
     this._createElements();
     this._cacheElements();
@@ -81,7 +117,7 @@ export class CornToast extends CornHTMLElement {
       if (this._toastList.childElementCount === 0) {
         this.hidePopover();
       }
-    }, message.duration || this._duration);
+    }, this._resolveMessageDuration(message.duration));
   }
 
   _removeToast(toastListItem) {

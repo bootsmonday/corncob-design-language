@@ -216,3 +216,193 @@ describe('CornToast delay', () => {
     expectVisibleUntil(element, 5000);
   });
 });
+
+describe('CornToast count', () => {
+  const mountToast = (count) => {
+    document.body.innerHTML = '';
+    const element = document.createElement('corn-toast');
+
+    if (count !== undefined) {
+      element.setAttribute('count', count);
+    }
+
+    document.body.appendChild(element);
+    return element;
+  };
+
+  const addToasts = (element, total) => {
+    for (let index = 1; index <= total; index += 1) {
+      element.addToast({ text: `Toast ${index}` });
+    }
+  };
+
+  beforeAll(() => {
+    HTMLElement.prototype.showPopover = jest.fn();
+    HTMLElement.prototype.hidePopover = jest.fn();
+  });
+
+  beforeEach(() => {
+    jest.useFakeTimers();
+    document.body.innerHTML = '';
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+    document.body.innerHTML = '';
+    jest.clearAllMocks();
+  });
+
+  test('enforces a numeric count of 5 so a sixth toast is queued', () => {
+    const element = mountToast('5');
+
+    addToasts(element, 6);
+
+    expect(element.querySelectorAll('li')).toHaveLength(5);
+    expect(element.querySelector('ul').textContent).not.toContain('Toast 6');
+  });
+
+  test('enforces a numeric count of 10 rather than comparing count strings', () => {
+    const element = mountToast('10');
+
+    addToasts(element, 11);
+
+    expect(element.querySelectorAll('li')).toHaveLength(10);
+    expect(element.querySelector('ul').textContent).toContain('Toast 10');
+    expect(element.querySelector('ul').textContent).not.toContain('Toast 11');
+  });
+
+  test('uses the default count of 5 when no count attribute is set', () => {
+    const element = mountToast();
+
+    addToasts(element, 6);
+
+    expect(element.querySelectorAll('li')).toHaveLength(5);
+  });
+
+  test.each([
+    ['missing after connect', null],
+    ['empty', ''],
+    ['non-numeric', 'many'],
+    ['zero', '0'],
+    ['negative', '-2'],
+    ['fractional', '2.5'],
+  ])('falls back to 5 when the initial count is %s', (_label, value) => {
+    const element = value === null ? mountToast() : mountToast(value);
+
+    addToasts(element, 6);
+
+    expect(element.querySelectorAll('li')).toHaveLength(5);
+  });
+
+  test.each([
+    ['empty', ''],
+    ['non-numeric', 'many'],
+    ['zero', '0'],
+    ['negative', '-2'],
+    ['fractional', '2.5'],
+  ])('falls back to 5 when count is changed to %s after connect', (_label, value) => {
+    const element = mountToast('2');
+
+    element.setAttribute('count', value);
+    addToasts(element, 6);
+
+    expect(element.querySelectorAll('li')).toHaveLength(5);
+  });
+
+  test('falls back to 5 when count is removed after connect', () => {
+    const element = mountToast('2');
+
+    element.removeAttribute('count');
+    addToasts(element, 6);
+
+    expect(element.querySelectorAll('li')).toHaveLength(5);
+  });
+
+  test('changing count after connect updates the visible-toast limit', () => {
+    const element = mountToast('2');
+
+    element.addToast({ text: 'Toast 1' });
+    element.addToast({ text: 'Toast 2' });
+    element.addToast({ text: 'Toast 3' });
+    expect(element.querySelectorAll('li')).toHaveLength(2);
+
+    element.setAttribute('count', '4');
+    element.addToast({ text: 'Toast 4' });
+    element.addToast({ text: 'Toast 5' });
+
+    expect(element.querySelectorAll('li')).toHaveLength(4);
+    expect(element.querySelector('ul').textContent).toContain('Toast 4');
+  });
+});
+
+describe('CornToast per-message duration', () => {
+  const mountToast = (delay) => {
+    document.body.innerHTML = '';
+    const element = document.createElement('corn-toast');
+
+    if (delay !== undefined) {
+      element.setAttribute('delay', delay);
+    }
+
+    document.body.appendChild(element);
+    return element;
+  };
+
+  const expectVisibleUntil = (element, duration) => {
+    expect(element.querySelectorAll('li')).toHaveLength(1);
+    jest.advanceTimersByTime(duration - 1);
+    expect(element.querySelectorAll('li')).toHaveLength(1);
+    jest.advanceTimersByTime(1);
+    expect(element.querySelectorAll('li')).toHaveLength(0);
+  };
+
+  beforeAll(() => {
+    HTMLElement.prototype.showPopover = jest.fn();
+    HTMLElement.prototype.hidePopover = jest.fn();
+  });
+
+  beforeEach(() => {
+    jest.useFakeTimers();
+    document.body.innerHTML = '';
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+    document.body.innerHTML = '';
+    jest.clearAllMocks();
+  });
+
+  test.each([
+    ['zero', 0],
+    ['negative', -100],
+    ['non-numeric', 'soon'],
+    ['missing', undefined],
+  ])('uses the element delay when per-message duration is %s', (_label, duration) => {
+    const element = mountToast('1800');
+    const message = { text: 'Fallback duration' };
+
+    if (duration !== undefined) {
+      message.duration = duration;
+    }
+
+    element.addToast(message);
+
+    expectVisibleUntil(element, 1800);
+  });
+
+  test('a valid per-message duration overrides the element delay', () => {
+    const element = mountToast('1800');
+
+    element.addToast({ text: 'Custom duration', duration: 3200 });
+
+    expectVisibleUntil(element, 3200);
+  });
+
+  test('a numeric string duration overrides the element delay', () => {
+    const element = mountToast('1800');
+
+    element.addToast({ text: 'String duration', duration: '3200' });
+
+    expectVisibleUntil(element, 3200);
+  });
+});

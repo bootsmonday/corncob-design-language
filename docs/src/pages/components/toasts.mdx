@@ -84,7 +84,7 @@ Simple Toast messages should last between 3-5 seconds, while more complex messag
 (Optional)
 
 - `delay`: The duration (in milliseconds) for which the toast should be visible before automatically dismissing. Default is 5000ms (5 seconds). Changing `delay` on a connected toast affects toasts added afterwards. Invalid, non-numeric, `0`, or removed values fall back to 5000ms.
-- `count`: The maximum number of toasts that can be displayed at once. Default is 5.
+- `count`: The maximum number of toasts that can be displayed at once. Default is 5. Changing `count` on a connected toast affects toasts added afterwards. Missing, empty, non-numeric, `0`, negative, or fractional values fall back to 5.
 
 <CodeSample id="default-toast-code">
   ```html
@@ -126,7 +126,7 @@ Simple Toast messages should last between 3-5 seconds, while more complex messag
 (Optional)
 - `Type` (optional) can be 'info', 'success', 'warning', or 'error'
 - `Icon` (optional) can be an SVG element or a string representing an icon
-- `Duration` (optional) is the time in milliseconds for which the toast should be visible before automatically dismissing. Default is 5000ms (5 seconds).
+- `Duration` (optional) is the time in milliseconds for which the toast should be visible before automatically dismissing. A positive number, including a numeric string, overrides the element's `delay`. `0`, negative, non-numeric, or missing values fall back to the element's `delay` (5000ms if `delay` is unset).
 
 
 
